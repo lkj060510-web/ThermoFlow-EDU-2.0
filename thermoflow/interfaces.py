@@ -51,3 +51,21 @@ def cells_to_handoff(cells, data_class="assumed", source="thermoflow.geometry.st
                          bumps_cad=[list(map(lambda v: round(float(v), 4), solver_to_cad(x, y, g.W_mm))) for x, y in g.bump_centers()]))
     return dict(schema="thermoflow.cell_geometry/1", units="mm", frame="CAD cell local: origin inlet-edge center, +Y flow, +X width",
                 data_class=data_class, source=source, cells=rows)
+
+
+def cells_from_codex_geometry(obj) -> list[CellGeometry]:
+    """Codex Phase 3 인수 geometry.json (schema_version 1) → CellGeometry 목록.
+    Codex 좌표: 장비 절대 좌표 mm, world_origin_mm = 주입 모서리 중앙, 유동 +Y, roi_mm = [X0, Y0, X1, Y1]."""
+    out = []
+    for c in obj["configurations"]:
+        X0, Y0, X1, Y1 = c["roi_mm"]; ox, oy = c["world_origin_mm"][:2]
+        assert c["flow_axis"] == "+Y", c["config_id"]
+        W, L = X1 - X0, Y1 - Y0
+        cen = tuple(cad_to_solver(b[0] - ox, b[1] - oy, W) for b in c["bumps_mm"])
+        plain = c["pattern"] == "plain"
+        out.append(CellGeometry(gap_um=float(c["gap_um"]), array=c["pattern"],
+                                bump_d_mm=0.8 if plain else float(c["bump_diameter_mm"]),
+                                pitch_mm=2.0 if plain else float(c["pitch_mm"]), L_mm=L, W_mm=W,
+                                bump_h_um=None if plain else float(c["bump_height_mm"]) * 1000.0,
+                                centers_override=cen if not plain else None))
+    return out

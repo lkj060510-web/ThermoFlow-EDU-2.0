@@ -36,3 +36,19 @@ def test_schema_rejects_bad_gap_and_forced_feed():
     sd = json.load(open(os.path.join(EX, "supply_drive.assumed.json"), encoding="utf-8"))
     sd["outlet"]["into"] = "cell_pressure_feed"      # 셀 강제 압송 금지
     with pytest.raises(jsonschema.ValidationError): _validate(sd, "supply_drive.schema.json")
+
+def test_codex_geometry_import():
+    from thermoflow.interfaces import cells_from_codex_geometry
+    obj = json.load(open(os.path.join(ROOT, "docs", "interfaces", "handoff", "codex_phase3_v1", "geometry.json"), encoding="utf-8"))
+    cells = cells_from_codex_geometry(obj)
+    assert len(cells) == 9 and {c.gap_um for c in cells} == {100, 200, 300}
+    for c in cells:
+        b = c.bump_centers()
+        if c.array == "plain":
+            assert len(b) == 0; continue
+        assert len(b) == 25 and c.bump_h_um == 65.0 and c.bump_d_mm == 1.3
+        assert b[:, 0].min() >= 0 and b[:, 0].max() <= c.L_mm and b[:, 1].min() >= 0 and b[:, 1].max() <= c.W_mm
+        if c.array == "staggered":   # 홀수 행이 폭 방향(y)으로 반 피치 이동
+            rows = sorted(set(np.round(b[:, 0], 3)))
+            y0 = b[np.isclose(b[:, 0], rows[0]), 1].min(); y1 = b[np.isclose(b[:, 0], rows[1]), 1].min()
+            assert abs((y1 - y0) - 1.75) < 1e-6
