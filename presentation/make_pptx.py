@@ -6,7 +6,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-F = lambda n: os.path.join(ROOT, "figures", n)
+F = lambda n: os.path.join(ROOT, "validation", "figures", n)
 V = lambda n: os.path.join(ROOT, "video", "build", n)
 FONT = "Malgun Gothic"; NAVY = RGBColor(0x0A, 0x3C, 0x6E); ORANGE = RGBColor(0x9A, 0x55, 0x00)
 prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
@@ -51,8 +51,8 @@ bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, SW, SH); bg.fill.solid(); bg.
 tb(s, Inches(0.8), Inches(1.6), Inches(11.5), Inches(1.5), ["ThermoFlow-EDU 2.0"], 48, True, RGBColor(255, 255, 255))
 tb(s, Inches(0.8), Inches(2.7), Inches(11.5), Inches(1.5), ["교육용 모세관 언더필(CUF) 공정 장비 고도화", "디지털 트윈 지향 가상 장비"], 28, False, RGBColor(220, 230, 245))
 tb(s, Inches(0.8), Inches(4.8), Inches(11.5), Inches(1.5), ["Advanced Packaging 기말고사 대체 과제", "모든 결과는 직접 실행한 시뮬레이션이며, 실제 장비 제작·측정·안전 인증은 하지 않았습니다."], 18, False, RGBColor(200, 210, 225))
-C = lambda n: os.path.join(ROOT, "captures", n)
-RD = lambda n: os.path.join(ROOT, "cad", "mc4v2", "render", n)
+C = lambda n: os.path.join(ROOT, "validation", "captures", n)
+RD = lambda n: os.path.join(ROOT, "cad", "assembly", "render", n)
 def two(title, img, bullets, label="시뮬레이션 결과 · 실측 아님", size=16):
     s = slide(title, label); pic(s, img, Inches(0.3), Inches(1.4), Inches(8.3), Inches(5.8))
     tb(s, Inches(8.8), Inches(1.5), Inches(4.3), Inches(5.6), bullets, size, bullet=True); return s

@@ -1,6 +1,6 @@
 """중간고사 보존 모델 포팅이 보존 결과와 같은지 (보고서 p12/p13/p18/p19 값)."""
 import os, sys
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "src"))
 from thermoflow.thermal_midterm import LegacyPI, ModelFollowPI, simulate_midterm, midterm_metrics, MidtermPlant
 from thermoflow.supply_midterm import run_supply
 

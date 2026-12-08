@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, "video", "build"); SEG = os.path.join(B, "seg2"); os.makedirs(SEG, exist_ok=True)
-IMG = os.path.join(ROOT, "report", "v3", "img"); R = os.path.join(ROOT, "cad", "mc4v2", "render")
+IMG = os.path.join(ROOT, "docs", "report", "v3", "img"); R = os.path.join(ROOT, "cad", "assembly", "render")
 FONT = "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf"; FONTB = "/usr/share/fonts/truetype/nanum/NanumBarunGothicBold.ttf"
 W, H, FPS = 1920, 1080, 25
 NAVY = (29, 53, 87)

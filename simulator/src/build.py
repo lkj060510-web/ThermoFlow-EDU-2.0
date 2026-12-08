@@ -6,7 +6,7 @@ NODE_PATH = os.environ.get("TF_NODE_MODULES", "/tmp/npmx/node_modules")
 out_js = os.path.join(SIM, "dist", "app.bundle.js"); os.makedirs(os.path.dirname(out_js), exist_ok=True)
 subprocess.run([ESBUILD, os.path.join(HERE, "app.js"), "--bundle", "--minify", "--format=iife", f"--outfile={out_js}"],
                check=True, env={**os.environ, "NODE_PATH": NODE_PATH}, cwd=HERE)
-glb = base64.b64encode(open(os.path.join(ROOT, "cad", "mc4v2", "out", "ThermoFlow_EDU2_g200_inline.glb"), "rb").read()).decode()
+glb = base64.b64encode(open(os.path.join(ROOT, "cad", "assembly", "out", "ThermoFlow_EDU2_g200_inline.glb"), "rb").read()).decode()
 KO = {"frame": ("프레임", "Al 20×20 프로파일 골조, 외형 420×350×418 mm", ""), "base": ("베이스 판", "전체 지지·접지", ""),
       "stage": ("셀 스테이지", "카세트 트레이 지지", "카세트 인출식으로 변경"), "cassette_tray": ("셀 카세트 트레이", "셀 적층을 담아 전면으로 인출 (9종 셀 교체)", "신규: 정비 동선 PASS"),
       "mica_insulator": ("마이카 단열판 3 mm", "하부 열손실 차단", "3/6 mm 비교 검증"), "heater_pad": ("필름 히터 24 V", "셀 가열 (PI+FF+AW 제어)", "44×40 mm 로 확대"),
@@ -34,14 +34,14 @@ KO2 = dict(base=("베이스 판", "전체 지지", ""), substrate=("유리 기�
            DRV8825=("DRV8825", "스테퍼 드라이버", ""), MC2_estop_head=("비상정지 버튼", "NC 2접점", ""), MC4_Delta_fan=("배기 팬", "FAN_TACH 감시, 차단 중에도 동작", ""),
            guard_front_removable=("전면 가드 (탈착)", "셀 전면 인출 정비 동선", ""))
 parts = {}
-for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "mc4v2", "BOM_TF2_MC4v2.csv"), encoding="utf-8-sig")):
+for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "BOM_TF2_MC4v2.csv"), encoding="utf-8-sig")):
     k = r["part_id"]; ko = KO2.get(k, (k, r["group"], ""))
     parts[k] = dict(ko=ko[0], role=ko[1], v2=ko[2], material=r["spec"], envelope=r["envelope_mm"], mass=r["mass_g_est"] or None, make=r["make_buy"])
-rec = json.load(open(os.path.join(ROOT, "results", "recommend_result.json")))
-rej = [r for r in csv.DictReader(open(os.path.join(ROOT, "results", "recommend_all.csv"), encoding="utf-8-sig")) if r["feasible"] == "False"]
+rec = json.load(open(os.path.join(ROOT, "validation", "results", "recommend_result.json")))
+rej = [r for r in csv.DictReader(open(os.path.join(ROOT, "validation", "results", "recommend_all.csv"), encoding="utf-8-sig")) if r["feasible"] == "False"]
 import random; random.seed(1)
 rec["rejected"] = random.sample(rej, min(8, len(rej)))
-bump = json.load(open(os.path.join(ROOT, "results", "opt_bump_best.json")))
+bump = json.load(open(os.path.join(ROOT, "validation", "results", "opt_bump_best.json")))
 data = dict(glb=glb, parts=parts, cad=dict(ztop=26.2, cell_x=200.0, cell_y=170.0), recommend=rec, bump=bump)
 html = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 html = html.replace("/*CSS*/", open(os.path.join(HERE, "style.css"), encoding="utf-8").read())

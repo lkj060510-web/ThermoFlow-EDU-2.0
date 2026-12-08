@@ -7,11 +7,11 @@ GET /api/health          : 버전·모델 정보
 import json, os, sys, time, argparse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "src"))
 from thermoflow.hs2d import simulate_hs2d
 from thermoflow.geometry import CellGeometry
-from thermoflow.interfaces import cells_from_codex_geometry
-CAD = {(c.gap_um, c.array): c for c in cells_from_codex_geometry(json.load(open(os.path.join(ROOT, "docs/interfaces/handoff/codex_phase3_v1/geometry.json"))))}
+from thermoflow.interfaces import cells_from_cad_geometry
+CAD = {(c.gap_um, c.array): c for c in cells_from_cad_geometry(json.load(open(os.path.join(ROOT, "data/design_inputs/baseline_v1/geometry.json"))))}
 HTML = os.path.join(ROOT, "simulator", "dist", "ThermoFlow2_Simulator.html")
 def solve(q):
     gap = float(q.get("gap", 200)); arr = q.get("array", "inline"); d = float(q.get("d", 1.3)); p = float(q.get("p", 3.5))

@@ -12,8 +12,8 @@
 | 시뮬레이션 설명 영상 (3분 24초, 자막, 장비 시연 중심) | `video/ThermoFlow2_demo.mp4`, `.srt`, `narration_script.txt` |
 | 3D 시뮬레이터 (브라우저로 열기) | `simulator/dist/ThermoFlow2_Simulator.html` |
 | 시뮬레이터 + Python 정밀 계산 | `python simulator/server.py` → http://127.0.0.1:8765 |
-| 하드웨어 도면 24장, DXF, BOM 120행 | `drawings/mc4v2/` |
-| CAD (CadQuery → STEP/GLB) | `cad/mc4v2/` |
+| 하드웨어 도면 24장, DXF, BOM 120행 | `drawings/` |
+| CAD (CadQuery → STEP/GLB) | `cad/assembly/` |
 | 회로 Rev F (KiCad) + 자체 ERC | `kicad/ThermoFlow2_RevF/` |
 | 실행 캡처 (화면 + 로그) | `captures/` |
 | 발표 자료, 학생 매뉴얼 | `presentation/`, `docs/student_manual.md` |
@@ -72,15 +72,15 @@ Python 3.11+. 외부 도구: CalculiX, KiCad 7 (kicad-cli), ngspice, espeak-ng, 
 ```bash
 pip install -r requirements.txt
 python -m pytest -q                         # 33 passed
-python scripts/run_control_midterm.py       # 온도·공급 1.0 대 2.0
-python scripts/run_flow.py                  # 유동 (9셀, GCI)
-python scripts/run_vision2.py               # 영상 (합성, 1–2 h)
-python scripts/run_mu_calibration.py        # 영상 기반 점도 보정
-python scripts/run_integrated_24.py && python scripts/summarize_integrated_24.py
-python scripts/run_optimize.py              # 범프 72후보·공정 추천
-python scripts/run_hw_checks.py             # 모터·제어함
+python validation/scripts/temperature_supply_control.py       # 온도·공급 1.0 대 2.0
+python validation/scripts/flow_cells_9types.py                  # 유동 (9셀, GCI)
+python validation/scripts/vision_tracking_validation.py               # 영상 (합성, 1–2 h)
+python validation/scripts/vision_viscosity_calibration.py        # 영상 기반 점도 보정
+python validation/scripts/integrated_24_conditions.py && python validation/scripts/integrated_24_summary.py
+python validation/scripts/bump_optimization_and_recommendation.py              # 범프 72후보·공정 추천
+python validation/scripts/hardware_motor_enclosure_check.py             # 모터·제어함
 python fea/contact_fea.py && python fea/report_contact.py
-python cad/mc4v2/build.py && python cad/mc4v2/drawings.py
+python cad/assembly/build.py && python cad/assembly/drawings.py
 python kicad/gen_revf.py && python kicad/erc_revf.py
 python simulator/src/build.py && python simulator/server.py
 python video/record_sim.py && python video/make_video.py   # 무음 + 자막
@@ -92,7 +92,7 @@ bash report/build_v2.sh
 ```
 thermoflow/   모델 패키지 (열·공급 보존 포팅, hs2d, vision2, safety_v2, optimize)
 scripts/      실행 스크립트 → results/ (CSV·JSON), figures/, logs/
-cad/mc4v2/    CadQuery 모델·빌드·도면 생성
+cad/assembly/    CadQuery 모델·빌드·도면 생성
 drawings/     도면 PDF/SVG/DXF, BOM
 kicad/ spice/ 회로
 fea/          CalculiX 입력 생성·결과 (대용량 .frd/.dat 는 재생성)

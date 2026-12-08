@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { HS2D, MidtermPlant, LegacyPI, ModelFollowPI, Motion, Supervisor, FAULTS, viscosity, bumpCenters, codexCenters } from './physics.js';
+import { HS2D, MidtermPlant, LegacyPI, ModelFollowPI, FilteredModelFollowPI, Motion, Supervisor, FAULTS, viscosity, bumpCenters, cadCenters } from './physics.js';
 
 const D = window.TF_DATA || {};
 const $ = (id) => document.getElementById(id);
@@ -17,9 +17,9 @@ function newSim() {
   const c = cond();
   const g = { gap: c.gap, array: c.array, d: c.d, pitch: c.pitch, L: 20, W: 20, margin: 1, hb: c.array === 'plain' ? null : 65 };
   if (g.array !== 'plain' && g.d >= 0.95 * g.pitch) { alert('범프 직경은 피치의 0.95배보다 작아야 합니다.'); g.d = 1.3; g.pitch = 3.5; }
-  if (g.array !== 'plain' && Math.abs(g.d - 1.3) < 1e-6 && Math.abs(g.pitch - 3.5) < 1e-6) g.centers = codexCenters(g.array);   // CAD 설계 그대로
+  if (g.array !== 'plain' && Math.abs(g.d - 1.3) < 1e-6 && Math.abs(g.pitch - 3.5) < 1e-6) g.centers = cadCenters(g.array);   // CAD 설계 그대로
   const plant = new MidtermPlant();
-  const ctrl = c.v2 ? new ModelFollowPI() : new LegacyPI();
+  const ctrl = c.v2 ? new FilteredModelFollowPI() : new LegacyPI();
   S = { c, g, plant, ctrl, flow: new HS2D(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2), sup: new Supervisor(c.v2),
     t: 0, V: c.V0, P: 0, Qsup: 0, Qcmd: c.Q, hist: { t: [], T: [], Tset: [], P: [], x: [], xpred: [], xmeas: [], V: [], Qs: [], Qc: [] },
     in: { estop: false, reset: false, start: false, lid: false, power: true }, faults: {}, xmeas: 0, visionLost: 0, stalled: 0, lastX: 0, lastXt: 0,

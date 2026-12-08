@@ -192,7 +192,7 @@ export class Syringe {
 export const FAULTS = { ESTOP: '비상정지', INTERLOCK: '커버 열림', OVERTEMP: '과열', SENSOR: '온도센서 이상', COOLING: '냉각 이상', MOTOR: '모터 탈조', COMM: '통신 두절', VISION: '영상 추적 실패', SUPPLY: '공급 부족', EDM: '접점 용착', RESET_STUCK: '리셋 고착' };
 const PRIO = Object.keys(FAULTS);
 export class Supervisor {
-  constructor(v2 = true) { this.v2 = v2; this.state = 'POWER_ON'; this.tState = 0; this.latched = []; this.root = null; this.log = []; this.resetPrev = false; this.startPrev = false; this.releasedAfterFault = true; this.resetOn = 0; this.stableSince = null; }
+  constructor(v2 = true, brake = v2) { this.v2 = v2; this.brake = brake; this.state = 'POWER_ON'; this.tState = 0; this.latched = []; this.root = null; this.log = []; this.resetPrev = false; this.startPrev = false; this.releasedAfterFault = true; this.resetOn = 0; this.stableSince = null; }
   detect(u) { const f = [], st = this.state, run = ['PREHEAT', 'STABLE', 'PRIMING', 'DISPENSING'].includes(st);
     if (u.estop) f.push('ESTOP'); if (u.Tcell > 75 || u.Theater > 110) f.push('OVERTEMP');
     if (st === 'DISPENSING' && u.visionLost > 0.2) f.push('VISION');
@@ -249,9 +249,20 @@ export class ModelFollowPI { constructor() { this.Kp = 8; this.Ki = 0.1; this.Ka
     const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
     const e = yM - Tm, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
     this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
+// 2.1: 측정값과 모델 출력에 같은 1차 저역통과 필터(τf)를 걸어 센서 잡음 리플을 줄인 모델추종 PI (Kp 4, Ki 0.1, τf 4 s)
+export class FilteredModelFollowPI extends ModelFollowPI { constructor(tauF = 4, Kp = 4, Ki = 0.1) { super(); this.tauF = tauF; this.Kp = Kp; this.Ki = Ki; this.name = '2.1 모델추종 2-DOF PI + 피드백 저역통과 필터'; this.reset(); }
+  reset() { super.reset(); this.Tf = null; this.Yf = null; }
+  update(Ts, Tm, dt) { const m = this.m, g = m.gain, a = m.tau.map((t) => Math.exp(-dt / t));
+    const base = m.Tamb + m.offset * (1 - Math.exp(-this.tk / 800)), yM = base + this.xh[0] + this.xh[1];
+    const baseN = m.Tamb + m.offset * (1 - Math.exp(-(this.tk + dt) / 800)), free = baseN + a[0] * this.xh[0] + a[1] * this.xh[1];
+    const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
+    if (this.Tf === null) { this.Tf = Tm; this.Yf = yM; }
+    const af = this.tauF > 0 ? dt / (this.tauF + dt) : 1; this.Tf += af * (Tm - this.Tf); this.Yf += af * (yM - this.Yf);
+    const e = this.Yf - this.Tf, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
+    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
 // 보존 Motion (백래시·강성·정지/운동마찰·1/16 µstep). 1.0: 백래시 0.01, 프라이밍 max(Q,25). 2.0: 예압 0.005, 축력 기반 100 µL/min 프라이밍.
 export class Motion {
-  constructor(v2 = true) { this.v2 = v2; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
+  constructor(v2 = true, brake = v2) { this.v2 = v2; this.brake = brake; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
     this.lash = v2 ? 0.005 : 0.01; this.k = 600; this.command = 0; this.phase = 0; this.speed = 0; this.spring = 0; this.volume = 0;
     this.fs = 16 + 0.02 * this.A; this.fk = this.fs - 0.5; this.travelLimit = 1000 / this.A; this.priming = true; this.first = null; this.t = 0; this.stall = false; }
   get force() { return this.k * this.spring; }
@@ -271,13 +282,16 @@ export class Motion {
   get xp() { return this.command; }
   run(Q, dt) { let v = 0, left = dt;
     while (left > 1e-9) { const h = Math.min(0.02, left); let q = Q;
-      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25); if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
+      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25);
+        if (this.v2 && this.brake) { const vg = Q / (60 * this.A), br = Math.max(0, (this.speed ** 2 - vg ** 2) / (2 * this.accel));
+          if (this.force + this.k * br >= this.fs - 0.3) { this.priming = false; q = Q; } }   // 2.1 예측 제동
+        else if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
       const a = this.stall ? 0 : this.tick(q, h); v += a; this.t += h; left -= h;
       if (a > 0 && this.first === null) { this.first = this.t; this.priming = false; } }
     return v; }
 }
 // Codex CAD 범프 좌표 (g*_inline / g*_staggered, 25개) → 솔버 좌표
-export function codexCenters(array) {
+export function cadCenters(array) {
   const out = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
     const X = 192 + c * 3.5 + (array === 'staggered' && r % 2 ? 1.75 : 0), Y = 162 + r * 3.5; out.push([Y - 160, X - 190]); }
   return out;
