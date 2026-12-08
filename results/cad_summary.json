@@ -1,0 +1,45 @@
+{
+  "parts": 43,
+  "ztop": 69.5,
+  "params": {
+    "frame_W": 420.0,
+    "frame_D": 350.0,
+    "frame_H": 418.0,
+    "profile": 20.0,
+    "base_t": 6.0,
+    "cell_x": 150.0,
+    "cell_y": 150.0,
+    "stage_h": 60.0,
+    "spreader_t": 2.0,
+    "mica_t": 3.0,
+    "heater_t": 0.3,
+    "glass": [
+      40.0,
+      36.0,
+      2.0
+    ],
+    "quartz": [
+      28.0,
+      26.0,
+      4.0
+    ],
+    "cam_z": 150.0,
+    "pump_x": 185.0,
+    "pump_y": 215.0,
+    "box": [
+      160.0,
+      120.0,
+      95.0
+    ],
+    "box_x": 240.0,
+    "box_y": 210.0
+  },
+  "interference_unintended": 0,
+  "maintenance": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+  ]
+}

@@ -1,0 +1,45 @@
+﻿item,part_id,name,material_or_spec,qty,envelope_mm,volume_mm3,mass_g_est,make_buy,step_file
+1,TF2-001,frame,Al 6063-T5 20×20 프로파일,1,420.0×350.0×412.00,1763200.0,4760.64,가공,cad/out/parts/frame.step
+2,TF2-002,base,Al 5052 판 6t,1,420.0×350.0×6.00,882000.0,2363.76,가공,cad/out/parts/base.step
+3,TF2-003,stage,Al 6061-T6,1,70.0×70.0×48.00,235200.0,635.04,가공,cad/out/parts/stage.step
+4,TF2-004,cassette_tray,POM,1,64.0×70.0×12.00,33760.0,47.6,가공,cad/out/parts/cassette_tray.step
+5,TF2-005,mica_insulator,마이카 판,1,50.0×50.0×3.00,7500.0,21.0,가공,cad/out/parts/mica_insulator.step
+6,TF2-006,heater_pad,폴리이미드 필름 히터 24 V 30 W,1,44.0×40.0×0.30,528.0,0.74,가공,cad/out/parts/heater_pad.step
+7,TF2-007,al_spreader,Al 6061 2t,1,46.0×42.0×2.00,3858.3,10.42,가공,cad/out/parts/al_spreader.step
+8,TF2-008,glass_bottom,붕규산 유리,1,40.0×36.0×2.00,2880.0,6.42,가공,cad/out/parts/glass_bottom.step
+9,TF2-009,spacer_L,PET 심 (100/200/300 µm),1,28.0×3.0×0.20,16.8,0.02,가공,cad/out/parts/spacer_L.step
+10,TF2-010,spacer_R,PET 심,1,28.0×3.0×0.20,16.8,0.02,가공,cad/out/parts/spacer_R.step
+11,TF2-011,bump_array,SU-8/Cu 기둥 (포토 공정),1,16.8×18.8×0.20,9.05,0.01,가공,cad/out/parts/bump_array.step
+12,TF2-012,quartz_top,용융 석영,1,28.0×26.0×4.00,2912.0,6.41,가공,cad/out/parts/quartz_top.step
+13,TF2-013,open_reservoir,PTFE,1,5.0×22.0×5.00,334.0,0.73,가공,cad/out/parts/open_reservoir.step
+14,TF2-014,clamp_front,Al 6061 흑색 아노다이징,1,60.0×8.0×4.00,1847.37,4.99,가공,cad/out/parts/clamp_front.step
+15,TF2-015,clamp_back,Al 6061 흑색 아노다이징,1,60.0×8.0×4.00,1847.37,4.99,가공,cad/out/parts/clamp_back.step
+16,TF2-016,camera_lens,M12 렌즈 (구매품),1,16.0×16.0×22.00,4423.36,,구매,cad/out/parts/camera_lens.step
+17,TF2-017,camera_body,USB3 산업용 카메라 (구매품),1,38.0×38.0×25.00,36100.0,,구매,cad/out/parts/camera_body.step
+18,TF2-018,ring_light,LED 링 조명 Ø64 (구매품),1,64.0×64.0×6.02,10178.76,,구매,cad/out/parts/ring_light.step
+19,TF2-019,camera_mast,Al 프로파일,1,20.0×20.0×260.50,104200.0,281.34,가공,cad/out/parts/camera_mast.step
+20,TF2-020,camera_arm,Al 6061,1,70.0×20.0×10.00,14000.0,37.8,가공,cad/out/parts/camera_arm.step
+21,TF2-021,pump_baseplate,Al 6061 6t,1,190.0×50.0×6.00,57000.0,153.9,가공,cad/out/parts/pump_baseplate.step
+22,TF2-022,nema17_motor,NEMA17 1.8° 0.4 N·m (구매품),1,40.0×42.3×42.30,71571.6,,구매,cad/out/parts/nema17_motor.step
+23,TF2-023,coupling_rigid,강성 커플링 5→8 mm (구매품),1,15.0×19.0×19.00,4252.93,,구매,cad/out/parts/coupling_rigid.step
+24,TF2-024,end_block_motor,Al 6061,1,10.0×50.0×50.00,23415.69,63.22,가공,cad/out/parts/end_block_motor.step
+25,TF2-025,lead_screw_TR8x2,TR8×2 리드스크루 SUS303,1,85.0×8.0×8.00,4272.57,33.75,가공,cad/out/parts/lead_screw_TR8x2.step
+26,TF2-026,guide_rod_A,Ø8 h6 SUJ2 샤프트,1,135.0×8.0×8.00,6785.84,53.27,가공,cad/out/parts/guide_rod_A.step
+27,TF2-027,guide_rod_B,Ø8 h6 SUJ2 샤프트,1,135.0×8.0×8.00,6785.84,53.27,가공,cad/out/parts/guide_rod_B.step
+28,TF2-028,end_block_syringe,Al 6061,1,10.0×50.0×50.00,23506.75,63.47,가공,cad/out/parts/end_block_syringe.step
+29,TF2-029,carriage_preload_nut,예압 안티백래시 너트 + Al 캐리지,1,18.0×46.0×30.00,21988.25,59.37,가공,cad/out/parts/carriage_preload_nut.step
+30,TF2-030,syringe_barrel,유리 시린지 1 mL ID 4.7 (구매품),1,55.0×7.2×7.20,1285.11,,구매,cad/out/parts/syringe_barrel.step
+31,TF2-031,plunger_rod,PTFE 팁 플런저 (구매품),1,40.0×4.6×4.60,664.76,,구매,cad/out/parts/plunger_rod.step
+32,TF2-032,pressure_sensor,인라인 압력센서 0–100 kPa (구매품),1,12.0×12.0×10.00,1440.0,,구매,cad/out/parts/pressure_sensor.step
+33,TF2-033,tube_riser,PTFE 튜브 Ø1.6,1,1.6×1.6×25.50,51.27,0.11,가공,cad/out/parts/tube_riser.step
+34,TF2-034,needle_tube_h,PTFE 튜브 Ø1.6,1,99.1×88.6×1.60,531.42,1.17,가공,cad/out/parts/needle_tube_h.step
+35,TF2-035,needle_tube_v,SUS 니들 22G,1,0.8×0.8×17.00,8.55,0.07,가공,cad/out/parts/needle_tube_v.step
+36,TF2-036,control_box,SPCC 1.6t 분체도장,1,160.0×120.0×95.00,137472.0,1079.16,가공,cad/out/parts/control_box.step
+37,TF2-037,fan_cassette_60mm,60 mm 24 V 팬 + 카세트 (구매품),1,60.0×15.0×60.00,54000.0,,구매,cad/out/parts/fan_cassette_60mm.step
+38,TF2-038,din_rail,DIN 레일 TS35,1,140.0×35.0×7.50,36750.0,288.49,가공,cad/out/parts/din_rail.step
+39,TF2-039,controller_pcb,제어 PCB (KiCad Rev E2.0),1,100.0×80.0×1.60,12800.0,23.68,가공,cad/out/parts/controller_pcb.step
+40,TF2-040,psu_24V,24 V 60 W SMPS (구매품),1,60.0×30.0×40.00,72000.0,,구매,cad/out/parts/psu_24V.step
+41,TF2-041,safety_relay,"감시형 리셋 안전릴레이 (PNOZ s4 급, 구매품)",1,22.5×35.0×60.00,47250.0,,구매,cad/out/parts/safety_relay.step
+42,TF2-042,estop_button,비상정지 버튼 Ø40 NC×2 (구매품),1,40.0×25.0×40.00,31415.93,,구매,cad/out/parts/estop_button.step
+43,TF2-043,lid_interlock_sw,커버 인터록 스위치 (구매품),1,20.0×12.0×30.00,7200.0,,구매,cad/out/parts/lid_interlock_sw.step
+44,TF2-H01,M3×8 볼트 (클램프),SUS304,4,-,,,구매,-

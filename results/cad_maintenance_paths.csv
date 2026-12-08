@@ -1,0 +1,6 @@
+﻿path,part,direction,distance_mm,collisions,result
+셀(쿼츠 상판) 수직 인출,quartz_top,"(0, 0, 1)",40,없음,PASS
+셀 카세트(적층 포함) 전면(-Y) 인출,cassette_tray,"(0, -1, 0)",160,없음,PASS
+팬 카세트 후면(+Y) 인출,fan_cassette_60mm,"(0, 1, 0)",40,없음,PASS
+시린지 상부(+Z) 교체 (U-슬롯),syringe_barrel,"(0, 0, 1)",80,없음,PASS
+카메라 상부(+Z) 탈거,camera_body,"(0, 0, 1)",60,없음,PASS

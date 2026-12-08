@@ -1,0 +1,11 @@
+[    0.00s] # run_flow.log | python 3.13.18 | 2026-12-08 12:47:54
+[    0.00s] baseline reproduce {'gap_um': 100, 'midterm_report_s': 25.02, 'reimplemented_s': 25.08, 'diff_pct': 0.24}
+[    0.00s] baseline reproduce {'gap_um': 200, 'midterm_report_s': 12.54, 'reimplemented_s': 12.54, 'diff_pct': 0.0}
+[    0.00s] baseline reproduce {'gap_um': 300, 'midterm_report_s': 8.36, 'reimplemented_s': 8.36, 'diff_pct': 0.0}
+[    0.52s] grid {'array': 'plain', 'dx_mm': 0.4, 'df_max': 0.35, 't_complete_s': np.float64(13.4362), 'void_pct': np.float64(0.0), 'steps': 151, 'mass_err': np.float64(7.743126711311904e-14), 'wall_s': 0.5, 'ideal1D_s': 13.4358}
+[    4.34s] grid {'array': 'plain', 'dx_mm': 0.2, 'df_max': 0.35, 't_complete_s': np.float64(13.4362), 'void_pct': np.float64(0.0), 'steps': 301, 'mass_err': np.float64(2.764524207858671e-13), 'wall_s': 3.8, 'ideal1D_s': 13.4358}
+[   48.60s] grid {'array': 'plain', 'dx_mm': 0.1, 'df_max': 0.35, 't_complete_s': np.float64(13.4362), 'void_pct': np.float64(0.0), 'steps': 601, 'mass_err': np.float64(1.095841989483004e-12), 'wall_s': 44.3, 'ideal1D_s': 13.4358}
+[   54.58s] dt {'array': 'plain', 'dx_mm': 0.2, 'df_max': 0.2, 't_complete_s': np.float64(13.4358), 'void_pct': np.float64(0.0), 'steps': 501, 'mass_err': np.float64(2.764524207858671e-13), 'wall_s': None, 'ideal1D_s': 13.4358}
+[   66.44s] dt {'array': 'plain', 'dx_mm': 0.2, 'df_max': 0.1, 't_complete_s': np.float64(13.4358), 'void_pct': np.float64(0.0), 'steps': 1001, 'mass_err': np.float64(2.764524207858671e-13), 'wall_s': None, 'ideal1D_s': 13.4358}
+[   69.52s] grid {'array': 'staggered', 'dx_mm': 0.4, 'df_max': 0.35, 't_complete_s': np.float64(15.8363), 'void_pct': np.float64(0.0), 'steps': 1023, 'mass_err': np.float64(5.947744915091193e-14), 'wall_s': 3.1, 'ideal1D_s': 14.1818}
+[  106.55s] grid {'array': 'staggered', 'dx_mm': 0.2, 'df_max': 0.35, 't_complete_s': np.float64(16.3024), 'void_pct': np.float64(0.0), 'steps': 3734, 'mass_err': np.float64(2.997827444604671e-13), 'wall_s': 37.0, 'ideal1D_s': 14.1818}

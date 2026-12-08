@@ -1,0 +1,10 @@
+﻿cell,gap_um,array,bump_d_mm,pitch_mm,n_bumps,solid_fraction,file
+G100-plain,100.0,plain,,,0,0.0,cells/cell_G100-plain.step
+G100-inline-d0.8-p2,100.0,inline,0.8,2.0,90,0.1257,cells/cell_G100-inline-d0.8-p2.step
+G100-staggered-d0.8-p2,100.0,staggered,0.8,2.0,95,0.1451,cells/cell_G100-staggered-d0.8-p2.step
+G200-plain,200.0,plain,,,0,0.0,cells/cell_G200-plain.step
+G200-inline-d0.8-p2,200.0,inline,0.8,2.0,90,0.1257,cells/cell_G200-inline-d0.8-p2.step
+G200-staggered-d0.8-p2,200.0,staggered,0.8,2.0,95,0.1451,cells/cell_G200-staggered-d0.8-p2.step
+G300-plain,300.0,plain,,,0,0.0,cells/cell_G300-plain.step
+G300-inline-d0.8-p2,300.0,inline,0.8,2.0,90,0.1257,cells/cell_G300-inline-d0.8-p2.step
+G300-staggered-d0.8-p2,300.0,staggered,0.8,2.0,95,0.1451,cells/cell_G300-staggered-d0.8-p2.step

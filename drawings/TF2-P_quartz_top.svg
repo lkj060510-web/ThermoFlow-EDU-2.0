@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1684" height="1190" viewBox="0 0 1684 1190"><rect width="1684" height="1190" fill="white"/><rect x="10" y="10" width="1664" height="1170" fill="none" stroke="black" stroke-width="2"/>
+<svg x="20" y="60"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   width="900.0"
+   height="600.0"
+
+>
+    <g transform="scale(16.07142857142857, -16.07142857142857)   translate(71.36666666666666,-165.86666666666667)" stroke-width="0.4"  fill="none">
+       <!-- hidden lines -->
+       <g  stroke="rgb(150,150,150)" fill="none" stroke-dasharray="0.4,0.4" >
+			<path d="M-65.5,136.0 L-69.5,136.0 " />
+			<path d="M-65.5,164.0 L-69.5,164.0 " />
+			<path d="M-65.5,136.0 L-65.5,164.0 " />
+			<path d="M-69.5,136.0 L-69.5,164.0 " />
+
+       </g>
+
+       <!-- solid lines -->
+       <g  stroke="rgb(0,0,0)" fill="none">
+			<path d="M-65.5,136.0 L-69.5,136.0 " />
+			<path d="M-65.5,164.0 L-69.5,164.0 " />
+			<path d="M-65.5,136.0 L-65.5,164.0 " />
+			<path d="M-69.5,136.0 L-69.5,164.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="30" y="78" font-family="NanumGothic" font-size="20" fill="#003366">정면도</text>
+<svg x="852" y="60"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   width="900.0"
+   height="600.0"
+
+>
+    <g transform="scale(17.307692307692307, -17.307692307692307)   translate(-134.26666666666668,-164.73333333333332)" stroke-width="0.4"  fill="none">
+       <!-- hidden lines -->
+       <g  stroke="rgb(150,150,150)" fill="none" stroke-dasharray="0.4,0.4" >
+			<path d="M136.0,137.0 L136.0,163.0 " />
+			<path d="M164.0,137.0 L164.0,163.0 " />
+			<path d="M136.0,137.0 L164.0,137.0 " />
+			<path d="M136.0,163.0 L164.0,163.0 " />
+
+       </g>
+
+       <!-- solid lines -->
+       <g  stroke="rgb(0,0,0)" fill="none">
+			<path d="M136.0,137.0 L136.0,163.0 " />
+			<path d="M164.0,137.0 L164.0,163.0 " />
+			<path d="M136.0,137.0 L164.0,137.0 " />
+			<path d="M136.0,163.0 L164.0,163.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="862" y="78" font-family="NanumGothic" font-size="20" fill="#003366">평면도</text>
+<svg x="20" y="610"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   width="900.0"
+   height="600.0"
+
+>
+    <g transform="scale(17.307692307692307, -17.307692307692307)   translate(-63.766666666666666,135.26666666666668)" stroke-width="0.4"  fill="none">
+       <!-- hidden lines -->
+       <g  stroke="rgb(150,150,150)" fill="none" stroke-dasharray="0.4,0.4" >
+			<path d="M65.5,-137.0 L69.5,-137.0 " />
+			<path d="M69.5,-137.0 L69.5,-163.0 " />
+			<path d="M65.5,-163.0 L69.5,-163.0 " />
+			<path d="M65.5,-137.0 L65.5,-163.0 " />
+
+       </g>
+
+       <!-- solid lines -->
+       <g  stroke="rgb(0,0,0)" fill="none">
+			<path d="M65.5,-137.0 L69.5,-137.0 " />
+			<path d="M69.5,-137.0 L69.5,-163.0 " />
+			<path d="M65.5,-163.0 L69.5,-163.0 " />
+			<path d="M65.5,-137.0 L65.5,-163.0 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="30" y="628" font-family="NanumGothic" font-size="20" fill="#003366">측면도</text>
+<svg x="852" y="610"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   width="900.0"
+   height="600.0"
+
+>
+    <g transform="scale(17.67766952966369, -17.67766952966369)   translate(232.92097372284877,48.536154870847845)" stroke-width="0.4"  fill="none">
+       <!-- hidden lines -->
+       <g  stroke="rgb(150,150,150)" fill="none" stroke-dasharray="0.4,0.4" >
+
+       </g>
+
+       <!-- solid lines -->
+       <g  stroke="rgb(0,0,0)" fill="none">
+			<path d="M-193.0401512639275,-59.01618115868069 L-193.0401512639275,-62.60106687826645 " />
+			<path d="M-193.0401512639275,-62.60106687826645 L-211.42492757477774,-70.75668189032407 " />
+			<path d="M-212.83914113715082,-50.233211145695556 L-212.83914113715082,-53.81809686528132 " />
+			<path d="M-212.83914113715082,-53.81809686528132 L-231.22391744800106,-61.97371187733894 " />
+			<path d="M-231.22391744800106,-58.38882615775318 L-231.22391744800106,-61.97371187733894 " />
+			<path d="M-212.83914113715082,-50.233211145695556 L-231.22391744800106,-58.38882615775317 " />
+			<path d="M-193.0401512639275,-59.01618115868069 L-212.83914113715082,-50.23321114569556 " />
+			<path d="M-193.0401512639275,-62.60106687826645 L-212.83914113715082,-53.81809686528132 " />
+			<path d="M-211.4249275747777,-70.75668189032407 L-231.22391744800103,-61.97371187733894 " />
+
+       </g>
+    </g>
+    
+</svg>
+<text x="862" y="628" font-family="NanumGothic" font-size="20" fill="#003366">등각도</text><rect x="1100" y="1090" width="570" height="90" fill="white" stroke="black"/><text x="1110" y="1118" font-family="NanumGothic" font-size="20">TF2-P quartz_top 부품도</text><text x="1110" y="1146" font-family="NanumGothic" font-size="14">ThermoFlow-EDU 2.0 | 단위 mm | 3각법 | Rev 2.0 REVIEW</text><text x="1110" y="1168" font-family="NanumGothic" font-size="12">재질: 용융 석영 | 외형 28.00×26.00×4.000</text></svg>

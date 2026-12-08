@@ -1,0 +1,7 @@
+﻿path,part,direction,distance_mm,collisions,result
+셀(쿼츠 상판) 수직 인출 → 전면 인출,quartz_top,"(0, 0, 1)",40,needle_tube_h@10.0mm,FAIL
+쿼츠 상판 전면(-Y) 인출 (클램프 해제 후),quartz_top,"(0, -1, 0)",160,stage@5.0mm;open_reservoir@5.0mm,FAIL
+카세트 트레이 전면(-Y) 인출,cassette_tray,"(0, -1, 0)",160,end_block_syringe@35.0mm;syringe_barrel@55.0mm;plunger_rod@55.0mm,FAIL
+팬 카세트 후면(+Y) 인출,fan_cassette_60mm,"(0, 1, 0)",40,없음,PASS
+시린지 상부(+Z) 교체,syringe_barrel,"(0, 0, 1)",80,end_block_syringe@5.0mm;needle_tube_h@20.0mm,FAIL
+카메라 상부(+Z) 탈거,camera_body,"(0, 0, 1)",60,없음,PASS

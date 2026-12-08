@@ -1,0 +1,9 @@
+# run_vision.log | python 3.13.18 | 2026-12-08 12:49:12
+plain frames 54 void% 1.52
+{'cell': 'plain', 'condition': 'nominal', 'frames': 55, 'v1_MAE_mm': 0.2265, 'v1_output_pct': 100.0, 'v1_wrong_output_pct': np.float64(1.8), 'v2_MAE_mm': 0.115, 'v2_output_pct': 100.0, 'v2_wrong_output_pct': np.float64(1.8), 'v2_stop_frames': 0}
+{'cell': 'plain', 'condition': 'reflection', 'frames': 55, 'v1_MAE_mm': 0.9484, 'v1_output_pct': 100.0, 'v1_wrong_output_pct': np.float64(5.5), 'v2_MAE_mm': 0.3124, 'v2_output_pct': 100.0, 'v2_wrong_output_pct': np.float64(5.5), 'v2_stop_frames': 0}
+{'cell': 'plain', 'condition': 'blur_moderate', 'frames': 55, 'v1_MAE_mm': None, 'v1_output_pct': 0.0, 'v1_wrong_output_pct': 0.0, 'v2_MAE_mm': None, 'v2_output_pct': 0.0, 'v2_wrong_output_pct': 0.0, 'v2_stop_frames': 55}
+{'cell': 'plain', 'condition': 'low_contrast', 'frames': 55, 'v1_MAE_mm': 0.864, 'v1_output_pct': 100.0, 'v1_wrong_output_pct': np.float64(9.1), 'v2_MAE_mm': 0.1515, 'v2_output_pct': 98.2, 'v2_wrong_output_pct': np.float64(1.8), 'v2_stop_frames': 1}
+{'cell': 'plain', 'condition': 'transient_occlusion', 'frames': 55, 'v1_MAE_mm': 0.2303, 'v1_output_pct': 94.5, 'v1_wrong_output_pct': np.float64(1.8), 'v2_MAE_mm': 0.1282, 'v2_output_pct': 100.0, 'v2_wrong_output_pct': np.float64(1.8), 'v2_stop_frames': 0}
+{'cell': 'plain', 'condition': 'persistent_occlusion', 'frames': 55, 'v1_MAE_mm': 0.1391, 'v1_output_pct': 49.1, 'v1_wrong_output_pct': np.float64(0.0), 'v2_MAE_mm': 0.222, 'v2_output_pct': 49.1, 'v2_wrong_output_pct': np.float64(1.8), 'v2_stop_frames': 28}
+{'cell': 'plain', 'condition': 'severe_blur', 'frames': 55, 'v1_MAE_mm': None, 'v1_output_pct': 0.0, 'v1_wrong_output_pct': 0.0, 'v2_MAE_mm': None, 'v2_output_pct': 0.0, 'v2_wrong_output_pct': 0.0, 'v2_stop_frames': 55}
