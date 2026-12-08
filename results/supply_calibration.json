@@ -1,0 +1,29 @@
+{
+  "best": {
+    "k_Nmm": 150,
+    "dF_N": 3.0,
+    "backlash_mm": 0.04,
+    "C_f": 5e-14,
+    "first_s": 231.69,
+    "err1_pct": 47.47,
+    "err25_pct": 0.477,
+    "J": 0.4894
+  },
+  "prime_dist_mm": 0.21,
+  "prime_first_s": 12.07,
+  "validation": {
+    "revD_first_s": 12.07,
+    "revD_err1_pct": 47.47012985722865,
+    "midterm_revD": [
+      8.96,
+      40.964
+    ],
+    "mc2_first_s": 0.44,
+    "mc2_err1_pct": 4.121880156742996,
+    "midterm_mc2": [
+      1.62,
+      1.928
+    ]
+  },
+  "note": "k, ΔF, 백래시, C_f, 프라이밍 거리는 중간고사 보고 값에 맞춘 추정값(실측 아님). MC2 값은 보정에 쓰지 않은 독립 검증."
+}

@@ -19,9 +19,11 @@ import numpy as np
 @dataclass
 class ThermalPlant:
     mica_mm: float = 3.0
-    C_h: float = 45.0      # J/K
-    C_c: float = 30.0      # J/K
-    R_hc: float = 0.9      # K/W
+    # ISSUE-01 재보정 (scripts/calibrate_thermal.py): 중간고사 보고 1.0 응답(63 °C 78 s, 정착 114 s, 오버슈트 0.118 °C)을
+    # 재현하도록 맞춘 추정값. draft1 값(C_h 45, C_c 30, R_hc 0.9)은 중간고사 응답을 재현하지 못해 폐기(E1).
+    C_h: float = 74.34     # J/K
+    C_c: float = 15.29     # J/K
+    R_hc: float = 0.0750   # K/W
     T_amb: float = 25.0
     loss_split: float = 0.55  # 총 손실 중 히터측 비율 (간이)
 
@@ -78,8 +80,8 @@ def simulate_temperature(controller, plant: ThermalPlant, T_set_of_t, t_end=600.
 
 @dataclass
 class PIBaseline:
-    Kp: float = 2.0           # 1.0 구조에서 격자탐색으로 고른 최선 이득 (공정 비교)
-    Ki: float = 0.02
+    Kp: float = 3.90          # ISSUE-01: 중간고사 1.0 응답 재현용 보정 이득 (calibrate_thermal.py)
+    Ki: float = 0.00664
     P_max: float = 30.0
     name: str = "1.0 PI (baseline)"
     I0: float = 0.0
@@ -92,14 +94,15 @@ class PIBaseline:
 
 @dataclass
 class PI2:
-    Kp: float = 8.0           # scripts/run_control.py 의 ITAE 격자탐색 결과
-    Ki: float = 0.2
+    Kp: float = 16.0          # ISSUE-01 재보정 플랜트 + 동적 FF 에서 4개 시나리오(3/6 mm × 냉간/45→65) 최악값 기준 격자탐색
+    Ki: float = 0.8
     b: float = 1.0            # 설정치 가중 (2-DOF)
     Kaw: float = 0.5          # back-calculation 이득
-    ramp: float = 2.0         # °C/s 설정치 변화율 제한
+    ramp: float = 0.5         # °C/s 설정치 변화율 제한
     use_ff: bool = True
     P_max: float = 30.0
     R_hat_scale: float = 1.0  # 플랜트 R 추정 오차 모사
+    C_ff: float = 1.0         # 동적 FF 배율 (열용량 추정 정확도 모사)
     name: str = "2.0 PI+FF+AW"
     def reset(self):
         self.I = 0.0
@@ -110,7 +113,10 @@ class PI2:
             self.r = Tm
         step = np.clip(Ts - self.r, -self.ramp * dt, self.ramp * dt)
         self.r += step
-        ff = plant.steady_power(self.r) * self.R_hat_scale if self.use_ff else 0.0
+        ff = 0.0
+        if self.use_ff:
+            # 정적 FF(유지 전력) + 동적 FF(열용량 × 설정치 변화율). 동적 항은 ISSUE-01 재보정 후 냉간 기동 오버슈트(1.3 °C) 때문에 추가
+            ff = plant.steady_power(self.r) * self.R_hat_scale + self.C_ff * (plant.C_h + plant.C_c) * step / dt
         e = self.r - Tm
         v = self.Kp * (self.b * self.r - Tm) + self.I + ff
         u = float(np.clip(v, 0.0, self.P_max))

@@ -7,8 +7,9 @@
                    Δx_p = 2(F_net − Fk)/k 만큼 미끄러진다 (비감쇠 반주기 근사)
   유체:           C_f·dp/dt = A·dx_p/dt − p/R_out,   Q_out = p/R_out
 
-1.0 (baseline): 1/4 마이크로스텝, k=150 N/mm, b=0.04 mm, ΔF=Fs−Fk=2 N, 개방루프, 프라이밍 없음
-2.0 (new):      1/16 마이크로스텝, k=600 N/mm(직결 커플링), b=0.005 mm(예압 너트), ΔF=0.5 N(PTFE 가스켓)
+1.0 (baseline): 1/4 마이크로스텝, k=150 N/mm, b=0.04 mm, ΔF=Fs−Fk=3 N (보정 추정값), 개방루프, 프라이밍 없음
+MC2 가정:       중간고사에서 이미 제시한 가정 (600 N/mm, ΔF 0.5 N, b 0.01 mm + 명령 프라이밍). 2.0 신규 기능이 아님.
+2.0 (new):      MC2 가정을 CAD 부품으로 구체화(직결 커플링 600 N/mm, PTFE 가스켓 ΔF 0.5 N) + 신규: 1/16 마이크로스텝, 예압 너트 b=0.005 mm
                 + 압력센서 기반 프라이밍(백래시·예압 고속 소거) + 토출량 관측기(Q̂ = p̂/R̂_out)
                 + 누적 토출 체적 PI 보정 + 공급 부족 피드백(저장부 체적 추정 → 유량 상향, 상한 100 µL/min)
 수치는 모두 모델 가정값(이론/설계값)이며 실측이 아니다.
@@ -45,7 +46,12 @@ class SyringeHW:
     def mm_per_ustep(self):
         return self.lead_mm / (self.steps_rev * self.microstep)
 
-HW_V1 = SyringeHW("1.0", microstep=4, k_Nmm=150.0, backlash_mm=0.04, Fs=26.0, Fk=24.0)
+# ISSUE-01 재보정 (scripts/calibrate_supply.py): 1.0 의 k, ΔF, 백래시는 보고서에 없어 중간고사 보고 값
+# (첫 토출 222.52 s, 60 s 창 오차 40.964 %, 25 µL/min 1.49 %)에 맞춘 추정값. 잔차는 results/supply_calibration.json.
+HW_V1 = SyringeHW("1.0", microstep=4, k_Nmm=150.0, backlash_mm=0.04, Fs=27.0, Fk=24.0)
+# 중간고사 MC2 가정 (보고서 p13/p19): 600 N/mm, ΔF 0.5 N, 백래시 0.01 mm. 마이크로스텝은 1.0 과 동일(1/4).
+HW_MC2 = SyringeHW("MC2 가정(중간고사)", microstep=4, k_Nmm=600.0, backlash_mm=0.01, Fs=24.5, Fk=24.0)
+REVD_PRIME_MM = 0.21   # Rev D 명령 프라이밍 거리 (보정값, 첫 토출 8.96 s 목표 → 모델 12.07 s)
 HW_V2 = SyringeHW("2.0", microstep=16, k_Nmm=600.0, backlash_mm=0.005, Fs=24.5, Fk=24.0, p_sensor=True)
 
 @dataclass
@@ -55,6 +61,8 @@ class SupplyCtrl:
     shortage_fb: bool = False
     prime_speed_mm_s: float = 0.2
     prime_p_kPa: float = 0.5        # 압력 상승 감지 임계 (첫 토출 직전)
+    prime_mode: str = "pressure"    # "pressure": 압력센서로 종료 (2.0) / "command": 고정 거리 전진 (중간고사 Rev D 명령 프라이밍)
+    prime_dist_mm: float = 0.05     # command 모드 전진 거리
     Kp_vol: float = 0.02            # 1/s (누적 체적 오차 → 유량 보정)
     Ki_vol: float = 0.0005
     Q_max_uLmin: float = 100.0
@@ -81,7 +89,11 @@ def simulate_supply(hw: SyringeHW, ctrl: SupplyCtrl, Q_cmd_uLmin, t_end=900.0, d
         # ---- 공급 명령 결정 ----
         if priming:
             v_mm_s = ctrl.prime_speed_mm_s
-            if p / 1e3 >= ctrl.prime_p_kPa:   # 압력 센서로 프라이밍 종료
+            if ctrl.prime_mode == "command":
+                if pos_cmd >= ctrl.prime_dist_mm:     # 명령 거리 도달로 프라이밍 종료 (센서 없음)
+                    priming = False
+                    prime_done_t = t
+            elif p / 1e3 >= ctrl.prime_p_kPa:   # 압력 센서로 프라이밍 종료
                 priming = False
                 prime_done_t = t
             Q_set = 0.0
