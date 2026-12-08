@@ -1,0 +1,6573 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "c50dea4b-148a-4c65-824b-d276651c951d")
+  (paper "A2")
+  (title_block
+    (title "ThermoFlow-EDU 2.0 Control Rev G")
+    (date "2026-12-09")
+    (rev "G")
+    (comment 1 "Nets/pins from io_map_rev_f.json + 2-channel guard (GP10). Symbols are generic boxes with vendor pin names.")
+    (comment 2 "Prototype for review - not built, not safety-certified. Guard inputs are monitoring only, not safety-rated."))
+  (lib_symbols
+    (symbol "TF:J1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "24V_IN"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J1_1_1"
+        (pin power_out line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:F1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse 2A"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "F1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "F1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U1"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Reverse/surge protect"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U1_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U1_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin power_out line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:D1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TVS 33V"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "D1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "D1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U2"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Buck 24->5V"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U2_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U2_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin power_out line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:F2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F2"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse coil 0.5A"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "F2_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "F2_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:F5"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F5"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse fan 0.5A"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "F5_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "F5_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J6"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J6"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fan 24V tach"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J6_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J6_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:S1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "S1"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "E-STOP 2xNC"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "S1_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "S1_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "11"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "12"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "21"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "21"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "22"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "22"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:PS1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "PS1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Supply pressure switch NC"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "PS1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "PS1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:KT1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "KT1"
+        (at 0 7.85 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Temp. limiter (PT100)"
+        (at 0 -7.85 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "KT1_0_1"
+        (rectangle
+          (start -10.16 6.35)
+          (end 10.16 -6.35)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "KT1_1_1"
+        (pin passive line
+          (at -12.7 3.8099999999999996 0)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 1.2699999999999996 0)
+          (length 2.54)
+          (name "11"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.2700000000000005 0)
+          (length 2.54)
+          (name "14"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "14"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -3.8100000000000005 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 3.8099999999999996 180)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.2699999999999996 180)
+          (length 2.54)
+          (name "B+"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "B+"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.2700000000000005 180)
+          (length 2.54)
+          (name "B-"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "B-"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J7"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J7"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Limiter PT100"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J7_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J7_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:K3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "K3"
+        (at 0 10.39 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "PNOZ s4 safety relay"
+        (at 0 -10.39 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "K3_0_1"
+        (rectangle
+          (start -10.16 8.89)
+          (end 10.16 -8.89)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "K3_1_1"
+        (pin passive line
+          (at -12.7 6.3500000000000005 0)
+          (length 2.54)
+          (name "13"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "13"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 3.8100000000000005 0)
+          (length 2.54)
+          (name "14"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "14"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 1.2700000000000005 0)
+          (length 2.54)
+          (name "23"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "23"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.2699999999999996 0)
+          (length 2.54)
+          (name "24"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "24"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -3.8099999999999996 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -6.349999999999999 0)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 6.3500000000000005 180)
+          (length 2.54)
+          (name "S11"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "S11"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 3.8100000000000005 180)
+          (length 2.54)
+          (name "S12"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "S12"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.2700000000000005 180)
+          (length 2.54)
+          (name "S21"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "S21"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.2699999999999996 180)
+          (length 2.54)
+          (name "S22"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "S22"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -3.8099999999999996 180)
+          (length 2.54)
+          (name "S34"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "S34"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:S3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "S3"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "RESET pushbutton"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "S3_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "S3_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:K1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "K1"
+        (at 0 6.58 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LC1D09BD K1"
+        (at 0 -6.58 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "K1_0_1"
+        (rectangle
+          (start -10.16 5.08)
+          (end 10.16 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "K1_1_1"
+        (pin passive line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "21"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "21"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "22"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "22"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -2.54 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 2.54 180)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "1L1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1L1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -2.54 180)
+          (length 2.54)
+          (name "2T1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2T1"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:K2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "K2"
+        (at 0 6.58 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LC1D09BD K2"
+        (at 0 -6.58 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "K2_0_1"
+        (rectangle
+          (start -10.16 5.08)
+          (end 10.16 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "K2_1_1"
+        (pin passive line
+          (at -12.7 2.54 0)
+          (length 2.54)
+          (name "21"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "21"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "22"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "22"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -2.54 0)
+          (length 2.54)
+          (name "A1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 2.54 180)
+          (length 2.54)
+          (name "A2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "A2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "1L1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1L1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -2.54 180)
+          (length 2.54)
+          (name "2T1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2T1"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:F3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F3"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse heater 3A"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "F3_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "F3_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:F4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F4"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Fuse motor 2A"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "F4_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "F4_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U4"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Heater MOSFET"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U4_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U4_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:H1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Heater 24V"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "H1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "H1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R3"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R3_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R3_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:C1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "100u/35V"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "C1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U5"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U5"
+        (at 0 12.93 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "DRV8825"
+        (at 0 -12.93 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U5_0_1"
+        (rectangle
+          (start -10.16 11.43)
+          (end 10.16 -11.43)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U5_1_1"
+        (pin passive line
+          (at -12.7 8.89 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 6.3500000000000005 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 3.8100000000000005 0)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 1.2700000000000005 0)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.2699999999999996 0)
+          (length 2.54)
+          (name "5"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -3.8099999999999987 0)
+          (length 2.54)
+          (name "6"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -6.35 0)
+          (length 2.54)
+          (name "7"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -8.89 0)
+          (length 2.54)
+          (name "8"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 8.89 180)
+          (length 2.54)
+          (name "9"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 6.3500000000000005 180)
+          (length 2.54)
+          (name "10"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 3.8100000000000005 180)
+          (length 2.54)
+          (name "11"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.2700000000000005 180)
+          (length 2.54)
+          (name "12"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.2699999999999996 180)
+          (length 2.54)
+          (name "13"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "13"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -3.8099999999999987 180)
+          (length 2.54)
+          (name "14"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "14"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -6.35 180)
+          (length 2.54)
+          (name "15"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "15"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J2"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Stepper motor"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J2_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J2_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U3"
+        (at 0 15.469999999999999 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Raspberry Pi Pico"
+        (at 0 -15.469999999999999 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U3_0_1"
+        (rectangle
+          (start -10.16 13.969999999999999)
+          (end 10.16 -13.969999999999999)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U3_1_1"
+        (pin passive line
+          (at -12.7 11.43 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 8.89 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 6.35 0)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 3.8099999999999996 0)
+          (length 2.54)
+          (name "5"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 1.2699999999999996 0)
+          (length 2.54)
+          (name "6"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.2699999999999996 0)
+          (length 2.54)
+          (name "7"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -3.8100000000000005 0)
+          (length 2.54)
+          (name "9"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -6.350000000000001 0)
+          (length 2.54)
+          (name "10"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -8.89 0)
+          (length 2.54)
+          (name "11"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "11"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -11.43 0)
+          (length 2.54)
+          (name "12"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "12"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 11.43 180)
+          (length 2.54)
+          (name "14"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "14"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 8.89 180)
+          (length 2.54)
+          (name "21"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "21"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 6.35 180)
+          (length 2.54)
+          (name "22"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "22"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 3.8099999999999996 180)
+          (length 2.54)
+          (name "24"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "24"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.2699999999999996 180)
+          (length 2.54)
+          (name "25"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "25"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.2699999999999996 180)
+          (length 2.54)
+          (name "26"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "26"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin power_out line
+          (at 12.7 -3.8100000000000005 180)
+          (length 2.54)
+          (name "36"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "36"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -6.350000000000001 180)
+          (length 2.54)
+          (name "38"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "38"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -8.89 180)
+          (length 2.54)
+          (name "39"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "39"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R1"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R1_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R1_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R2"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R2_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R2_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R4"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R4_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R4_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R5"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R5"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "4k7"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R5_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R5_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R6"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R6"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "4k7"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R6_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R6_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U9"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U9"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Diff. pressure (cooling)"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U9_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U9_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U8"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U8"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "LED driver"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U8_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U8_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U6"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U6"
+        (at 0 9.12 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MAX31865 #0"
+        (at 0 -9.12 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U6_0_1"
+        (rectangle
+          (start -10.16 7.619999999999999)
+          (end 10.16 -7.619999999999999)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U6_1_1"
+        (pin passive line
+          (at -12.7 5.079999999999999 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 2.539999999999999 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -8.881784197001252e-16 0)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -2.540000000000001 0)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -5.080000000000001 0)
+          (length 2.54)
+          (name "5"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 5.079999999999999 180)
+          (length 2.54)
+          (name "6"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 2.539999999999999 180)
+          (length 2.54)
+          (name "7"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -8.881784197001252e-16 180)
+          (length 2.54)
+          (name "8"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -2.540000000000001 180)
+          (length 2.54)
+          (name "9"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -5.080000000000001 180)
+          (length 2.54)
+          (name "10"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:U7"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U7"
+        (at 0 9.12 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MAX31865 #1"
+        (at 0 -9.12 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "U7_0_1"
+        (rectangle
+          (start -10.16 7.619999999999999)
+          (end 10.16 -7.619999999999999)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "U7_1_1"
+        (pin passive line
+          (at -12.7 5.079999999999999 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 2.539999999999999 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -8.881784197001252e-16 0)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -2.540000000000001 0)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -5.080000000000001 0)
+          (length 2.54)
+          (name "5"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "5"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 5.079999999999999 180)
+          (length 2.54)
+          (name "6"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "6"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 2.539999999999999 180)
+          (length 2.54)
+          (name "7"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "7"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -8.881784197001252e-16 180)
+          (length 2.54)
+          (name "8"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "8"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -2.540000000000001 180)
+          (length 2.54)
+          (name "9"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "9"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -5.080000000000001 180)
+          (length 2.54)
+          (name "10"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "10"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J3"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "PT100 #0 (4-wire)"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J3_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J3_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J4"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "PT100 #1 (4-wire)"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J4_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J4_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:C2"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C2"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10u"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C2_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "C2_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R7"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R7"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R7_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R7_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R8"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R8"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "1k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R8_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R8_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:C3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C3"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "100n"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C3_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "C3_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:J8"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J8"
+        (at 0 5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "Guard switch 1NC+1NO"
+        (at 0 -5.3100000000000005 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "J8_0_1"
+        (rectangle
+          (start -10.16 3.81)
+          (end 10.16 -3.81)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "J8_1_1"
+        (pin passive line
+          (at -12.7 1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at -12.7 -1.27 0)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 1.27 180)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "3"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 -1.27 180)
+          (length 2.54)
+          (name "4"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "4"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R9"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R9"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "10k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R9_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R9_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:R10"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R10"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "1k"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R10_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "R10_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0)))))))
+    (symbol "TF:C4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C4"
+        (at 0 4.04 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "100n"
+        (at 0 -4.04 0)
+        (effects
+          (font
+            (size 1.0 1.0))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "C4_0_1"
+        (rectangle
+          (start -10.16 2.54)
+          (end 10.16 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "C4_1_1"
+        (pin passive line
+          (at -12.7 0.0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "1"
+            (effects
+              (font
+                (size 1.0 1.0)))))
+        (pin passive line
+          (at 12.7 0.0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.0 1.0))))
+          (number "2"
+            (effects
+              (font
+                (size 1.0 1.0))))))))
+  (symbol
+    (lib_id "TF:J1")
+    (at 30.48 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1819f4af-3efe-4407-9d52-b326ea188368")
+    (property "Reference" "J1"
+      (at 30.48 28.980000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "24V_IN"
+      (at 30.48 37.06 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 30.48 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "c687cdcd-3da2-4d0c-ae1e-06ddf56c4a27"))
+    (pin "2"
+      (uuid "be86fe67-a4a0-42ab-82dd-efd6c28a2709"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J1")
+          (unit 1)))))
+  (label "VIN"
+    (at 17.78 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "e850239c-1d7e-456b-8aa6-95d62dca71f4"))
+  (label "GND"
+    (at 43.18 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a129efc2-68cd-4c5b-9afe-70f27d7c6413"))
+  (symbol
+    (lib_id "TF:F1")
+    (at 91.44 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8f05f6f3-6c13-43f2-81c0-9a7f6c0afd3c")
+    (property "Reference" "F1"
+      (at 91.44 28.980000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fuse 2A"
+      (at 91.44 37.06 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 91.44 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 91.44 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7e34373c-678f-466e-a338-f3791abb11c1"))
+    (pin "2"
+      (uuid "6e7db0bb-de6d-445f-817f-6bbe65d927cc"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "F1")
+          (unit 1)))))
+  (label "VIN"
+    (at 78.74 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "4613cb46-aec7-4168-992c-61c67a516d2b"))
+  (label "BUS_FUSED"
+    (at 104.14 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "284159e2-f87e-4e10-9dc3-b0359d60233a"))
+  (symbol
+    (lib_id "TF:U1")
+    (at 152.4 34.29 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8abab238-7071-4927-ac1f-fc8e56fa0865")
+    (property "Reference" "U1"
+      (at 152.4 28.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Reverse/surge protect"
+      (at 152.4 39.6 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 152.4 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 152.4 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "934cf1bb-df16-4973-98d8-3d112aac57ac"))
+    (pin "2"
+      (uuid "d95bb195-6791-43fd-9097-efa46ed9a4a4"))
+    (pin "3"
+      (uuid "242cbc75-a20d-42ee-b58a-ffdf3d5d2732"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U1")
+          (unit 1)))))
+  (label "BUS_FUSED"
+    (at 139.7 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "7f1b3b7d-2211-4d13-9369-9a1a9476543f"))
+  (label "GND"
+    (at 139.7 35.56 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "22fcd7c2-b70f-4fd3-9dfd-fe3fcd61d524"))
+  (label "P24_ALWAYS"
+    (at 165.1 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "0bb7663d-8fa5-4395-96ac-cc4f4b0b2d97"))
+  (symbol
+    (lib_id "TF:D1")
+    (at 213.35999999999999 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5a572f9d-0d80-4788-92e6-a8720554f4b9")
+    (property "Reference" "D1"
+      (at 213.35999999999999 28.980000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "TVS 33V"
+      (at 213.35999999999999 37.06 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 213.35999999999999 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.35999999999999 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5c9d7491-616a-4a65-979c-10c71c8c9651"))
+    (pin "2"
+      (uuid "6f553637-1a47-430c-9725-fc2c062e02f8"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "D1")
+          (unit 1)))))
+  (label "P24_ALWAYS"
+    (at 200.66 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "f840d9b5-d312-44cf-ba39-32c71273b1b1"))
+  (label "GND"
+    (at 226.06 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "308a3ca7-3f8d-4199-9dda-9315d526f144"))
+  (symbol
+    (lib_id "TF:U2")
+    (at 274.32 34.29 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "efa08611-9e33-481f-8f2c-4318e618dc5e")
+    (property "Reference" "U2"
+      (at 274.32 28.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Buck 24->5V"
+      (at 274.32 39.6 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 274.32 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 274.32 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8ade1b0c-5226-4173-8da2-6f2c24ab2093"))
+    (pin "2"
+      (uuid "4c414d08-dd96-4fa3-8d3d-d9bc2a032a97"))
+    (pin "3"
+      (uuid "419a4294-bb3f-4e59-9f19-a6bc5becb69c"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U2")
+          (unit 1)))))
+  (label "P24_ALWAYS"
+    (at 261.62 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "2e053cbe-7fed-437d-85b1-eb984e5eaa0d"))
+  (label "GND"
+    (at 261.62 35.56 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "7f781c0c-1e0c-4544-ac17-457989d6e698"))
+  (label "P5_LOGIC"
+    (at 287.02 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ff9bc08f-73ed-4f89-9d18-f5a7d29bf2d7"))
+  (symbol
+    (lib_id "TF:F2")
+    (at 335.28000000000003 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b779bf95-a046-4406-8273-72e29d6bfb2a")
+    (property "Reference" "F2"
+      (at 335.28000000000003 28.980000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fuse coil 0.5A"
+      (at 335.28000000000003 37.06 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 335.28000000000003 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28000000000003 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "fe0de571-6431-40f9-ab5e-dfa8a9f4970f"))
+    (pin "2"
+      (uuid "d4619749-293d-4a7b-9cf7-296f939f7cd4"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "F2")
+          (unit 1)))))
+  (label "P24_ALWAYS"
+    (at 322.58 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "03e82eb6-1fc1-476f-bdc9-835466381c42"))
+  (label "P24_COIL"
+    (at 347.98 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ce3267ed-ef88-4a71-8ece-19fa0da3eacf"))
+  (symbol
+    (lib_id "TF:F5")
+    (at 396.24 33.02 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f503905f-d45f-4d28-b0b1-5a83673fa9cd")
+    (property "Reference" "F5"
+      (at 396.24 28.980000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fuse fan 0.5A"
+      (at 396.24 37.06 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 396.24 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 396.24 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b5c829da-ea72-45bc-87b3-166067486433"))
+    (pin "2"
+      (uuid "40e30a82-9837-49f8-9dfb-080a333c505e"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "F5")
+          (unit 1)))))
+  (label "P24_ALWAYS"
+    (at 383.54 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "1b63de21-0074-4680-a8e3-dd5b2b3266ec"))
+  (label "P24_FAN"
+    (at 408.94 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "20d02b9b-6f06-4719-9130-aeb9412b6f8d"))
+  (symbol
+    (lib_id "TF:J6")
+    (at 457.20000000000005 34.29 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "683586d0-4e34-4d6a-99a1-d6dcc55e5f43")
+    (property "Reference" "J6"
+      (at 457.20000000000005 28.98 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fan 24V tach"
+      (at 457.20000000000005 39.6 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 457.20000000000005 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 457.20000000000005 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "cf6028a8-5795-4b43-a61c-3a5a75154140"))
+    (pin "2"
+      (uuid "d6001803-c994-4122-968c-96abefb6f4d4"))
+    (pin "3"
+      (uuid "55420ec0-bd28-414f-930a-b937028b9692"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J6")
+          (unit 1)))))
+  (label "P24_FAN"
+    (at 444.5 33.02 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "efbfc747-bae6-4cf1-90c7-c4be1a7a06f5"))
+  (label "GND"
+    (at 444.5 35.56 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "76c910da-a82e-481a-9ecd-bef411d8e42f"))
+  (label "FAN_TACH"
+    (at 469.9 33.02 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "9a37ac92-f2db-49fa-bf8b-d5cdff71918d"))
+  (symbol
+    (lib_id "TF:S1")
+    (at 30.48 57.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4e880315-edde-4dbd-b60c-92f9448ce216")
+    (property "Reference" "S1"
+      (at 30.48 51.839999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "E-STOP 2xNC"
+      (at 30.48 62.46 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 30.48 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "11"
+      (uuid "94205f8f-cad7-48c0-993a-9ca9de419426"))
+    (pin "12"
+      (uuid "77b0ed98-17d8-4c78-aa92-531097dc9f9d"))
+    (pin "21"
+      (uuid "5327ca0b-65f7-4abc-abbd-e85cdaabbff8"))
+    (pin "22"
+      (uuid "3dd514f6-f750-41f6-94ba-80823869b16f"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "S1")
+          (unit 1)))))
+  (label "CH1_TEST"
+    (at 17.78 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "0603465d-4311-4105-9195-998d28306d9f"))
+  (label "E1"
+    (at 17.78 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "e3c37954-4819-471e-b803-03596d1b5321"))
+  (label "CH2_TEST"
+    (at 43.18 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "7afc0698-98d4-43ce-8fd5-9a8052c0c4a8"))
+  (label "E2"
+    (at 43.18 58.42 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "24116810-a1b4-475e-85e3-70cb3850f873"))
+  (symbol
+    (lib_id "TF:PS1")
+    (at 91.44 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f9428098-1f01-4fa1-8235-6137ba74e984")
+    (property "Reference" "PS1"
+      (at 91.44 51.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Supply pressure switch NC"
+      (at 91.44 59.92 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 91.44 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 91.44 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "2"
+      (uuid "9ee92462-de05-4f36-8f15-b20f23da7fed"))
+    (pin "3"
+      (uuid "6de1c199-b9a2-4cc8-9254-777d7573e69d"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "PS1")
+          (unit 1)))))
+  (label "CH1_OK"
+    (at 78.74 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "1310979f-3e53-4f33-ac7b-6adac9150453"))
+  (label "E1"
+    (at 104.14 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ada9c743-393f-453e-b1df-8ac7dd16fbd3"))
+  (symbol
+    (lib_id "TF:KT1")
+    (at 152.4 59.69 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "686bfc36-c3aa-464a-9393-95c8127cc43c")
+    (property "Reference" "KT1"
+      (at 152.4 51.839999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Temp. limiter (PT100)"
+      (at 152.4 67.53999999999999 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 152.4 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 152.4 59.69 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "A"
+      (uuid "ec4420fd-8fd8-457d-a2da-5f42aeec79aa"))
+    (pin "11"
+      (uuid "712bada2-649e-4936-a82b-afec5b7896f3"))
+    (pin "14"
+      (uuid "f07a36f2-3d0b-4d70-8c2b-11a4225ede35"))
+    (pin "A1"
+      (uuid "dc03fb0f-ce24-4cfc-b8bf-2c36565618d1"))
+    (pin "A2"
+      (uuid "f8374cc4-8d18-4537-9c13-1d79b6a31b28"))
+    (pin "B+"
+      (uuid "0904e4ee-2f34-4a5b-a94e-ee3b553faa6c"))
+    (pin "B-"
+      (uuid "f3e564e2-cba3-467e-abe3-bae6e1425ba3"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "KT1")
+          (unit 1)))))
+  (label "TA"
+    (at 139.7 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "aee73217-861a-40ae-ad63-94402b916f30"))
+  (label "E2"
+    (at 139.7 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "c25ef49b-2e54-4c5e-8af5-75d226120ab4"))
+  (label "CH2_OK"
+    (at 139.7 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "194e3e6c-747d-4c22-8ec2-c70cb59878fb"))
+  (label "P24_COIL"
+    (at 139.7 63.5 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "13b47872-0e5a-4e5b-b7bc-4d7acd49bbcf"))
+  (label "GND"
+    (at 165.1 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "fcf70396-a49f-4e8a-bb3e-210d81307ef8"))
+  (label "TB1"
+    (at 165.1 58.42 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "8dc71d95-1af9-4c35-b874-8eecfc07f233"))
+  (label "TB2"
+    (at 165.1 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ad6e80ab-e92e-43ad-8ed8-356c10af2337"))
+  (symbol
+    (lib_id "TF:J7")
+    (at 213.35999999999999 57.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1e7fdb86-a0c1-45f2-ba86-852de5c3d060")
+    (property "Reference" "J7"
+      (at 213.35999999999999 51.839999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Limiter PT100"
+      (at 213.35999999999999 62.46 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 213.35999999999999 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.35999999999999 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "187008a8-0de7-485f-8dcd-725aaefe8e41"))
+    (pin "2"
+      (uuid "804cddb4-3b96-4d51-a71e-bc2e5cd3ffc0"))
+    (pin "3"
+      (uuid "f55dfafc-bc97-44f1-aa70-cfe13a5d8b21"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J7")
+          (unit 1)))))
+  (label "TA"
+    (at 200.66 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "24501a34-74f5-475f-8a23-949934574643"))
+  (label "TB1"
+    (at 200.66 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "cf705b7c-5ed8-4b9d-a354-d3ba6baba79a"))
+  (label "TB2"
+    (at 226.06 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "45a1d321-4563-4acc-a6b1-ff7f44839b27"))
+  (symbol
+    (lib_id "TF:K3")
+    (at 274.32 62.230000000000004 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d1b33f7c-a1ab-4fd7-be62-55ffd5c4063a")
+    (property "Reference" "K3"
+      (at 274.32 51.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "PNOZ s4 safety relay"
+      (at 274.32 72.62 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 274.32 62.230000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 274.32 62.230000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "13"
+      (uuid "0d773f16-da53-4596-80cf-7a644425f973"))
+    (pin "14"
+      (uuid "8e741179-a14e-49dd-bdb0-5f3424174ad8"))
+    (pin "23"
+      (uuid "f723c237-ac1d-462e-be1a-478a52b5ce80"))
+    (pin "24"
+      (uuid "de46050f-fdfd-4c6b-b962-ce28ddf0c295"))
+    (pin "A1"
+      (uuid "62dd9728-c022-43dc-9b09-51850c24894a"))
+    (pin "A2"
+      (uuid "2cd7aac1-2615-4f66-bdd8-5ccfd90b1365"))
+    (pin "S11"
+      (uuid "9c99bce3-1267-460b-ad95-78c897f103d0"))
+    (pin "S12"
+      (uuid "b6a4c830-f40c-49a4-88f7-fe8f101fef88"))
+    (pin "S21"
+      (uuid "03931de9-ecfe-4184-a565-dd3448a95036"))
+    (pin "S22"
+      (uuid "b78bdb85-536e-41f1-bfee-e1e8fd8cfa8d"))
+    (pin "S34"
+      (uuid "22d51441-321d-4825-9c90-d62d7ee01c20"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "K3")
+          (unit 1)))))
+  (label "P24_COIL"
+    (at 261.62 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "63d9e97b-3139-4cc7-8896-147e48d79c8d"))
+  (label "COIL1"
+    (at 261.62 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "1abe33cc-333c-43de-99f1-83b5b86c546c"))
+  (label "P24_COIL"
+    (at 261.62 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "e1a32f99-8600-453c-ad0e-a7bfa29aa648"))
+  (label "COIL2"
+    (at 261.62 63.5 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "fe69c47b-28ef-4693-a2c3-7a29510420a1"))
+  (label "P24_COIL"
+    (at 261.62 66.04 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "70471e98-d373-4d0e-8bf6-c953cecedda5"))
+  (label "GND"
+    (at 261.62 68.58 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "494f6b95-859c-4d6c-8380-2f4038932f0e"))
+  (label "CH1_TEST"
+    (at 287.02 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "adcf482c-7d65-40fb-a725-eaa2ff44657c"))
+  (label "CH1_OK"
+    (at 287.02 58.42 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "dcd6d43e-aff2-4f40-959b-58575ee2080a"))
+  (label "CH2_TEST"
+    (at 287.02 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "7d7999b0-af29-4944-9050-70b1edb17125"))
+  (label "CH2_OK"
+    (at 287.02 63.5 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a612cbd5-9f9f-4a36-8894-9b54070011f0"))
+  (label "START_FB"
+    (at 287.02 66.04 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "90d91bbb-b196-42c5-8101-e93b7e13b8b8"))
+  (symbol
+    (lib_id "TF:S3")
+    (at 335.28000000000003 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1e25585f-e10e-433b-b98e-47c03c219a62")
+    (property "Reference" "S3"
+      (at 335.28000000000003 51.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "RESET pushbutton"
+      (at 335.28000000000003 59.92 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 335.28000000000003 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28000000000003 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "680589a9-2206-43aa-b21d-6a14653ab2c3"))
+    (pin "2"
+      (uuid "03e161e4-0583-48f0-90f5-8473710efd91"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "S3")
+          (unit 1)))))
+  (label "CH1_OK"
+    (at 322.58 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "81d1bf50-c6d4-4df6-9a51-bc54b7aa1ea3"))
+  (label "RESET_NC1"
+    (at 347.98 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ee603bf1-1e51-40c7-a0f8-3ebaf4fa32cd"))
+  (symbol
+    (lib_id "TF:K1")
+    (at 396.24 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b3dcb7d5-f251-40fa-aec5-8b16a45d1f03")
+    (property "Reference" "K1"
+      (at 396.24 51.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LC1D09BD K1"
+      (at 396.24 65.0 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 396.24 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 396.24 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "21"
+      (uuid "6006719e-90f8-4a28-aa96-d7929f510dd1"))
+    (pin "22"
+      (uuid "426511da-fbdd-49b5-8685-657e9a4093c0"))
+    (pin "A1"
+      (uuid "5bf6c800-c1ac-44b1-8dfd-5c4347e56fab"))
+    (pin "A2"
+      (uuid "f956d98b-ea25-4ad5-b063-f2e4e5bf6449"))
+    (pin "1L1"
+      (uuid "a7c05c55-541e-4874-8449-9445db3aec17"))
+    (pin "2T1"
+      (uuid "41f55db9-71bd-413f-8bfe-f503bfd9b513"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "K1")
+          (unit 1)))))
+  (label "RESET_NC1"
+    (at 383.54 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "9d0d191d-0506-4b16-92a0-5e9fda8c26ff"))
+  (label "RESET_NC2"
+    (at 383.54 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "4b3087b4-ff00-4838-b886-39143b8bd6d7"))
+  (label "COIL1"
+    (at 383.54 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "12c93815-77e0-42d1-b0b5-34cb34f881c5"))
+  (label "GND"
+    (at 408.94 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "db637f91-4761-4777-ba25-00905f3b9d8a"))
+  (label "P24_ALWAYS"
+    (at 408.94 58.42 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "58d70062-89bb-4157-8575-e834aa26c0a8"))
+  (label "SAFE_MID"
+    (at 408.94 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "2f223255-dc29-4121-bc6b-fca892ce0aa4"))
+  (symbol
+    (lib_id "TF:K2")
+    (at 457.20000000000005 58.42 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "011df685-cb6a-4e45-853b-d63a363ac26c")
+    (property "Reference" "K2"
+      (at 457.20000000000005 51.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LC1D09BD K2"
+      (at 457.20000000000005 65.0 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 457.20000000000005 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 457.20000000000005 58.42 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "21"
+      (uuid "8bcd27ae-abc5-412a-848b-5041d8e4a511"))
+    (pin "22"
+      (uuid "45cfa50f-d3d5-4f6c-92a0-0885600a2a08"))
+    (pin "A1"
+      (uuid "dacf9e9c-dfa6-451f-9113-801d59e7c9c1"))
+    (pin "A2"
+      (uuid "a0a1aaa6-a4e9-4363-9ebd-44b53219d18d"))
+    (pin "1L1"
+      (uuid "51505eef-a4c0-4018-bad6-1683fa7efe2a"))
+    (pin "2T1"
+      (uuid "8b091290-be6d-4f45-a0df-53b38c3ea064"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "K2")
+          (unit 1)))))
+  (label "RESET_NC2"
+    (at 444.5 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "2cf76ed2-3872-458e-8c61-b6936ee37f9c"))
+  (label "START_FB"
+    (at 444.5 58.42 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "e972cefc-cd4e-461f-8fc8-eb3f47040cbd"))
+  (label "COIL2"
+    (at 444.5 60.96 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "74f5f65a-bae2-4693-a2f9-a0a927b0cf0b"))
+  (label "GND"
+    (at 469.9 55.88 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "cb9f954f-06ab-41e3-89b5-69d33da1df01"))
+  (label "SAFE_MID"
+    (at 469.9 58.42 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "2626d113-8e0e-45be-8680-f8e307ef1ac1"))
+  (label "P24_SAFE"
+    (at 469.9 60.96 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "1b8c3aee-368c-446a-9a99-deaff8b70d7b"))
+  (symbol
+    (lib_id "TF:F3")
+    (at 30.48 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "41a85a15-f732-47ff-80b1-d5d73f76afa0")
+    (property "Reference" "F3"
+      (at 30.48 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fuse heater 3A"
+      (at 30.48 92.94000000000001 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 30.48 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9c8ee6df-2f5b-4389-9c4d-e5d0c6d2fb1a"))
+    (pin "2"
+      (uuid "e9f4d47c-bcab-4c17-bea9-0a3eb00566ad"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "F3")
+          (unit 1)))))
+  (label "P24_SAFE"
+    (at 17.78 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "88ff7e07-f38d-4a69-9b9a-f8a0dbe74b04"))
+  (label "HEAT_24"
+    (at 43.18 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "92d03dd0-e34e-4e09-a0f2-919e8d8ceccd"))
+  (symbol
+    (lib_id "TF:F4")
+    (at 91.44 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "6e15dec3-6834-4ae9-8e15-ea1c1aec7b50")
+    (property "Reference" "F4"
+      (at 91.44 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Fuse motor 2A"
+      (at 91.44 92.94000000000001 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 91.44 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 91.44 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "2271962a-f3ed-44f7-a1df-3218032f8f64"))
+    (pin "2"
+      (uuid "e27fbe48-1bce-4368-8434-2b4376b30cf3"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "F4")
+          (unit 1)))))
+  (label "P24_SAFE"
+    (at 78.74 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "6e041bbb-ac11-4a85-b623-d80e6627a82b"))
+  (label "MOTOR_24"
+    (at 104.14 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "fa6ea6b4-22b1-41f5-bf90-93c89af500d7"))
+  (symbol
+    (lib_id "TF:U4")
+    (at 152.4 90.17 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "91a0e634-109f-401c-89e1-e44a2d783dac")
+    (property "Reference" "U4"
+      (at 152.4 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Heater MOSFET"
+      (at 152.4 95.48 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 152.4 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 152.4 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "304f3f53-edf9-4552-ba9d-a321f25c91f8"))
+    (pin "2"
+      (uuid "ee4c4c18-c7cf-475f-923e-a4e53987ca93"))
+    (pin "3"
+      (uuid "64f6890b-4ddb-4801-bc80-940db7fa5863"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U4")
+          (unit 1)))))
+  (label "HEAT_PWM"
+    (at 139.7 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "f0eaf640-1439-4128-ada9-ae2e8eb74bdd"))
+  (label "GND"
+    (at 139.7 91.44 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "25090364-665a-484b-8a9a-14d434082161"))
+  (label "HEATER_RETURN"
+    (at 165.1 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a5082c1a-0529-4c3d-bd4f-aee3af507550"))
+  (symbol
+    (lib_id "TF:H1")
+    (at 213.35999999999999 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d7fe37a2-c2b9-4a8d-b30d-88afcbed9e20")
+    (property "Reference" "H1"
+      (at 213.35999999999999 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Heater 24V"
+      (at 213.35999999999999 92.94000000000001 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 213.35999999999999 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.35999999999999 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "f4744f62-6e3b-4050-82d5-3a47fbeaad7d"))
+    (pin "2"
+      (uuid "978a282f-2665-4e39-bf0d-06cb786a6b1d"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "H1")
+          (unit 1)))))
+  (label "HEAT_24"
+    (at 200.66 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "df4022e7-dff8-4064-91f6-0a3bb58a595d"))
+  (label "HEATER_RETURN"
+    (at 226.06 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ec5e7245-9772-4365-a7ea-041ef1c84209"))
+  (symbol
+    (lib_id "TF:R3")
+    (at 274.32 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "29992de5-efef-4297-8e65-ed62aa99e2c2")
+    (property "Reference" "R3"
+      (at 274.32 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 274.32 92.94000000000001 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 274.32 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 274.32 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "90a0faef-d1a5-4d51-abeb-d2da3731a252"))
+    (pin "2"
+      (uuid "0f55027c-ba2b-452a-9e42-428eb1596ca6"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R3")
+          (unit 1)))))
+  (label "HEAT_PWM"
+    (at 261.62 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "737aa405-40aa-4436-8c56-9e2a2a2c1dcb"))
+  (label "GND"
+    (at 287.02 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "54fc620a-127f-4ef9-bc0e-2fb8e7013e3f"))
+  (symbol
+    (lib_id "TF:C1")
+    (at 335.28000000000003 88.9 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a6247b36-ed88-4e62-9ed3-f608833619ce")
+    (property "Reference" "C1"
+      (at 335.28000000000003 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100u/35V"
+      (at 335.28000000000003 92.94000000000001 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 335.28000000000003 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28000000000003 88.9 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "086e7581-026f-41e0-93ca-02021525bf63"))
+    (pin "2"
+      (uuid "d520886f-c0fc-4931-909f-06fd2e1b3daf"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "C1")
+          (unit 1)))))
+  (label "MOTOR_24"
+    (at 322.58 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "0012de41-972e-4c25-be54-32277688e6a0"))
+  (label "GND"
+    (at 347.98 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "64bb76af-1a7b-4e0c-881b-effd7f508f9b"))
+  (symbol
+    (lib_id "TF:U5")
+    (at 396.24 97.79 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a5994492-a2ae-4159-bfc9-9174d65f4e2d")
+    (property "Reference" "U5"
+      (at 396.24 84.86000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "DRV8825"
+      (at 396.24 110.72 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 396.24 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 396.24 97.79 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "30fa8446-994d-4535-9249-91a8dbd92745"))
+    (pin "2"
+      (uuid "729a3414-9150-465c-b899-b04e9e426275"))
+    (pin "3"
+      (uuid "63bae37e-ba8f-467b-afe6-50c107739a44"))
+    (pin "4"
+      (uuid "281ef116-4301-4aa2-a045-da0dbb8883c6"))
+    (pin "5"
+      (uuid "8e525ed8-b52d-4d33-8a3b-8563bfd7c050"))
+    (pin "6"
+      (uuid "4b58e4d1-5faa-48cd-996a-3c95ba9ea623"))
+    (pin "7"
+      (uuid "1dc36bbc-45b8-4711-a8b3-8e364083f1b6"))
+    (pin "8"
+      (uuid "6d82e399-7aca-4fbb-8b02-c4e89ade2bee"))
+    (pin "9"
+      (uuid "48ef2e9b-3895-482e-91ef-c56d697010ea"))
+    (pin "10"
+      (uuid "d45e3eba-8fd4-416e-a272-5af8f2faf790"))
+    (pin "11"
+      (uuid "b1107f98-dce1-4975-9834-bc1fcc18b00d"))
+    (pin "12"
+      (uuid "38f7c0eb-d563-4d9d-aa91-9cc4547f4533"))
+    (pin "13"
+      (uuid "eff628e5-7744-4352-b93d-31303a8e0221"))
+    (pin "14"
+      (uuid "f8afd6a3-7ea9-4cf1-9892-b32530761261"))
+    (pin "15"
+      (uuid "3798b1d1-8c0b-4761-9ef2-5dd921f3d319"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U5")
+          (unit 1)))))
+  (label "MOTOR_24"
+    (at 383.54 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "ef2bfbda-597c-43ea-a42d-7099de93b8af"))
+  (label "GND"
+    (at 383.54 91.44 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "4b35d4e5-1065-49f5-bdb7-05209a0c6f17"))
+  (label "STEP"
+    (at 383.54 93.98 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "59530ef1-eceb-41db-9566-bc0ba4aa1dd8"))
+  (label "DIR"
+    (at 383.54 96.52 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "8b19dcb1-ff59-4a58-8a03-fee4e8056751"))
+  (label "MOTOR_NEN"
+    (at 383.54 99.06 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "ee8ba4eb-5b5d-4f58-8fe2-22a5b9c1b748"))
+  (label "MOTOR_FAULT"
+    (at 383.54 101.6 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "f1251068-e390-498c-9be4-29ddab03b560"))
+  (label "GND"
+    (at 383.54 104.14 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "c45ff9d4-67fa-4f0d-ab0d-958a81c76007"))
+  (label "GND"
+    (at 383.54 106.68 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "f7b09963-5e7f-4a83-8eff-b33cf613a1af"))
+  (label "P3V3"
+    (at 408.94 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "69eacf66-9567-418c-b3b2-317d2276a217"))
+  (label "P3V3"
+    (at 408.94 91.44 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "fb201f53-95fe-4b7a-a5ac-b998169c7e7b"))
+  (label "P3V3"
+    (at 408.94 93.98 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "f0ca723a-a501-4ac2-9723-9acd4cf4d960"))
+  (label "A1"
+    (at 408.94 96.52 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "277dc6c6-6721-462c-ae1b-953083ad69ab"))
+  (label "A2"
+    (at 408.94 99.06 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "5262c0f8-1bb7-44db-a574-a0a7f109b6ef"))
+  (label "B1"
+    (at 408.94 101.6 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "5780881f-3474-4ae4-9c2d-254a20e7023a"))
+  (label "B2"
+    (at 408.94 104.14 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "63645c26-bdd6-43a0-a123-2486245a80eb"))
+  (symbol
+    (lib_id "TF:J2")
+    (at 457.20000000000005 90.17 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "cf7bfa32-af37-4e83-b29c-272d4999212e")
+    (property "Reference" "J2"
+      (at 457.20000000000005 84.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Stepper motor"
+      (at 457.20000000000005 95.48 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 457.20000000000005 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 457.20000000000005 90.17 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "429a90b8-790b-4da9-aee9-1ea7be944030"))
+    (pin "2"
+      (uuid "c8f04183-1286-45d5-9074-c60783f87d5a"))
+    (pin "3"
+      (uuid "cd556f74-301b-4955-bcce-dfa8f921a845"))
+    (pin "4"
+      (uuid "729f6a23-f65f-4520-94d1-3f885b17b988"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J2")
+          (unit 1)))))
+  (label "A1"
+    (at 444.5 88.9 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "643bde95-5f92-4948-8a5c-3904f939eb30"))
+  (label "A2"
+    (at 444.5 91.44 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "0b9bbede-f209-41d1-a6f0-af8239e7c4ed"))
+  (label "B1"
+    (at 469.9 88.9 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "6e234106-47ae-4076-a19f-4a64ad7a92f2"))
+  (label "B2"
+    (at 469.9 91.44 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "165f94d3-7e93-4a10-89d1-cc88d4d0fd76"))
+  (symbol
+    (lib_id "TF:U3")
+    (at 30.48 138.43 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "92f75c8e-f256-4bf5-8887-b959e943ea4a")
+    (property "Reference" "U3"
+      (at 30.48 122.96000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Raspberry Pi Pico"
+      (at 30.48 153.9 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 30.48 138.43 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 138.43 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7cdef579-6df3-4a46-ba46-3cfbc704587f"))
+    (pin "2"
+      (uuid "b55bfb5e-9448-4631-a2fc-72fe88f160db"))
+    (pin "4"
+      (uuid "f8e01682-9eee-4701-b116-52a624509f9a"))
+    (pin "5"
+      (uuid "d696869c-53b1-468b-976c-aac63c8536fc"))
+    (pin "6"
+      (uuid "8568e14d-3c92-4d4c-8ae2-8627d7447a5e"))
+    (pin "7"
+      (uuid "272d7bc1-58a0-414b-979c-4df7959befa6"))
+    (pin "9"
+      (uuid "f5f197e8-546e-4b00-848d-21ca2edbd39e"))
+    (pin "10"
+      (uuid "d924b8e8-4139-488d-8590-53f9889e3ffe"))
+    (pin "11"
+      (uuid "3ee29d1f-3c66-4194-85bc-12735561cef8"))
+    (pin "12"
+      (uuid "87b39baf-a9cb-4b27-946c-b2805372db1c"))
+    (pin "14"
+      (uuid "946f618a-277c-4fd8-a05c-18957dd937ab"))
+    (pin "21"
+      (uuid "e009e1d2-07d2-4c30-b61e-fe0743a56926"))
+    (pin "22"
+      (uuid "a8ddf43d-e58f-4c6a-9c29-016ab97fcef6"))
+    (pin "24"
+      (uuid "a7d78b02-ab69-4c58-a6a2-900e44ec8972"))
+    (pin "25"
+      (uuid "a8f3b3f6-798d-47b1-b4b7-77b1b6ea779c"))
+    (pin "26"
+      (uuid "71effba9-3fbd-4656-a207-b71357985fdd"))
+    (pin "36"
+      (uuid "88d67bc2-773a-417a-a5a5-36d36a493b23"))
+    (pin "38"
+      (uuid "3a68e10d-9e51-4c9a-a7e2-bb93b23b2de4"))
+    (pin "39"
+      (uuid "64ea9c36-48bc-49b2-a580-c41f2da8cf55"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U3")
+          (unit 1)))))
+  (label "COOL_SDA"
+    (at 17.78 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "bd2b63e6-834f-4e03-aedc-598c981529ce"))
+  (label "COOL_SCL"
+    (at 17.78 129.54 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "70fda1ac-1127-4a71-9391-7971b1e5a54a"))
+  (label "STEP"
+    (at 17.78 132.08 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "11678a3a-e67f-4a98-bb20-fd337ae7c367"))
+  (label "DIR"
+    (at 17.78 134.62 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "b3509055-8b8e-4e30-a00b-d6bacac7ebed"))
+  (label "MOTOR_NEN"
+    (at 17.78 137.16 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "20109542-a000-4030-844a-b6a14692c861"))
+  (label "MOTOR_FAULT"
+    (at 17.78 139.7 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "74519ca0-2d22-40fb-8937-2fe9f33353c0"))
+  (label "HEAT_PWM"
+    (at 17.78 142.24 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "43ed2346-b331-4896-a8c2-be4cf8b58512"))
+  (label "LED_PWM"
+    (at 17.78 144.78 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "554b7f92-0e5a-4732-bd37-03f043420314"))
+  (label "FAN_TACH"
+    (at 17.78 147.32 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "28e3e427-89cd-4457-b1a5-39b8851f355e"))
+  (label "GUARD_SENSE"
+    (at 17.78 149.86 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "0a630e0b-2e7a-4850-954b-f229d059d3e4"))
+  (label "GUARD2_SENSE"
+    (at 43.18 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "132c2241-dc6e-459d-9290-5a20a89b9f43"))
+  (label "SPI_MISO"
+    (at 43.18 129.54 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "be764188-2a3d-45a5-9f7b-c0f82d119e84"))
+  (label "RTD_CS0"
+    (at 43.18 132.08 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "ed549015-20e2-4d9f-93e9-d6fee3162e1a"))
+  (label "SPI_SCK"
+    (at 43.18 134.62 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a2c51059-1b03-4390-9b18-2a0ffde9bc78"))
+  (label "SPI_MOSI"
+    (at 43.18 137.16 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "d5e41681-1890-43a3-a494-7129f25fb877"))
+  (label "RTD_CS1"
+    (at 43.18 139.7 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "602ad3a5-ed2b-493e-abe5-ce02f308d9f4"))
+  (label "P3V3"
+    (at 43.18 142.24 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "8b88d759-f0b4-45d4-8ec5-3f006fa623fa"))
+  (label "GND"
+    (at 43.18 144.78 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "10744e44-60b7-4909-a4f2-b6f4a9e0bcbc"))
+  (label "P5_LOGIC"
+    (at 43.18 147.32 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "028a6ca5-7b5a-4d41-a3db-c0eb617f002b"))
+  (symbol
+    (lib_id "TF:R1")
+    (at 91.44 127.0 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a87f5a8f-85d5-4479-b188-123e6ec58512")
+    (property "Reference" "R1"
+      (at 91.44 122.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 91.44 131.04 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 91.44 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 91.44 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "95403df6-1a06-47f3-bb48-4295aeb13e3a"))
+    (pin "2"
+      (uuid "e7de9811-168f-4c39-9798-c42bbfb321a5"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R1")
+          (unit 1)))))
+  (label "P3V3"
+    (at 78.74 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "0819e795-3f5b-4f11-817f-c379b0ea8d9d"))
+  (label "MOTOR_NEN"
+    (at 104.14 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "5f34bf52-6df9-4810-ab34-ad9868223c8d"))
+  (symbol
+    (lib_id "TF:R2")
+    (at 152.4 127.0 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "42ab2b08-741d-420a-806c-64ec6ecde8fc")
+    (property "Reference" "R2"
+      (at 152.4 122.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 152.4 131.04 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 152.4 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 152.4 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "99410f92-fd30-4ef2-be81-19e9202dff79"))
+    (pin "2"
+      (uuid "a7f2c6a5-cab7-4907-86de-7b124cf7d2c3"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R2")
+          (unit 1)))))
+  (label "P3V3"
+    (at 139.7 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "1e85ca88-b72e-4697-946d-29d0517bcf6d"))
+  (label "MOTOR_FAULT"
+    (at 165.1 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "64eee4e2-6d1c-4fc2-b6c7-1d3954d5756a"))
+  (symbol
+    (lib_id "TF:R4")
+    (at 213.35999999999999 127.0 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ebd69e19-31d6-4caf-b838-643fa2d553d1")
+    (property "Reference" "R4"
+      (at 213.35999999999999 122.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 213.35999999999999 131.04 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 213.35999999999999 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.35999999999999 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6a9b4867-3553-41d2-a718-4a2af886eeab"))
+    (pin "2"
+      (uuid "e4836666-600e-4b8e-a532-09901b3af5ac"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R4")
+          (unit 1)))))
+  (label "P3V3"
+    (at 200.66 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "3d4636cf-6996-4a31-92d2-99cadf8bb389"))
+  (label "FAN_TACH"
+    (at 226.06 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "bc2bd9fc-7b75-45d5-9b8e-d821728d91b0"))
+  (symbol
+    (lib_id "TF:R5")
+    (at 274.32 127.0 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fb4261f6-08f2-4e8b-a330-4d3af98d6311")
+    (property "Reference" "R5"
+      (at 274.32 122.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "4k7"
+      (at 274.32 131.04 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 274.32 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 274.32 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "daa645b2-aa38-45ba-a5fc-e43edc68f8e4"))
+    (pin "2"
+      (uuid "74d533ff-1247-4798-b7e4-5a5fdecdc1b1"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R5")
+          (unit 1)))))
+  (label "P3V3"
+    (at 261.62 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "cb842a99-c770-43da-b990-08549dac5c4a"))
+  (label "COOL_SDA"
+    (at 287.02 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "b5bc3547-f9ab-4266-86b3-8ed5798ab3d7"))
+  (symbol
+    (lib_id "TF:R6")
+    (at 335.28000000000003 127.0 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8dd0515b-c9fc-4982-8efd-dbbdcdf188ad")
+    (property "Reference" "R6"
+      (at 335.28000000000003 122.96 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "4k7"
+      (at 335.28000000000003 131.04 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 335.28000000000003 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28000000000003 127.0 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "ba778374-be6d-4ce7-b950-ee79d1043a1b"))
+    (pin "2"
+      (uuid "1f94f364-b733-4019-aaf1-2f8f15d911f9"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R6")
+          (unit 1)))))
+  (label "P3V3"
+    (at 322.58 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "dc238396-88b6-4e04-94ff-7da1819a4da5"))
+  (label "COOL_SCL"
+    (at 347.98 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "57e1f0b6-0e99-4e3d-9736-3a0fd15d447b"))
+  (symbol
+    (lib_id "TF:U9")
+    (at 396.24 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3a257710-ebb1-462c-80bc-e90396db3c16")
+    (property "Reference" "U9"
+      (at 396.24 122.96000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Diff. pressure (cooling)"
+      (at 396.24 133.58 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 396.24 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 396.24 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "bd377dcd-7663-4ef4-beab-7f2499528770"))
+    (pin "2"
+      (uuid "0736652a-352c-4c5d-8fc3-16d2adee0359"))
+    (pin "3"
+      (uuid "13c0ea35-9f08-4745-a63e-9b82d11c0a86"))
+    (pin "4"
+      (uuid "6921f336-3535-473b-8ef9-00d46dda1842"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U9")
+          (unit 1)))))
+  (label "COOL_SCL"
+    (at 383.54 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "9b836a6e-e0a1-4350-8bc2-e3a9f2f31ba9"))
+  (label "P3V3"
+    (at 383.54 129.54 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "84d4b523-a7ce-4015-a442-653301bae996"))
+  (label "GND"
+    (at 408.94 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "07190684-653b-4d8a-bb77-989b6997bd97"))
+  (label "COOL_SDA"
+    (at 408.94 129.54 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "1f741413-e146-4f76-90a8-7fba76aec39e"))
+  (symbol
+    (lib_id "TF:U8")
+    (at 457.20000000000005 128.27 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "aeac46cf-c3a0-4a37-89ee-da5d153c6b0f")
+    (property "Reference" "U8"
+      (at 457.20000000000005 122.96000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "LED driver"
+      (at 457.20000000000005 133.58 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 457.20000000000005 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 457.20000000000005 128.27 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "37e57601-017d-4884-9c36-7c58c3ca27e2"))
+    (pin "2"
+      (uuid "46bdb23b-d68b-499f-8e43-8e80c1a9489e"))
+    (pin "3"
+      (uuid "f2ab80ad-f68a-452f-8304-971dddfb552b"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U8")
+          (unit 1)))))
+  (label "P5_LOGIC"
+    (at 444.5 127.0 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "c0ee8848-ba3f-4265-ad35-7ddb188aaa96"))
+  (label "GND"
+    (at 444.5 129.54 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "eae06f4b-f7f0-4ce6-bf42-e2e426a576d6"))
+  (label "LED_PWM"
+    (at 469.9 127.0 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "58a05f0d-f2ea-42d6-ba5b-06cbbd5d6aa3"))
+  (symbol
+    (lib_id "TF:U6")
+    (at 30.48 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3299c993-409c-46e3-aef3-d5b4ebeeb60b")
+    (property "Reference" "U6"
+      (at 30.48 166.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MAX31865 #0"
+      (at 30.48 184.38 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 30.48 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 30.48 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "39f570cd-76ff-463e-9233-099e9987b4e2"))
+    (pin "2"
+      (uuid "b8d2f297-c76b-491c-a870-bb38ee6666ac"))
+    (pin "3"
+      (uuid "2004a472-aeb8-447e-a7f8-1f04d6c94b21"))
+    (pin "4"
+      (uuid "6d0bd149-a6ca-4fe4-b754-59cc75cae0e0"))
+    (pin "5"
+      (uuid "5ad33fc3-b07b-4e79-b7d2-7a79a959fb22"))
+    (pin "6"
+      (uuid "ea3d36bd-69bd-4475-83ac-f7b9d6ccc77d"))
+    (pin "7"
+      (uuid "eec23abb-0133-494d-99f8-ac6aa7e5871c"))
+    (pin "8"
+      (uuid "37a34139-1b9b-493f-8cf2-3eda7c2e58d5"))
+    (pin "9"
+      (uuid "bdaa47ac-4f01-47b5-a118-9689e27f1b73"))
+    (pin "10"
+      (uuid "a41b77ce-3ec7-47d2-beca-0d8633ff37db"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U6")
+          (unit 1)))))
+  (label "P3V3"
+    (at 17.78 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "16b8e53d-9a02-471f-bdea-e737b8b896ca"))
+  (label "GND"
+    (at 17.78 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "8e4383b1-df35-4517-92f0-de7d485b7b83"))
+  (label "SPI_SCK"
+    (at 17.78 175.26 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "af7ff3ff-fcb7-414d-b520-9b74cc6409e2"))
+  (label "SPI_MOSI"
+    (at 17.78 177.8 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "91f72732-8239-480d-bb30-f434a771cb99"))
+  (label "SPI_MISO"
+    (at 17.78 180.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "ddd759d2-5ec5-4c91-9f4a-c6f92c169431"))
+  (label "RTD_CS0"
+    (at 43.18 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "e6a23421-bc67-4a5e-85b2-603d4cf5c153"))
+  (label "AF+"
+    (at 43.18 172.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "94b9a207-42e3-4fb9-869b-bb5347fac3c5"))
+  (label "AR+"
+    (at 43.18 175.26 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "8ac95639-ecd8-4c4c-b0cd-3b1f25f364f4"))
+  (label "AR-"
+    (at 43.18 177.8 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "293e44d4-8f03-428f-aad0-204af8e11e02"))
+  (label "AF-"
+    (at 43.18 180.34 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "180dffb8-aa97-486c-b990-fd8d7b7308a3"))
+  (symbol
+    (lib_id "TF:U7")
+    (at 91.44 175.26 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e5179884-328b-4262-9609-2951d0b51953")
+    (property "Reference" "U7"
+      (at 91.44 166.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "MAX31865 #1"
+      (at 91.44 184.38 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 91.44 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 91.44 175.26 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b87721b7-dc9c-4974-bece-5d4c451c99aa"))
+    (pin "2"
+      (uuid "7cf522e7-0385-4f20-b0e8-b4686be60109"))
+    (pin "3"
+      (uuid "2233428e-bb62-464e-97d0-6c3936cc7827"))
+    (pin "4"
+      (uuid "5d8a44eb-76b0-4801-9b3c-b155fdfa9998"))
+    (pin "5"
+      (uuid "308f416c-3e1e-4d17-8683-db201214c219"))
+    (pin "6"
+      (uuid "954f380b-f5a5-4171-97ad-4389df349c21"))
+    (pin "7"
+      (uuid "ebff12e3-964e-4934-8456-46a0a5447138"))
+    (pin "8"
+      (uuid "dca617ae-3c48-47fb-be3f-388db4c20e14"))
+    (pin "9"
+      (uuid "381734f6-4c07-42bb-b4ce-1a0a92ea7c9d"))
+    (pin "10"
+      (uuid "4536ff8f-a4e0-4d80-af6a-867d4ce37463"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "U7")
+          (unit 1)))))
+  (label "P3V3"
+    (at 78.74 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "735100ff-fde9-44a6-9686-a6018fff65f7"))
+  (label "GND"
+    (at 78.74 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "7b28895c-1d06-4027-b98e-0832ae5433ec"))
+  (label "SPI_SCK"
+    (at 78.74 175.26 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "b2deb2bf-eb1e-4fcc-a3cf-cb896cfe4e73"))
+  (label "SPI_MOSI"
+    (at 78.74 177.8 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "81f3d9e6-2131-4d68-81e8-36ca6d58cee3"))
+  (label "SPI_MISO"
+    (at 78.74 180.34 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "fceb06b1-5112-46f7-be2f-f693ecacf922"))
+  (label "RTD_CS1"
+    (at 104.14 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "eb491cf2-f7cf-498f-8c86-9a2bbf05d066"))
+  (label "BF+"
+    (at 104.14 172.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "c3e24cf7-d212-4bc3-9d76-6eba4078e241"))
+  (label "BR+"
+    (at 104.14 175.26 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "efc8fd4c-1d12-4838-92ab-948a4a2a17f2"))
+  (label "BR-"
+    (at 104.14 177.8 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "1aeb5f6b-3f07-444d-aaac-1a32f3e94bf3"))
+  (label "BF-"
+    (at 104.14 180.34 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "9f22b08d-7874-4a0d-88bc-75facbdef1a3"))
+  (symbol
+    (lib_id "TF:J3")
+    (at 152.4 171.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "07f8ad6d-c517-4836-a95f-f2a69b755726")
+    (property "Reference" "J3"
+      (at 152.4 166.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "PT100 #0 (4-wire)"
+      (at 152.4 176.76 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 152.4 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 152.4 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a98230ca-be54-45dc-98fa-f075ed52020b"))
+    (pin "2"
+      (uuid "ae0a77c6-4393-4dd5-89a3-d6baf238f731"))
+    (pin "3"
+      (uuid "3a27bf22-e18f-4226-83db-1975172cc697"))
+    (pin "4"
+      (uuid "7453d406-ad8f-44d6-886d-edf7d252b056"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J3")
+          (unit 1)))))
+  (label "AF+"
+    (at 139.7 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "34f00b47-3c5a-43f7-b3bc-5a7cfe54f787"))
+  (label "AR+"
+    (at 139.7 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "fcb25510-089b-4005-9668-a12ba4caf519"))
+  (label "AR-"
+    (at 165.1 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "4067046a-5292-455c-9f11-0428a3a60940"))
+  (label "AF-"
+    (at 165.1 172.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "30c40629-1a29-4471-ae76-17abe496724c"))
+  (symbol
+    (lib_id "TF:J4")
+    (at 213.35999999999999 171.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "de4d3164-89da-445f-9b54-1924d2ae71f8")
+    (property "Reference" "J4"
+      (at 213.35999999999999 166.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "PT100 #1 (4-wire)"
+      (at 213.35999999999999 176.76 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 213.35999999999999 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 213.35999999999999 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "6ff16913-4dae-4da8-bcc2-6205a25d2caf"))
+    (pin "2"
+      (uuid "d39a4338-ab7a-4b5a-8e79-272cd16c9754"))
+    (pin "3"
+      (uuid "5291956f-b79f-4914-9b4e-9e1c7f986c95"))
+    (pin "4"
+      (uuid "ef388487-a9e7-4b55-8894-3f9548272e23"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J4")
+          (unit 1)))))
+  (label "BF+"
+    (at 200.66 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "11986da1-35c3-4980-8489-0c97ece7e164"))
+  (label "BR+"
+    (at 200.66 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "adf4c628-8930-4db1-934a-e1680ee508f6"))
+  (label "BR-"
+    (at 226.06 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "40e0d8df-1d4b-491e-8810-412703ed3e16"))
+  (label "BF-"
+    (at 226.06 172.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a43875ec-df41-4207-940b-bfd20ff09e7c"))
+  (symbol
+    (lib_id "TF:C2")
+    (at 274.32 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "40217d44-7e49-400c-9165-879230e401de")
+    (property "Reference" "C2"
+      (at 274.32 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10u"
+      (at 274.32 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 274.32 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 274.32 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a6d6b1d7-afb6-4a23-a09e-0a87a475d735"))
+    (pin "2"
+      (uuid "119692f3-083d-4bc0-9431-30e827590e27"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "C2")
+          (unit 1)))))
+  (label "P3V3"
+    (at 261.62 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "225206aa-d7c3-4bb0-8592-af68af25dc7d"))
+  (label "GND"
+    (at 287.02 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "510cca71-3313-40d7-b611-79cab567e463"))
+  (symbol
+    (lib_id "TF:R7")
+    (at 335.28000000000003 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "23c42c5f-5180-4372-b499-29251bfe6e26")
+    (property "Reference" "R7"
+      (at 335.28000000000003 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 335.28000000000003 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 335.28000000000003 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 335.28000000000003 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "e5152729-4e96-4d6a-beb8-bcb1e68ae88b"))
+    (pin "2"
+      (uuid "452fa36f-4360-4d00-8950-e1400f499ea7"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R7")
+          (unit 1)))))
+  (label "P3V3"
+    (at 322.58 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "9bedac38-7b5a-43bf-a703-6229f3616b96"))
+  (label "GUARD_SENSE"
+    (at 347.98 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "de94980a-e307-43ea-ad2f-abfd5b9dc456"))
+  (symbol
+    (lib_id "TF:R8")
+    (at 396.24 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "11b91c0e-f88d-49f5-8b9b-46155d400a58")
+    (property "Reference" "R8"
+      (at 396.24 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 396.24 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 396.24 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 396.24 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "7d892440-079a-4c82-a2ae-9a0400e35098"))
+    (pin "2"
+      (uuid "bbcb4e38-4a5d-42f6-a8c2-e5d76972268f"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R8")
+          (unit 1)))))
+  (label "GUARD_LOOP"
+    (at 383.54 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "57d0f238-70ea-4199-bb75-032de083592c"))
+  (label "GUARD_SENSE"
+    (at 408.94 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "7ca62088-c306-426b-b4bf-f692719ffa30"))
+  (symbol
+    (lib_id "TF:C3")
+    (at 457.20000000000005 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "11904aab-5d9b-4f91-86d3-380eb9e397b5")
+    (property "Reference" "C3"
+      (at 457.20000000000005 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 457.20000000000005 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 457.20000000000005 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 457.20000000000005 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "45f931fc-00cc-43b8-924f-4184ec4f7d0f"))
+    (pin "2"
+      (uuid "5209b1e8-aefb-457c-980e-a307d35c5075"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "C3")
+          (unit 1)))))
+  (label "GUARD_SENSE"
+    (at 444.5 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "20bcc50e-be32-4243-9fd1-ffc1c5705f09"))
+  (label "GND"
+    (at 469.9 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "909be1f5-834f-4ed1-8bb4-0889db91d6aa"))
+  (symbol
+    (lib_id "TF:J8")
+    (at 518.16 171.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3dfa6910-098e-4166-9bd8-e710834b1145")
+    (property "Reference" "J8"
+      (at 518.16 166.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "Guard switch 1NC+1NO"
+      (at 518.16 176.76 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 518.16 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 518.16 171.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "0fc18ff9-b031-4aa5-a501-dfe6275f76bc"))
+    (pin "2"
+      (uuid "01d91fb8-f5b4-4821-970a-3487d24eb6ef"))
+    (pin "3"
+      (uuid "e33d7961-564a-48e9-b7d5-09373b2043f9"))
+    (pin "4"
+      (uuid "d6d0bf68-94d7-4eb5-8941-3adc318d30fe"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "J8")
+          (unit 1)))))
+  (label "GUARD_LOOP"
+    (at 505.46 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "74068166-3269-4047-b40b-bdc5f37cef24"))
+  (label "GND"
+    (at 505.46 172.72 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "6f9a9880-5fcc-4f48-aa97-f2021a4fc359"))
+  (label "GUARD2_LOOP"
+    (at 530.86 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "5d5dc541-6b28-4c33-ae5b-3036b6a4ce4e"))
+  (label "GND"
+    (at 530.86 172.72 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a2048617-2cb0-4350-b1bf-d27445ef0f33"))
+  (symbol
+    (lib_id "TF:R9")
+    (at 579.12 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b0a9209f-dd45-4b3d-ba4a-62cfc3394cc6")
+    (property "Reference" "R9"
+      (at 579.12 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 579.12 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 579.12 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 579.12 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "81521c79-70bf-472a-a719-bdb2c662824b"))
+    (pin "2"
+      (uuid "ee53c9b3-c2ee-4fa6-a732-815c4e3ab59f"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R9")
+          (unit 1)))))
+  (label "P3V3"
+    (at 566.42 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "22525148-6638-4b81-a868-f7ee8ba19670"))
+  (label "GUARD2_SENSE"
+    (at 591.82 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "c7e43441-8df0-4f75-8a3b-6815d5384acc"))
+  (symbol
+    (lib_id "TF:R10")
+    (at 640.08 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "23b1db18-b277-4ae5-b1e8-02078e9a7040")
+    (property "Reference" "R10"
+      (at 640.08 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 640.08 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 640.08 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 640.08 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "5167e9dd-6d5a-4d9e-9ec4-184a31bd1894"))
+    (pin "2"
+      (uuid "4c7e87a9-ac74-4828-a07f-5b5e83f78b44"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "R10")
+          (unit 1)))))
+  (label "GUARD2_LOOP"
+    (at 627.38 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "ab200e8d-f8df-4d4e-9b25-12cba10bfead"))
+  (label "GUARD2_SENSE"
+    (at 652.78 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "a80febf1-4fdc-4875-b09d-b49bad806c49"))
+  (symbol
+    (lib_id "TF:C4")
+    (at 701.0400000000001 170.18 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a925bc7b-9bd7-4930-9caa-1c8deefd41ec")
+    (property "Reference" "C4"
+      (at 701.0400000000001 166.14000000000001 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 701.0400000000001 174.22 0)
+      (effects
+        (font
+          (size 1.0 1.0))))
+    (property "Footprint" ""
+      (at 701.0400000000001 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 701.0400000000001 170.18 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b4178908-7e1f-48e4-b7ab-25e825cef282"))
+    (pin "2"
+      (uuid "5db323fa-2b5b-4afa-84d3-aaff7e9c8c2a"))
+    (instances
+      (project "ThermoFlow2_RevG"
+        (path "/c50dea4b-148a-4c65-824b-d276651c951d"
+          (reference "C4")
+          (unit 1)))))
+  (label "GUARD2_SENSE"
+    (at 688.34 170.18 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify right bottom))
+    (uuid "2a205c03-4415-4712-ac15-520235403133"))
+  (label "GND"
+    (at 713.74 170.18 0)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.0 1.0))
+      (justify left bottom))
+    (uuid "6123e777-db7f-430b-8bc5-6ae049661284"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

@@ -103,13 +103,13 @@ def sheet(title, no, notes=""):
     return fig
 def inset(fig, png, rect, label):
     a = fig.add_axes(rect); a.imshow(plt.imread(png)); a.axis("off"); a.set_title(label, fontsize=8)
-pdf_all = PdfPages(os.path.join(DRW, "TF2_MC4v2_drawing_set.pdf")); made = []
+pdf_all = PdfPages(os.path.join(DRW, "TF2_drawing_set.pdf")); made = []
 def save(fig, name):
     fig.savefig(os.path.join(DRW, name + ".pdf")); fig.savefig(os.path.join(DRW, name + ".svg")); pdf_all.savefig(fig); plt.close(fig); made.append(name); L("drawing", name)
 t0 = time.time()
 ALL = list(parts)
 # ---------- D00 전체 조립도
-fig = sheet("TF2-D00 전체 조립도 (MC4 파생)", "TF2-D00", f"부품 {len(ALL)}개 (Codex ID 전부), 간섭 0 (r2), 정비 동선 6/6 PASS")
+fig = sheet("TF2-D00 전체 조립도 (MC4 파생)", "TF2-D00", f"부품 {len(ALL)}개 (설계 입력 ID 전부), 간섭 0 (r2), 정비 동선 6/6 PASS")
 noguard = [k for k in ALL if not k.startswith("guard")]
 a = fig.add_axes([0.03, 0.52, 0.42, 0.44]); draw(a, noguard, "front", lw=0.25); a.set_title("정면도 (X–Z)", fontsize=9)
 dim(a, (0, 0), (420, 0), -25, "420"); dim(a, (420, 0), (420, 418), 18, "418", horiz=False)
@@ -159,7 +159,7 @@ sp = BB["spacer"]; dim(b, (sp.xmin, sp.ymax), (190, sp.ymax), 4, "4"); dim(b, (1
 dim(b, (bp[0][0], bp[0][1]), (bp[5][0], bp[5][1]), -2, f"{bp[5][1]-bp[0][1]:.1f}", horiz=False)
 dim(b, (x0, y0), (bp[0][0], y0), -6, f"{bp[0][0]-x0:.1f}"); 
 rv = BB["reservoir"]; dim(b, (rv.xmin, rv.ymin), (rv.xmax, rv.ymin), -10, f"저장부 {rv.xlen:.0f}")
-table(fig, [0.68, 0.12, 0.30, 0.32], "셀 구성 9종 (Codex geometry.json)", [[c["config_id"], c["gap_um"], c["pattern"], len(c["bumps_mm"]), c["pitch_mm"] or "-", c["bump_diameter_mm"] or "-"] for c in GEO["configurations"]], ["구성", "간극 µm", "배열", "범프", "피치", "Ø"], fs=7)
+table(fig, [0.68, 0.12, 0.30, 0.32], "셀 구성 9종 (설계 입력 geometry.json)", [[c["config_id"], c["gap_um"], c["pattern"], len(c["bumps_mm"]), c["pitch_mm"] or "-", c["bump_diameter_mm"] or "-"] for c in GEO["configurations"]], ["구성", "간극 µm", "배열", "범프", "피치", "Ø"], fs=7)
 inset(fig, os.path.join(REN, "cell_cell_exploded.png"), [0.03, 0.11, 0.30, 0.40], "분해 렌더")
 inset(fig, os.path.join(REN, "cellonly_cell_zoom.png"), [0.35, 0.11, 0.30, 0.40], "조립 렌더")
 save(fig, "TF2-D01_cell_module")

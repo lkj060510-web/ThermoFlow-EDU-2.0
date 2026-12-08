@@ -1,0 +1,26 @@
+[    0.00s] # optimization_verification.log | python 3.13.18 | 2026-12-08 20:35:12
+[  357.99s] {'label': 'CAD-G100-inline-d1.3-p3.5-h65', 'dx_mm': 0.4, 't_fill_s': 29.2110110173865, 'void_pct': 3.5900000000000003, 'skew_mm': 1.7999999999999998, 'search_t_fill_s': 29.45, 'search_void_pct': 2.46, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'CAD-G100-inline-d1.3-p3.5-h65', 'dx_mm': 0.3, 't_fill_s': 29.585398566059837, 'void_pct': 3.040766317665404, 'skew_mm': 1.9499999999999993, 'search_t_fill_s': 29.45, 'search_void_pct': 2.46, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-inline-d0.8-p3.5-h25', 'dx_mm': 0.4, 't_fill_s': 25.91978248691615, 'void_pct': 2.4, 'skew_mm': 1.3999999999999995, 'search_t_fill_s': 26.06, 'search_void_pct': 1.9, 'search_skew_mm': 1.3999999999999995}
+[  357.99s] {'label': 'G100-inline-d0.8-p3.5-h25', 'dx_mm': 0.3, 't_fill_s': 26.300550137387695, 'void_pct': 2.1051459122298954, 'skew_mm': 1.6500000000000004, 'search_t_fill_s': 26.06, 'search_void_pct': 1.9, 'search_skew_mm': 1.3999999999999995}
+[  357.99s] {'label': 'G100-staggered-d0.8-p3.5-h25', 'dx_mm': 0.4, 't_fill_s': 25.864398253970222, 'void_pct': 2.44, 'skew_mm': 1.2999999999999994, 'search_t_fill_s': 26.02, 'search_void_pct': 1.66, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-staggered-d0.8-p3.5-h25', 'dx_mm': 0.3, 't_fill_s': 26.188417703820104, 'void_pct': 2.1719759411895745, 'skew_mm': 1.5750000000000002, 'search_t_fill_s': 26.02, 'search_void_pct': 1.66, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-staggered-d1-p3.5-h25', 'dx_mm': 0.4, 't_fill_s': 25.938981714808175, 'void_pct': 2.8000000000000003, 'skew_mm': 1.2999999999999994, 'search_t_fill_s': 26.0, 'search_void_pct': 1.72, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-staggered-d1-p3.5-h25', 'dx_mm': 0.3, 't_fill_s': 26.125308595986525, 'void_pct': 2.277790153709067, 'skew_mm': 1.5750000000000002, 'search_t_fill_s': 26.0, 'search_void_pct': 1.72, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-inline-d0.8-p3.5-h45', 'dx_mm': 0.4, 't_fill_s': 26.646106563940847, 'void_pct': 2.34, 'skew_mm': 1.3999999999999995, 'search_t_fill_s': 26.79, 'search_void_pct': 1.8799999999999997, 'search_skew_mm': 1.3999999999999995}
+[  357.99s] {'label': 'G100-inline-d0.8-p3.5-h45', 'dx_mm': 0.3, 't_fill_s': 26.887506338181673, 'void_pct': 2.0773000668300288, 'skew_mm': 1.725, 'search_t_fill_s': 26.79, 'search_void_pct': 1.8799999999999997, 'search_skew_mm': 1.3999999999999995}
+[  357.99s] {'label': 'G100-staggered-d0.8-p3.5-h45', 'dx_mm': 0.4, 't_fill_s': 26.749905966915343, 'void_pct': 2.6, 'skew_mm': 1.1999999999999993, 'search_t_fill_s': 26.87, 'search_void_pct': 1.6, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] {'label': 'G100-staggered-d0.8-p3.5-h45', 'dx_mm': 0.3, 't_fill_s': 26.929439277449063, 'void_pct': 2.2109601247493873, 'skew_mm': 1.65, 'search_t_fill_s': 26.87, 'search_void_pct': 1.6, 'search_skew_mm': 1.5999999999999996}
+[  357.99s] weights {'best_label': 'G100-inline-d0.8-p3.5-h25', 'n_weight_sets': 28, 'share_pct': 42.4}
+[  357.99s] weights {'best_label': 'G100-staggered-d0.8-p3.5-h25', 'n_weight_sets': 12, 'share_pct': 18.2}
+[  357.99s] weights {'best_label': 'G100-staggered-d1-p3.5-h65', 'n_weight_sets': 10, 'share_pct': 15.2}
+[  357.99s] weights {'best_label': 'G100-staggered-d1.6-p3.5-h25', 'n_weight_sets': 9, 'share_pct': 13.6}
+[  357.99s] weights {'best_label': 'G100-staggered-d0.8-p3.5-h65', 'n_weight_sets': 5, 'share_pct': 7.6}
+[  357.99s] weights {'best_label': 'G100-staggered-d1-p3.5-h25', 'n_weight_sets': 1, 'share_pct': 1.5}
+[  357.99s] weights {'best_label': 'G100-inline-d1.6-p3-h25', 'n_weight_sets': 1, 'share_pct': 1.5}
+[  405.97s] recommend sensitivity {'best g300 35°C Q50 V0 120': 48}
+[  415.38s] independent {'seed': 21, 't_fill_s': np.float64(11.36), 'void_pct': 1.84}
+[  424.40s] independent {'seed': 22, 't_fill_s': np.float64(11.17), 'void_pct': 1.76}
+[  433.66s] independent {'seed': 23, 't_fill_s': np.float64(10.92), 'void_pct': 2.28}
+[  443.12s] independent {'seed': 24, 't_fill_s': np.float64(11.04), 'void_pct': 2.32}
+[  443.12s] done

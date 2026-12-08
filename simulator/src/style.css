@@ -28,3 +28,19 @@ button:hover{filter:brightness(1.2)}button.go{background:#1f6f4f}button.stop{bac
 #tabs nav{display:flex;gap:4px;padding:6px;border-bottom:1px solid var(--ln)}.tab{display:none;padding:8px 12px;max-height:420px;overflow:auto}.tab.on{display:block}
 table.t{border-collapse:collapse;font-size:12px}table.t th,table.t td{border:1px solid var(--ln);padding:3px 7px;text-align:center}table.t th{background:#1c2c3b}
 .ok{color:var(--ok)}.bad{color:var(--er)}.warn{color:var(--wa)}
+#kpi{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;padding:6px 8px 0}
+#kpi .k{background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:4px 8px;min-width:0}
+#kpi .k span{display:block;font-size:10.5px;color:var(--mu);white-space:nowrap}#kpi .k b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kpi .k.g b{color:var(--ok)}#kpi .k.r b{color:var(--er)}#kpi .k.y b{color:var(--wa)}#kpi .k.st.FAULT{background:#4a1515}#kpi .k.st.DONE{background:#123a2a}#kpi .k.st.DISPENSING,#kpi .k.st.PRIMING{background:#0f3247}#kpi .k.st.PREHEAT,#kpi .k.st.STABLE{background:#3a2a10}
+main{height:calc(100vh - 340px)}
+#charts{grid-template-columns:repeat(4,1fr)}
+.seg{display:inline-flex;border:1px solid #33506a;border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0;padding:4px 10px;background:#1a2a39}.seg button.on{background:var(--ac);color:#002}
+.btns button.wide{grid-column:1/3}
+.overlay.tr2{right:8px;top:8px;display:flex;gap:4px;padding:4px}.overlay.tr2 button{padding:3px 8px;font-size:11px}
+#partInfo{top:44px}
+.overlay.bl{left:8px;bottom:8px;line-height:1.5}
+.legend{font-size:11px;color:var(--mu);margin:4px 0}.legend .sw{display:inline-block;width:10px;height:10px;margin:0 3px 0 8px;vertical-align:middle;border-radius:2px}
+.sw.f{background:#e8a030}.sw.u{background:#cfd8dc}.sw.v{background:#ff3b3b}.sw.b{background:#7b8794}.sw.m{background:#00e5ff}.sw.p{background:#fff}
+ol.steps{margin:4px 0 4px 18px;padding:0;font-size:12px;color:var(--mu)}ol.steps li.now{color:#fff;font-weight:700}ol.steps li.now::marker{color:var(--ac)}
+.recin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.recin label{display:flex;gap:4px;align-items:center}.recin input{width:70px}
+body.op header{background:#0b1a12}

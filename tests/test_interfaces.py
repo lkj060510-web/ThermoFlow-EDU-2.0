@@ -37,7 +37,7 @@ def test_schema_rejects_bad_gap_and_forced_feed():
     sd["outlet"]["into"] = "cell_pressure_feed"      # 셀 강제 압송 금지
     with pytest.raises(jsonschema.ValidationError): _validate(sd, "supply_drive.schema.json")
 
-def test_codex_geometry_import():
+def test_design_geometry_import():
     from thermoflow.interfaces import cells_from_cad_geometry
     obj = json.load(open(os.path.join(ROOT, "data", "design_inputs", "baseline_v1", "geometry.json"), encoding="utf-8"))
     cells = cells_from_cad_geometry(obj)

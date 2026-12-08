@@ -1,4 +1,4 @@
-"""Codex(CAD·도면·KiCad·구조/열) ↔ Claude(소프트웨어) 인수 인터페이스.
+"""하드웨어 설계 입력(CAD·도면·KiCad·구조/열) ↔ 소프트웨어 인터페이스.
 
 좌표 규약 (data/README.md):
   CAD 셀 국부 좌표: 원점 = 관찰영역(20×20 mm) 주입 모서리의 중앙, +Y = 유동 방향, +X = 폭 방향, +Z = 위, 단위 mm.
@@ -54,8 +54,8 @@ def cells_to_handoff(cells, data_class="assumed", source="thermoflow.geometry.st
 
 
 def cells_from_cad_geometry(obj) -> list[CellGeometry]:
-    """Codex Phase 3 인수 geometry.json (schema_version 1) → CellGeometry 목록.
-    Codex 좌표: 장비 절대 좌표 mm, world_origin_mm = 주입 모서리 중앙, 유동 +Y, roi_mm = [X0, Y0, X1, Y1]."""
+    """설계 입력 Phase 3 인수 geometry.json (schema_version 1) → CellGeometry 목록.
+    설계 입력 좌표: 장비 절대 좌표 mm, world_origin_mm = 주입 모서리 중앙, 유동 +Y, roi_mm = [X0, Y0, X1, Y1]."""
     out = []
     for c in obj["configurations"]:
         X0, Y0, X1, Y1 = c["roi_mm"]; ox, oy = c["world_origin_mm"][:2]

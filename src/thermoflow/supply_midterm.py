@@ -3,7 +3,7 @@
            프라이밍 = max(Q, 25) µL/min 로 첫 토출까지 (보존 코드 그대로).
 2.0 추가(신규): 예압 너트(백래시 0.005 mm), 압력(=축력) 센서 기반 고속 프라이밍(100 µL/min, 축력이 Fs − 0.3 N 에 닿으면 종료),
            공급 부족 피드백은 process.py 에서 처리.
-2.1 보완: 고속 프라이밍 종료 시점을 감속 거리까지 예측해 앞당긴다(예측 제동). 2.0 은 축력이 문턱에 닿은 뒤 감속하는
+2.0 최종 보완: 고속 프라이밍 종료 시점을 감속 거리까지 예측해 앞당긴다(예측 제동). 2.0 초기안(2.0i)은 축력이 문턱에 닿은 뒤 감속하는
            동안 스프링이 더 눌려 저유량에서 0.3–0.4 µL 가 초과 토출되었다. 모두 모델 시뮬레이션이며 실측 아님."""
 from __future__ import annotations
 import math
@@ -43,17 +43,17 @@ def make(version):
     return Motion(.005, 600.0, 0.5)
 
 def run_supply(version, q, t_end=900.0, dt=.02, prime=True):
-    """첫 토출 시각, 60 s 창 최대오차(300 s–끝), 누적 체적 트레이스(1 s). version: 1.0 | 2.0 | 2.1"""
+    """첫 토출 시각, 60 s 창 최대오차(300 s–끝), 누적 체적 트레이스(1 s). version: 1.0 | 2.0i (2.0 초기안: 축력 문턱만) | 2.0 (최종: 예측 제동)"""
     m = make(version); first = None; priming = prime; vol = [0.0]; t = 0.0; i = 0
     while t < t_end - 1e-9:
         if priming:
             if version == "1.0":
                 qq = max(q, 25)
-            elif version == "2.0":
+            elif version == "2.0i":
                 qq = 100.0
                 if m.force >= m.fs - 0.3:
                     priming = False
-            else:  # 2.1 예측 제동: 지금 감속을 시작해도 남는 압축량까지 더해 문턱을 판단
+            else:  # 2.0 최종, 예측 제동: 지금 감속을 시작해도 남는 압축량까지 더해 문턱을 판단
                 vg = q / (60 * m.A)
                 brake = max(0.0, (m.speed ** 2 - vg ** 2) / (2 * m.accel))
                 if m.force + m.stiffness * brake >= m.fs - 0.3:

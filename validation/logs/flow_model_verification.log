@@ -1,0 +1,20 @@
+[    0.00s] # flow_model_verification.log | python 3.13.18 | 2026-12-08 20:35:12
+[    0.40s] {'study': 'time_step', 'cell': 'plain', 'df_max': 0.5, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4358), 'steps': 101, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[    0.97s] {'study': 'time_step', 'cell': 'plain', 'df_max': 0.35, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4362), 'steps': 151, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[    1.87s] {'study': 'time_step', 'cell': 'plain', 'df_max': 0.2, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4358), 'steps': 251, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[    4.02s] {'study': 'time_step', 'cell': 'plain', 'df_max': 0.1, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4358), 'steps': 501, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[    8.89s] {'study': 'time_step', 'cell': 'plain', 'df_max': 0.05, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4358), 'steps': 1001, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[    8.99s] {'study': 'grid', 'cell': 'plain', 'df_max': 0.35, 'dx_mm': 0.8, 't_fill_s': np.float64(13.4362), 'steps': 76, 'solver_mass_err': np.float64(1.0346952248210789e-14)}
+[    9.86s] {'study': 'grid', 'cell': 'plain', 'df_max': 0.35, 'dx_mm': 0.4, 't_fill_s': np.float64(13.4362), 'steps': 151, 'solver_mass_err': np.float64(7.743126711311904e-14)}
+[   15.43s] {'study': 'grid', 'cell': 'plain', 'df_max': 0.35, 'dx_mm': 0.2, 't_fill_s': np.float64(13.4362), 'steps': 301, 'solver_mass_err': np.float64(2.764524207858671e-13)}
+[   26.93s] {'study': 'time_step', 'cell': 'inline', 'df_max': 0.5, 'dx_mm': 0.4, 't_fill_s': np.float64(14.589), 'steps': 2339, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[   38.04s] {'study': 'time_step', 'cell': 'inline', 'df_max': 0.35, 'dx_mm': 0.4, 't_fill_s': np.float64(14.5861), 'steps': 2359, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[   50.12s] {'study': 'time_step', 'cell': 'inline', 'df_max': 0.2, 'dx_mm': 0.4, 't_fill_s': np.float64(14.582), 'steps': 2463, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[   63.45s] {'study': 'time_step', 'cell': 'inline', 'df_max': 0.1, 'dx_mm': 0.4, 't_fill_s': np.float64(14.5821), 'steps': 2839, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[   80.43s] {'study': 'time_step', 'cell': 'inline', 'df_max': 0.05, 'dx_mm': 0.4, 't_fill_s': np.float64(14.5755), 'steps': 3761, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[   81.38s] {'study': 'grid', 'cell': 'inline', 'df_max': 0.35, 'dx_mm': 0.8, 't_fill_s': np.float64(14.5521), 'steps': 628, 'solver_mass_err': np.float64(1.6246907482483866e-14)}
+[   92.04s] {'study': 'grid', 'cell': 'inline', 'df_max': 0.35, 'dx_mm': 0.4, 't_fill_s': np.float64(14.5861), 'steps': 2359, 'solver_mass_err': np.float64(4.935800470106134e-14)}
+[  308.45s] {'study': 'grid', 'cell': 'inline', 'df_max': 0.35, 'dx_mm': 0.2, 't_fill_s': np.float64(14.2638), 'steps': 9199, 'solver_mass_err': np.float64(2.2252617366523925e-13)}
+[  326.78s] {'study': 'analytic_1d', 'cell': 'plain', 'df_max': 0.1, 'dx_mm': 0.2, 't_fill_s': np.float64(13.4358), 't_analytic_s': 13.4358, 'rel_diff': np.float64(0.0), 'row_spread_mm': 0.20000000000000284}
+[  335.94s] {'study': 'mass_balance', 'cell': 'inline', 'df_max': 0.35, 'dx_mm': 0.4, 't_fill_s': np.float64(109.446), 'solver_mass_err': np.float64(4.231028833208737e-14), 'V0_uL': 30.0, 'supplied_uL': 45.6025, 'V_res_end_uL': 4.9574, 'filled_uL': 76.1937, 'coupled_volume_err_uL': -5.54861, 'coupled_volume_err_pct': -7.2822}
+[  336.40s] done

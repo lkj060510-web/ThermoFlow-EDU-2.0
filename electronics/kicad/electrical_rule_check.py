@@ -1,18 +1,19 @@
-"""Rev F ERC (KiCad 7.0.11 kicad-cli 에는 'sch erc' 가 없어 자체 규칙으로 수행. 입력은 kicad-cli 가 회로도에서 뽑은 넷리스트).
-E 규칙(전기): E1 단일 노드 넷, E2 Codex 설계 의도와 KiCad 넷리스트 불일치, E3 연결 안 된 핀, E4 전원 출력 핀끼리 충돌, E5 Pico GPIO 이중 할당.
+"""Rev F/G ERC (KiCad 7.0.11 kicad-cli 에는 'sch erc' 가 없어 자체 규칙으로 수행. 입력은 kicad-cli 가 회로도에서 뽑은 넷리스트).
+E 규칙(전기): E1 단일 노드 넷, E2 설계 입력 설계 의도와 KiCad 넷리스트 불일치, E3 연결 안 된 핀, E4 전원 출력 핀끼리 충돌, E5 Pico GPIO 이중 할당.
 S 규칙(안전 구조, 부품 내부 도통 쌍으로 그래프 탐색): S1 P24_SAFE 는 K1·K2 직렬로만 도달, S2 히터·모터 전원은 P24_SAFE 뒤,
 S3 팬 전원은 차단 중에도 유지, S4 K1/K2 코일은 안전릴레이 출력으로만 구동, S5 비상정지 2채널 분리, S6 리셋 루프가 K1·K2 미러접점을 지남(EDM),
 S7 안전 기본값(리셋 시 히터 OFF·모터 비활성: 풀다운/풀업), S8 가드 입력 풀업·필터 + 지락 검출 가능 여부."""
 import os, sys, json, itertools
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from sexp import parse, find
-D = os.path.join(HERE, "ThermoFlow2_RevF")
-net = parse(open(os.path.join(D, "ThermoFlow2_RevF.net"), encoding="utf-8").read())[0]
+REV = (sys.argv[1] if len(sys.argv) > 1 else "G").upper(); NAME = f"ThermoFlow2_Rev{REV}"
+D = os.path.join(HERE, NAME)
+net = parse(open(os.path.join(D, NAME + ".net"), encoding="utf-8").read())[0]
 K = {}
 for n in find(find(net, "nets")[0], "net"):
     name = str(find(n, "name")[0][1]).lstrip("/")
     K[name] = sorted(f"{find(nd, 'ref')[0][1]}.{find(nd, 'pin')[0][1]}" for nd in find(n, "node"))
-IO = json.load(open(os.path.join(ROOT, "data/design_inputs/geometry_electrical_vision/electronics/io_map_rev_f.json")))
+IO = json.load(open(os.path.join(D, f"io_map_rev_{REV.lower()}.json")))
 INT = {k: sorted(v) for k, v in IO["nets"].items()}
 res = []
 def add(code, ok, msg, sev=None):
@@ -22,7 +23,7 @@ single = [n for n, v in K.items() if len(v) < 2]
 add("E1 단일 노드 넷", not single, f"{len(K)}개 넷 중 단일 노드 {single}")
 # E2
 mis = [n for n in set(K) | set(INT) if K.get(n) != INT.get(n)]
-add("E2 Codex io_map_rev_f 와 KiCad 넷리스트 일치", not mis, f"넷 {len(INT)}개 비교, 불일치 {mis}")
+add(f"E2 설계 IO 맵(rev {REV}) 과 KiCad 넷리스트 일치", not mis, f"넷 {len(INT)}개 비교, 불일치 {mis}")
 # E3
 allpins = {p for v in K.values() for p in v}
 comp = {}
@@ -76,11 +77,16 @@ add("S7a 히터 PWM 리셋 기본값 OFF (풀다운)", "R3.1" in K["HEAT_PWM"] a
 add("S7b 모터 비활성 기본값 (nEN 풀업)", "R1.2" in K["MOTOR_NEN"] and "R1.1" in K["P3V3"], "R1 MOTOR_NEN–P3V3 → Pico 리셋 중 드라이버 비활성")
 add("S7c DRV8825 nFAULT 풀업", "R2.2" in K["MOTOR_FAULT"], "R2")
 add("S8a 가드 입력 풀업 + 직렬저항 + RC 필터", {"R7.2", "R8.2", "C3.1", "U3.12"} <= set(K["GUARD_SENSE"]), "R7 풀업, R8 직렬, C3 필터")
-add("S8b 가드 지락(GND 단락) 검출", False, "GUARD_SENSE 지락 = 닫힘과 같은 0 V → 검출 불가. GP9 는 감시 전용(안전 등급 아님). Rev G 권고: 가드를 PNOZ 3채널(또는 별도 안전 스위치 2채널)로", sev="WARN")
+if REV == "G":
+    g2 = set(K.get("GUARD2_SENSE", []))
+    add("S8b 가드 2채널 (역상 접점, 별도 GPIO)", {"R9.2", "R10.2", "C4.1", "U3.14"} <= g2 and not (g2 & set(K["GUARD_SENSE"])),
+        "CH-A GP9(NC) / CH-B GP10(NO): 정상 닫힘 A=0 V, B=3.3 V. CH-B 지락·CH-A 단선은 즉시, CH-A 지락은 다음 가드 개방 때 A=B 가 되어 불일치 검출(펌웨어 0.1 s). 안전 등급 아님(감시용)")
+else:
+    add("S8b 가드 지락(GND 단락) 검출", False, "GUARD_SENSE 지락 = 닫힘과 같은 0 V → 검출 불가. GP9 는 감시 전용(안전 등급 아님). Rev G 에서 2채널화", sev="WARN")
 err = sum(r["result"] == "ERROR" for r in res); warn = sum(r["result"] == "WARN" for r in res)
-out = dict(tool="kicad-cli 7.0.11 netlist + kicad/erc_revf.py", nets=len(K), pins=len(allpins), components=len(comp), errors=err, warnings=warn, rules=res)
-json.dump(out, open(os.path.join(D, "erc_revf_result.json"), "w"), ensure_ascii=False, indent=1)
-print(f"ERC Rev F: 넷 {len(K)}, 핀 {len(allpins)}, 부품 {len(comp)} → 오류 {err}, 경고 {warn}")
+out = dict(revision=REV, tool="kicad-cli 7.0.11 netlist + electronics/kicad/electrical_rule_check.py", nets=len(K), pins=len(allpins), components=len(comp), errors=err, warnings=warn, rules=res)
+json.dump(out, open(os.path.join(D, f"erc_rev{REV.lower()}_result.json"), "w"), ensure_ascii=False, indent=1)
+print(f"ERC Rev {REV}: 넷 {len(K)}, 핀 {len(allpins)}, 부품 {len(comp)} → 오류 {err}, 경고 {warn}")
 # ---- ERC 자체 검증: 일부러 잘못 배선한 변형 회로를 넣어 규칙이 잡는지 본다 (돌연변이 시험)
 import copy
 def safety_flags(Kx):
@@ -114,5 +120,5 @@ for desc, fn, rule in MUT:
     det = (not f[rule]) if rule else (not all(f.values()))
     mres.append(dict(mutation=desc, expected_fail=rule or "없음", flagged=det, correct=(det if rule else not det))); print("mutation", mres[-1])
 out["mutation_tests"] = mres
-json.dump(out, open(os.path.join(D, "erc_revf_result.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(D, f"erc_rev{REV.lower()}_result.json"), "w"), ensure_ascii=False, indent=1)
 print(f"돌연변이 시험: 올바른 판정 {sum(m['correct'] for m in mres)}/{len(mres)} (결함 {len(mres)-1}개 + 대조군 1개)")

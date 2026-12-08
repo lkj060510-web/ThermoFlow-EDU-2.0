@@ -1,8 +1,8 @@
 """셀 적층 접촉 구조해석 (CalculiX ccx 2.21, C3D8I 육면체, 1/4 대칭 모델).
-대상: 유리 기판(40×36×2) – PET 스페이서 2줄(4×26×g) – 쿼츠 상판(28×26×4). 클램프 6 N/측(Codex 구조 입력과 같음)을 패드 면적에 압력으로.
+대상: 유리 기판(40×36×2) – PET 스페이서 2줄(4×26×g) – 쿼츠 상판(28×26×4). 클램프 6 N/측(설계 입력 구조 입력과 같음)을 패드 면적에 압력으로.
 하중: 균일 온도 25 → T (25/45/65 °C, 무응력 기준 25 °C) + 클램프. 지지: 기판 하면 z 고정(확산판 위 안착), 대칭면 x=200, y=170.
 접촉: 스페이서 상·하면 ↔ 쿼츠 하면·기판 상면, 면-면 penalty(선형 압력-침투, 기울기 1e6 N/mm³), 마찰 없음 (r1 에서 μ 0.2 는 25 °C 조건이 60 반복 내 수렴 실패 → 무마찰로 변경, 스페이서는 대칭면·모서리 핀으로 고정).
-비교: (a) 접촉 모델 (b) 접합(*TIE, Codex 와 같은 가정). 격자 3단계(비 1.5) → Richardson 외삽·GCI.
+비교: (a) 접촉 모델 (b) 접합(*TIE, 설계 입력과 같은 가정). 격자 3단계(비 1.5) → Richardson 외삽·GCI.
 평가: ROI(190–210 × 160–180, 1/4 은 200–210 × 170–180) 간극 변화 Δg = uz(쿼츠 하면) − uz(기판 상면), von Mises 최대(부품별), 접촉압.
 축소 모델: 히터·확산판·마이카 생략, 패드는 압력으로 대체, PET 물성 온도무관 (PET E 는 65 °C 에서 실제로 낮아짐 → 한계로 기록). 전문 FEA 인증 결과 아님."""
 from __future__ import annotations
@@ -10,7 +10,7 @@ import os, sys, subprocess, time, json, csv, itertools, re
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); RUN = os.path.join(HERE, "contact"); os.makedirs(RUN, exist_ok=True)
 MAT = dict(GLASS=(64000.0, 0.20, 3.3e-6), QUARTZ=(72000.0, 0.17, 0.55e-6), PET=(3000.0, 0.38, 60e-6))   # E MPa, ν, α 1/K
-F_CLAMP = 6.0     # N per side (Codex)
+F_CLAMP = 6.0     # N per side (설계 입력)
 def blocks(g):
     return dict(SUB=("GLASS", (200, 220), (170, 188), (20.0, 22.0)), SPC=("PET", (210, 214), (170, 183), (22.0, 22.0 + g)),
                 QTZ=("QUARTZ", (200, 214), (170, 183), (22.0 + g, 26.0 + g)))

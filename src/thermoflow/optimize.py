@@ -16,7 +16,7 @@ from .flow1d import simulate_flow1d
 from .thermal import ThermalPlant
 
 def bump_candidates(gap_um=100.0, N_min=25, min_clear_mm=0.3, heights=(25.0, 45.0, 65.0)):
-    """Codex MC4 파생 CAD 계열(부분 높이 범프)의 설계 공간. 기준 = d 1.3, p 3.5, h_b 65 µm, 25개.
+    """설계 입력 MC4 파생 CAD 계열(부분 높이 범프)의 설계 공간. 기준 = d 1.3, p 3.5, h_b 65 µm, 25개.
     제약: 범프 수 ≥ N_min (CAD 기준 배열과 같은 I/O 수), d < 0.95·p, 범프 간 간격 ≥ 0.3 mm, h_b < 간극."""
     out = []
     for arr in ("inline", "staggered"):

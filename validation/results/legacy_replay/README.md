@@ -1,6 +1,6 @@
-# 중간고사 보존 코드 직접 재실행 (Claude 작업공간, 격리 실행)
+# 중간고사 보존 코드 직접 재실행 (격리 실행)
 
-- 소스: `legacy/midterm_replay/` (Codex 패키지 C, sha256 19/19 일치). 원본은 수정하지 않고 임시 폴더에 복사해 실행했다.
+- 소스: `legacy/midterm_replay/` (설계 입력 패키지 C, sha256 19/19 일치). 원본은 수정하지 않고 임시 폴더에 복사해 실행했다.
 - 환경: Python 3.13.18, numpy 2.5.3 (요구 2.5.5), scipy 1.18.1, opencv-python-headless 5.1.0.95, matplotlib 3.11.2, cadquery 2.8.0, ezdxf 1.4.5. numpy 패치 버전만 다르다.
 - 명령 (임시 폴더에서, `-I` 격리 모드):
   - 대표 2건: `python3 -I baseline/replay.py baseline --representative` → 2/2 일치, 87.8 s (`replay_representative.log`)

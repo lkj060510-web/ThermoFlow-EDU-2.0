@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ThermoFlow-EDU 2.0 소프트웨어 파트 전체 재현 (Claude 담당). 저장소 루트에서 실행: bash tools/reproduce_all.sh
+# ThermoFlow-EDU 2.0 소프트웨어 파트 전체 재현 (소프트웨어 담당). 저장소 루트에서 실행: bash tools/reproduce_all.sh
 # 결과: results/*.csv|json, figures/*.png, logs/*.log. 모든 결과는 시뮬레이션/합성 데이터이며 실측이 아니다.
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -1,4 +1,4 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "supply_drive (Codex → Claude)",
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "supply_drive (설계 입력 → 소프트웨어)",
  "type": "object", "required": ["schema", "data_class", "syringe_ID_mm", "lead_mm", "steps_rev", "microstep"],
  "properties": {
   "schema": {"const": "thermoflow.supply_drive/1"},

@@ -18,14 +18,14 @@ MAT = {  # k[W/mK], E[MPa], nu, alpha[1/K]
     "QUARTZ": (1.38, 72000.0, 0.17, 0.55e-6),
 }
 
-def build_model(cfg, lc, name):
+def build_model(cfg, lc, name, mica=3.0):
     """cfg: '1.0' (히터 30×20 직접 접촉) | '2.0' (히터 44×40 + Al 확산판 2 mm). gap 200 µm."""
     gmsh.initialize(); gmsh.option.setNumber("General.Terminal", 0); gmsh.model.add(name)
     occ = gmsh.model.occ
     vols = {}
     z = 0.0
     vols["AL_stage"] = occ.addBox(-35, -35, z, 70, 70, 10); z += 10
-    vols["MICA"] = occ.addBox(-25, -25, z, 50, 50, 3); z += 3
+    vols["MICA"] = occ.addBox(-25, -25, z, 50, 50, mica); z += mica
     if cfg == "1.0":
         vols["HEATER"] = occ.addBox(-15, -10, z, 30, 20, 0.3); z += 0.3
     else:
@@ -88,7 +88,7 @@ def build_model(cfg, lc, name):
 PERM = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]   # gmsh tet10 → ccx C3D10
 FACES = {1: (0, 1, 2), 2: (0, 3, 1), 3: (1, 3, 2), 4: (2, 3, 0)}
 
-def write_inp(m, path, q_heater, h=10.0, clamp_N=6.0):
+def write_inp(m, path, q_heater, h=10.0, clamp_N=6.0, T_amb=25.0):
     X, ntag = m["X"], m["ntag"]
     lines = ["*HEADING", "ThermoFlow-EDU 2.0 cell thermo-mechanical", "*NODE"]
     for t, (x, y, z) in zip(ntag, X):
@@ -133,7 +133,7 @@ def write_inp(m, path, q_heater, h=10.0, clamp_N=6.0):
     lines += ["*STEP", "*COUPLED TEMPERATURE-DISPLACEMENT,STEADY STATE", "1.,1.", "*BOUNDARY", "N_BOTTOM,1,3,0.",
               "*DFLUX", f"E_HEATER,BF,{q_heater:.6e}", "*FILM"]
     for e, f in film:
-        lines.append(f"{e},F{f},25.,{h * 1e-3:.6e}")
+        lines.append(f"{e},F{f},{T_amb:.3f},{h * 1e-3:.6e}")
     lines += ["*CLOAD"] + [f"{i},3,{-clamp_N / nc:.6e}" for i in [int(t) for t, p in zip(ntag, X) if abs(p[2] - z['top']) < eps and abs(p[1]) >= 9.0]]
     lines += ["*NODE PRINT,NSET=N_GTOP", "NT,U", "*NODE PRINT,NSET=N_QBOT", "NT,U", "*NODE FILE", "NT,U", "*END STEP"]
     open(path, "w").write("\n".join(lines) + "\n")

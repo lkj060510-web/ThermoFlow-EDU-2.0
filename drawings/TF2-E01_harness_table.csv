@@ -1,0 +1,17 @@
+﻿외부기기,기기단자,보드 커넥터/부품,넷,전선,비고
+24 V SMPS 60 W,+V,J1.1,VIN,AWG18 적,F1 2 A 경유
+24 V SMPS 60 W,-V,J1.2,GND,AWG18 흑,
+비상정지 버튼 (2×NC),CH1 11-12,S1.11/12,CH1_TEST→E1,AWG22 적/백,안전릴레이 S11 시험 펄스
+비상정지 버튼 (2×NC),CH2 21-22,S1.21/22,CH2_TEST→E2,AWG22 청/백,2채널 독립
+유량 허가 압력 스위치 (NC),1-2,PS1.2/3,E1→CH1_OK,AWG22 황,CH1 허가 → S12
+온도 리미터 PT100 (85 °C),A/B+/B-,J7.1-3,TA/TB1/TB2,실드 3C (내열),KT1 → CH2 허가 → S22
+리셋 버튼 (NO),1-2,S3.1/2,CH1_OK→RESET_NC1,AWG22 녹,K1·K2 미러접점(EDM) 직렬 → S34
+가드 스위치 (1NC+1NO),NC 채널 A,J8.1-2,GUARD_LOOP/GND,AWG22 회,GP9 (닫힘 0 V)
+가드 스위치 (1NC+1NO),NO 채널 B,J8.3-4,GUARD2_LOOP/GND,AWG22 회/백,"GP10 (닫힘 3.3 V), Rev G 추가"
+필름 히터 24 V,리드 1/2,H1.1/2,HEAT_24/HEATER_RETURN,AWG20 적/흑 (내열),"F3 3 A, U4 MOSFET"
+PT100 #0 (중앙),4선,J3.1-4,AF+/AR+/AR-/AF-,실드 4C,MAX31865 U6
+PT100 #1 (가장자리),4선,J4.1-4,BF+/BR+/BR-/BF-,실드 4C,MAX31865 U7
+NEMA17 스테퍼,A1 A2 B1 B2,J2.1-4,A1/A2/B1/B2,AWG22 4C,DRV8825 U5
+제어함 팬 24 V,+/-/TACH,J6.1-3,P24_FAN/GND/FAN_TACH,AWG24 3C,차단 중에도 동작
+USB 카메라,USB3,PC,—,USB3 케이블,PC 직결 (보드 무관)
+제어보드 Pico,USB,PC,—,USB2,하트비트 0.1 s

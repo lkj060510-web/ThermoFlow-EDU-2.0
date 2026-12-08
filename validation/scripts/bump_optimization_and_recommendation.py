@@ -37,7 +37,7 @@ L.p("BEST", best)
 write_csv("opt_bump_array.csv", rows)
 baseline = next(r for r in rows if r["label"] == base_label)
 write_json("opt_bump_best.json", dict(best=best, baseline=baseline, weights=dict(t_fill=0.4, void=0.4, skew=0.2), N_min=25, gap_um=GAP0,
-           note="기준 = Codex MC4 파생 CAD 배열(inline d1.3 p3.5 h65, 25개). 2D Hele-Shaw 국부 간극 모델, θ 분산 6°, 시드 2개 평균. 시뮬레이션."))
+           note="기준 = 설계 입력 MC4 파생 CAD 배열(inline d1.3 p3.5 h65, 25개). 2D Hele-Shaw 국부 간극 모델, θ 분산 6°, 시드 2개 평균. 시뮬레이션."))
 # 그림 Pareto
 fig, ax = plt.subplots(figsize=(7, 5))
 for arr, m in (("inline", "s"), ("staggered", "^")):

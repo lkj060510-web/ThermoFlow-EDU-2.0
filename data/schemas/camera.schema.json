@@ -1,4 +1,4 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "camera (Codex → Claude vision)",
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "camera (설계 입력 → 소프트웨어 vision)",
  "type": "object", "required": ["schema", "data_class", "markers_cad"],
  "properties": {
   "schema": {"const": "thermoflow.camera/1"},

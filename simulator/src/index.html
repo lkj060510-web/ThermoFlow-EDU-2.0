@@ -1,66 +1,86 @@
 <!DOCTYPE html>
 <html lang="ko"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ThermoFlow-EDU 2.0 가상 장비</title>
+<title>ThermoFlow-EDU 2.0 Virtual Laboratory</title>
 <style>/*CSS*/</style></head>
 <body>
 <header>
-  <div class="brand"><b>ThermoFlow-EDU 2.0</b> <span>교육용 모세관 언더필(CUF) 디지털 트윈 지향 가상 장비</span></div>
+  <div class="brand"><b>ThermoFlow-EDU 2.0</b> <span>Capillary Underfill (CUF) Virtual Laboratory · 장비 제어 콘솔</span></div>
   <div class="hdr-ctrl">
-    <label>제어 로직 <select id="ver"><option value="2">2.0 (신규)</option><option value="1">1.0 (중간고사)</option></select></label>
+    <div class="seg" id="modeSeg" title="실습 모드: 단계 안내와 고장 주입 표시 / 운전 모드: 작업자 화면(고장 주입 숨김)">
+      <button data-mode="practice" class="on">실습 모드</button><button data-mode="operation">운전 모드</button></div>
+    <label>제어 로직 <select id="ver"><option value="2">2.0 (최종)</option><option value="1">1.0 (선행 모델)</option></select></label>
     <label>배속 <select id="speed"><option>1</option><option>5</option><option selected>10</option><option>20</option><option>50</option></select>×</label>
     <span id="simtime" class="pill">t = 0.0 s</span>
     <span id="state" class="pill st">POWER_ON</span>
   </div>
 </header>
+<div id="kpi"></div>
 <main>
   <section id="left" class="panel">
-    <h3>공정 조건</h3>
+    <h3>공정 조건 (Process Conditions)</h3>
     <div class="grid2">
-      <label>셀 간극</label><select id="gap"><option>100</option><option selected>200</option><option>300</option></select>
-      <label>범프 배열</label><select id="arr"><option value="plain">Plain</option><option value="inline" selected>Inline</option><option value="staggered">Staggered</option></select>
+      <label>셀 간극 [µm]</label><select id="gap"><option>100</option><option selected>200</option><option>300</option></select>
+      <label>셀 종류</label><select id="arr"><option value="plain">Plain (범프 없음)</option><option value="inline" selected>Inline (CAD 기준)</option><option value="staggered">Staggered (CAD 기준)</option><option value="optimized">Optimized (최적화 셀)</option><option value="custom_inline">Inline (사용자 치수)</option><option value="custom_staggered">Staggered (사용자 치수)</option></select>
       <label>범프 직경 [mm]</label><input id="bd" type="number" value="1.3" step="0.1" min="0.4" max="1.6">
       <label>피치 [mm]</label><input id="bp" type="number" value="3.5" step="0.1" min="1.0" max="4.0">
       <label>설정 온도 [°C]</label><input id="tset" type="number" value="45" min="25" max="65" step="1">
       <label>공급 유량 [µL/min]</label><input id="q" type="number" value="25" min="0" max="100" step="1">
       <label>초기 저장량 [µL]</label><input id="v0" type="number" value="225" min="0" max="300" step="5">
-      <label>단열(마이카)</label><select id="mica"><option value="3">3 mm</option><option value="6">6 mm</option></select>
+      <label>단열 (마이카)</label><select id="mica"><option value="3">3 mm</option><option value="6">6 mm</option></select>
+      <label>외기 온도 [°C]</label><select id="tamb"><option value="25">25</option><option value="35">35</option></select>
+    </div>
+    <h3>유체 물성 (Fluid Properties)</h3>
+    <div class="grid2">
+      <label>수지</label><select id="resin"><option value="std">표준 수지 (μ₄₅ 54.3 mPa·s)</option><option value="low">저점도 (×0.6)</option><option value="high">고점도 (×1.8)</option><option value="custom">사용자 입력</option></select>
+      <label>μ₄₅ [mPa·s]</label><input id="mu45" type="number" value="54.3" step="1" min="5" max="300">
+      <label>활성화 B [K]</label><input id="bact" type="number" value="2811" step="50" min="500" max="8000">
+      <label>접촉각 θ [°]</label><input id="theta" type="number" value="30" step="1" min="5" max="75">
     </div>
     <div class="btns">
-      <button id="btnApply" title="조건을 적용하고 장비를 초기화">조건 적용·초기화</button>
+      <button id="btnApply" title="조건을 적용하고 장비를 초기화">조건 적용 · 초기화</button>
       <button id="btnStart" class="go">START</button>
       <button id="btnEstop" class="stop">E-STOP</button>
       <button id="btnReset">RESET (누르는 동안)</button>
       <button id="btnLid">커버 열기</button>
+      <button id="btnCsv" class="wide">운전 기록 CSV 저장</button>
     </div>
-    <h3>고장 주입</h3>
-    <div class="faults">
-      <label><input type="checkbox" data-f="sensor"> 온도센서 단선</label>
-      <label><input type="checkbox" data-f="fan"> 냉각 팬 정지</label>
-      <label><input type="checkbox" data-f="motor"> 모터 탈조</label>
-      <label><input type="checkbox" data-f="comm"> 통신 두절</label>
-      <label><input type="checkbox" data-f="vision"> 카메라 가림(마커)</label>
-      <label><input type="checkbox" data-f="heatloss"> 열외란(기류 +40 %)</label>
-      <label><input type="checkbox" data-f="weld"> 접점 용착(EDM)</label>
+    <div id="faultBox">
+      <h3>고장 주입 (Fault Injection)</h3>
+      <div class="faults">
+        <label><input type="checkbox" data-f="sensor"> 온도센서 단선</label>
+        <label><input type="checkbox" data-f="fan"> 냉각 팬 정지</label>
+        <label><input type="checkbox" data-f="motor"> 모터 탈조</label>
+        <label><input type="checkbox" data-f="comm"> 통신 두절</label>
+        <label><input type="checkbox" data-f="vision"> 카메라 가림(마커)</label>
+        <label><input type="checkbox" data-f="heatloss"> 열외란(기류 +40 %)</label>
+        <label><input type="checkbox" data-f="weld"> 접점 용착(EDM)</label>
+        <label><input type="checkbox" data-f="guard"> 가드 채널 지락</label>
+      </div>
     </div>
-    <h3>측정값</h3>
+    <div id="guide"></div>
+    <h3>측정값 (Readout)</h3>
     <table class="kv" id="readout"></table>
   </section>
   <section id="center">
     <div id="view3d"><div id="partInfo" class="overlay hidden"></div><div class="overlay tl" id="legend3d">드래그: 회전 · 휠: 확대 · 우클릭: 이동 · 클릭: 부품 정보</div>
-      <div class="overlay br"><label>분해 <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label> <label><input id="xray" type="checkbox"> 투시</label></div></div>
-    <div id="charts"><canvas id="chT"></canvas><canvas id="chX"></canvas><canvas id="chV"></canvas></div>
+      <div class="overlay tr2" id="views"><button data-view="all">전체</button><button data-view="cell">셀</button><button data-view="pump">공급부</button><button data-view="box">제어함</button></div>
+      <div class="overlay bl" id="hw"></div>
+      <div class="overlay br"><label>분해 <input id="explode" type="range" min="0" max="1" step="0.01" value="0"></label> <label><input id="xray" type="checkbox"> 투시 (X-ray)</label></div></div>
+    <div id="charts"><canvas id="chT"></canvas><canvas id="chP"></canvas><canvas id="chX"></canvas><canvas id="chF"></canvas></div>
   </section>
   <section id="right" class="panel">
-    <h3>셀 상부 관찰 (20×20 mm)</h3>
+    <h3>셀 상부 관찰 · 영상 분석 (20×20 mm)</h3>
     <canvas id="cellView" width="320" height="320"></canvas>
-    <div class="small" id="visionInfo"></div>
-    <h3>이벤트 로그</h3>
+    <div class="legend"><span class="sw f"></span>충전 <span class="sw u"></span>미충전 <span class="sw v"></span>보이드 <span class="sw b"></span>범프 <span class="sw m"></span>영상 선단 <span class="sw p"></span>1D 예측</div>
+    <table class="kv" id="vision"></table>
+    <h3>이벤트 로그 (Event Log)</h3>
     <div id="log"></div>
   </section>
 </main>
 <section id="tabs">
-  <nav><button data-tab="exp" class="on">학생 실험 A–D</button><button data-tab="rec">공정 조건 추천</button><button data-tab="py">Python 정밀 계산</button><button data-tab="about">모델·한계</button></nav>
+  <nav><button data-tab="exp" class="on">학생 실험 A–E</button><button data-tab="cmp">1.0 / 2.0 비교</button><button data-tab="rec">공정 조건 추천</button><button data-tab="py">Python 정밀 계산</button><button data-tab="about">모델 · 한계</button></nav>
   <div id="tab-exp" class="tab on"></div>
+  <div id="tab-cmp" class="tab"></div>
   <div id="tab-rec" class="tab"></div>
   <div id="tab-py" class="tab"></div>
   <div id="tab-about" class="tab"></div>

@@ -20,7 +20,7 @@ class CellGeometry:
     L_mm: float = 20.0            # 유동 방향 관찰 길이
     W_mm: float = 20.0            # 폭
     margin_mm: float = 1.0        # 입구/출구 쪽 범프 없는 여유
-    bump_h_um: float | None = None          # 범프 높이. None = 상·하판을 잇는 기둥(관통). Codex MC4 파생 CAD 는 65 µm (부분 높이)
+    bump_h_um: float | None = None          # 범프 높이. None = 상·하판을 잇는 기둥(관통). 설계 입력 MC4 파생 CAD 는 65 µm (부분 높이)
     centers_override: tuple | None = None   # CAD 인수 좌표 (솔버 좌표 x,y mm 튜플). 주면 규칙 배열 대신 사용
 
     def __post_init__(self):

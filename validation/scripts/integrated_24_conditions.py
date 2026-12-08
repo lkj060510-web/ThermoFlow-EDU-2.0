@@ -1,7 +1,7 @@
 """F08/F12 통합 시험: 중간고사 24조건 (간극 100/200/300 µm × 45/65 °C × 1/25 µL/min × 저장량 65/225 µL).
 A = 1.0 보존값: 중간고사 보존 코드 재실행 결과 (results/issue02_retained_vs_model.csv, legacy replay 44/44 일치). 다시 계산하지 않는다.
 B = 1.0 설계 @ 2.0 모델: plain 셀 + 1.0 공급(보존 Motion, 프라이밍 max(Q,25)) + 1.0 PI 예열 — 모델 변화의 영향만 분리.
-C = 2.0: Codex CAD inline 셀(범프 25개, 65 µm 부분높이) + 2.0 공급(예압·축력 프라이밍) + 공급 부족 피드백 + ModelFollowPI 예열.
+C = 2.0: 설계 입력 CAD inline 셀(범프 25개, 65 µm 부분높이) + 2.0 공급(예압·축력 프라이밍) + 공급 부족 피드백 + FilteredModelFollowPI 예열 + 예측 제동 프라이밍(2.0 최종).
 C0 = 2.0 에서 공급 부족 피드백만 끈 것 — 피드백의 기여 분리.
 모두 시뮬레이션. 실물 시험 아님. 판정 창 600 s, 저장부 최소 체적 60 µL (ISSUE-02 보정값, 세 모드 공통)."""
 from common import *
@@ -11,7 +11,7 @@ from thermoflow.interfaces import cells_from_cad_geometry
 from thermoflow.geometry import CellGeometry
 from thermoflow.hs2d import simulate_hs2d
 from thermoflow.supply_midterm import make
-from thermoflow.thermal_midterm import ModelFollowPI, LegacyPI, simulate_midterm, _sustained
+from thermoflow.thermal_midterm import FilteredModelFollowPI, LegacyPI, simulate_midterm, _sustained
 from thermoflow.process import FRAME_CONFIRM_S, V_MIN_RES
 L = Log("run_integrated_24.log")
 CAD = {(c.gap_um, c.array): c for c in cells_from_cad_geometry(json.load(open(os.path.join(ROOT, "data/design_inputs/baseline_v1/geometry.json"))))}
@@ -20,7 +20,7 @@ PRE = {}
 def preheat(ctrl, T):
     k = (ctrl, T)
     if k not in PRE:
-        c = ModelFollowPI() if ctrl == "2.0" else LegacyPI()
+        c = FilteredModelFollowPI(tau_f=4.0, Kp=4.0, Ki=0.1) if ctrl == "2.0" else LegacyPI()
         o = simulate_midterm(c, "nominal", t_end=2400, schedule=lambda s: T)
         i = _sustained(o["T"] - T, 0.5); PRE[k] = (float(i) if i is not None else math.inf, float(max(0, o["T"].max() - T)))
     return PRE[k]
@@ -46,7 +46,9 @@ class CoupledSupply:
         dt = 0.02
         while self.t < t - 1e-12:
             h = min(dt, t - self.t); qq = self.cmd(V)
-            if self.priming and self.v == "2.0" and self.m.force >= self.m.fs - 0.3: self.priming = False
+            if self.priming and self.v != "1.0":   # 2.0 최종: 예측 제동 (감속 중 추가 압축까지 포함해 프라이밍 종료)
+                vg = self.Q / (60 * self.m.A); brake = max(0.0, (self.m.speed ** 2 - vg ** 2) / (2 * self.m.accel))
+                if self.m.force + self.m.stiffness * brake >= self.m.fs - 0.3: self.priming = False; qq = self.cmd(V)
             _, a = self.m.tick(qq, h); self.delivered += a; self.t += h
             if a > 0 and self.first is None: self.first = self.t; self.priming = False
         self.t_last = t

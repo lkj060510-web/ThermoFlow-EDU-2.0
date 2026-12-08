@@ -21,7 +21,7 @@ def test_js_matches_python():
             py = simulate_hs2d(g, dx_mm=0.4, theta_sigma_deg=0.0).t_complete
             rows.append(("hs2d", f"g{r['gap']}_{r['array']}", py, r["t_complete"], abs(r["t_complete"] - py) / py))
         elif r["kind"] == "thermal":
-            mk = {"1.0": LegacyPI, "2.0": ModelFollowPI, "2.1": lambda: FilteredModelFollowPI(tau_f=4.0, Kp=4.0, Ki=0.1)}[r["ctrl"]]
+            mk = {"1.0": LegacyPI, "2.0i": ModelFollowPI, "2.0": lambda: FilteredModelFollowPI(tau_f=4.0, Kp=4.0, Ki=0.1)}[r["ctrl"]]
             o = simulate_midterm(mk(), "nominal", t_end=2200)
             for k in ("T1100", "T1300", "T2199"):
                 py = float(o["T"][int(k[1:])]); rows.append(("thermal", f"{r['ctrl']}_{k}", py, r[k], abs(r[k] - py) / py))

@@ -1,4 +1,4 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "io_map (Codex KiCad → Claude safety/control)",
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "io_map (설계 입력 KiCad → 소프트웨어 safety/control)",
  "type": "object", "required": ["schema", "kicad_version", "signals"],
  "properties": {
   "schema": {"const": "thermoflow.io_map/1"}, "kicad_version": {"type": "string"}, "erc_errors": {"type": "integer"},

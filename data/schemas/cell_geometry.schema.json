@@ -1,4 +1,4 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "cell_geometry (Codex → Claude)",
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "cell_geometry (설계 입력 → 소프트웨어)",
  "type": "object", "required": ["schema", "units", "data_class", "cells"],
  "properties": {
   "schema": {"const": "thermoflow.cell_geometry/1"}, "units": {"const": "mm"},

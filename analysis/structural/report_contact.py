@@ -1,4 +1,4 @@
-"""접촉 FEA 결과 정리: 격자 수렴(Roache GCI, 3단계 비 1.5), Codex 접합 결과·중간고사 0.176 µm 와 비교 그림."""
+"""접촉 FEA 결과 정리: 격자 수렴(Roache GCI, 3단계 비 1.5), 설계 입력 접합 결과·중간고사 0.176 µm 와 비교 그림."""
 import os, sys, csv, math
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -31,9 +31,9 @@ for g, c in ((100, "#36c"), (200, "#c63"), (300, "#3a6")):
         s = d[(d.gap_um == g) & (d["mode"] == mode) & (d.h_mm.round(3) == 0.667)].sort_values("T_C")
         ax[0].plot(s.T_C, s.dgap_center_um, ls, marker="o", color=c, label=f"g{g} {'접촉(무마찰)' if mode == 'contact' else '접합(TIE)'}")
     cc = cx[(cx.gap_um == g) & (cx.grid_size_mm == 1)].sort_values("nominal_C")
-    ax[0].plot(cc.nominal_C, cc.min_delta_um, ":", marker="x", color=c, label=f"g{g} Codex 접합 (최소)")
+    ax[0].plot(cc.nominal_C, cc.min_delta_um, ":", marker="x", color=c, label=f"g{g} 설계 입력 접합 (최소)")
 ax[0].axhline(0.176, color="k", lw=0.8); ax[0].text(26, 0.19, "중간고사 보고 0.176 µm", fontsize=8)
-ax[0].set_xlabel("온도 [°C]"); ax[0].set_ylabel("ROI 중심 간극 변화 Δg [µm]"); ax[0].set_title("간극 변화: 접촉 vs 접합 (Claude) vs Codex"); ax[0].legend(fontsize=6, ncol=2)
+ax[0].set_xlabel("온도 [°C]"); ax[0].set_ylabel("ROI 중심 간극 변화 Δg [µm]"); ax[0].set_title("간극 변화: 접촉 vs 접합 vs 설계 입력 접합 해석"); ax[0].legend(fontsize=6, ncol=2)
 s = d[(d.gap_um == 200) & (d.T_C == 65)]
 for mode, m in (("contact", "o"), ("bonded", "s")):
     q = s[s["mode"] == mode].sort_values("h_mm")

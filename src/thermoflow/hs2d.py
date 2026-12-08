@@ -9,6 +9,9 @@
 보이드(void): 출구와 연결되지 않은 미충전 영역이 생기면 공기가 갇힌 것으로 판정하고 동결한다.
           상부 2D 영상에서는 이 영역의 '투영 면적'만 관측된다(3D 기포 부피와 구분).
 질량보존: 매 스텝 입구 유입 체적 = Σ 충전 체적 증가량 을 점검한다 (mass_error 기록).
+선단 고정(pin_empty_front, 기본 켬): 압력 해가 아직 비어 있는(충전률 0) 선단 셀에서 유출(역류)을 주면, 그 셀을 불투과로
+          고정하고 압력을 다시 푼다(최대 6회). 고정하지 않으면 빈 셀에서 '음의 수지'가 빠져나가 셀 충전 체적이 저장부
+          유출 체적보다 4.7–7.3 % 커지는 누설이 생긴다(내부 유량 합 검사로는 드러나지 않음). 수정 후 결합 체적 오차는 0.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
@@ -57,7 +60,8 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
                   V0_uL: float = 1e9, fluid: Fluid = DEFAULT_FLUID, dx_mm: float = 0.2,
                   theta_sigma_deg: float = 4.0, theta_corr_mm: float = 0.6, seed: int = 1,
                   V_min_uL: float = 5.0, t_end: float = 3600.0, df_max: float = 0.35,
-                  snapshot_every_s: float | None = None, max_steps: int = 200000, stop_on_starve: bool = True) -> HS2DResult:
+                  snapshot_every_s: float | None = None, max_steps: int = 200000, stop_on_starve: bool = True,
+                  pin_empty_front: bool = True) -> HS2DResult:
     import inspect
     try:
         _two_arg = len(inspect.signature(Q_supply_of_t).parameters) >= 2
@@ -68,7 +72,7 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
     h = geom.h
     dx = dx_mm * 1e-3
     if getattr(geom, "bump_h_um", None) is not None:
-        # 부분 높이 범프 (Codex CAD: 65 µm): 범프 위는 막히지 않고 국부 간극 h − h_b 로 흐른다
+        # 부분 높이 범프 (설계 입력 CAD: 65 µm): 범프 위는 막히지 않고 국부 간극 h − h_b 로 흐른다
         if geom.bump_h_um >= geom.gap_um:
             raise ValueError("bump height must be smaller than gap")
         solid = np.zeros_like(bump)
@@ -116,62 +120,70 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
             t_complete = t
             reason = "filled"
             break
-        # --- 압력 선형계 (충전 셀) ---
-        fi = np.flatnonzero(F.ravel())
-        nF = fi.size
-        p_full = np.zeros(ny * nx)
-        pfix = -Pc.ravel()
-        if nF:
-            idx.ravel()[:] = -1
-            idx.ravel()[fi] = np.arange(nF)
-            rows, cols, vals = [], [], []
-            diag = np.zeros(nF)
-            rhs = np.zeros(nF)
-            iy, ix = np.divmod(fi, nx)
+        pinned = np.zeros_like(front)
+        for _it in range(6):
+            front_eff = front & ~pinned
+            # --- 압력 선형계 (충전 셀) ---
+            fi = np.flatnonzero(F.ravel())
+            nF = fi.size
+            p_full = np.zeros(ny * nx)
+            pfix = -Pc.ravel()
+            if nF:
+                idx.ravel()[:] = -1
+                idx.ravel()[fi] = np.arange(nF)
+                rows, cols, vals = [], [], []
+                diag = np.zeros(nF)
+                rhs = np.zeros(nF)
+                iy, ix = np.divmod(fi, nx)
+                for dy, dxn in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                    jy, jx = iy + dy, ix + dxn
+                    inside = (jy >= 0) & (jy < ny) & (jx >= 0) & (jx < nx)
+                    jyc, jxc = np.clip(jy, 0, ny - 1), np.clip(jx, 0, nx - 1)
+                    jflat = jyc * nx + jxc
+                    isF = inside & F.ravel()[jflat]
+                    isFront = inside & front_eff.ravel()[jflat]
+                    gi, gj = gflat[fi], gflat[jflat]
+                    Gij = 2 * gi * gj / (gi + gj)          # 조화평균 (면 컨덕턴스)
+                    # 충전-충전
+                    k = np.flatnonzero(isF)
+                    rows.append(k); cols.append(idx.ravel()[jflat[k]]); vals.append(-Gij[k])
+                    diag[k] += Gij[k]
+                    # 충전-선단 (Dirichlet p = -Pc)
+                    k = np.flatnonzero(isFront)
+                    diag[k] += Gij[k]
+                    rhs[k] += Gij[k] * pfix[jflat[k]]
+                    # 입구 (x<0 면): 반셀 거리 → 2g, p_res = 0
+                    if dxn == -1:
+                        k = np.flatnonzero(jx < 0)
+                        diag[k] += 2 * gi[k]
+                rows.append(np.arange(nF)); cols.append(np.arange(nF)); vals.append(diag)
+                A = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nF, nF))
+                p = spla.spsolve(A.tocsc(), rhs)
+                p_full[fi] = p
+            # --- 선단 유량 ---
+            q = np.zeros((ny, nx))
+            P2 = p_full.reshape(ny, nx)
+            Pf = -Pc
             for dy, dxn in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-                jy, jx = iy + dy, ix + dxn
-                inside = (jy >= 0) & (jy < ny) & (jx >= 0) & (jx < nx)
-                jyc, jxc = np.clip(jy, 0, ny - 1), np.clip(jx, 0, nx - 1)
-                jflat = jyc * nx + jxc
-                isF = inside & F.ravel()[jflat]
-                isFront = inside & front.ravel()[jflat]
-                gi, gj = gflat[fi], gflat[jflat]
-                Gij = 2 * gi * gj / (gi + gj)          # 조화평균 (면 컨덕턴스)
-                # 충전-충전
-                k = np.flatnonzero(isF)
-                rows.append(k); cols.append(idx.ravel()[jflat[k]]); vals.append(-Gij[k])
-                diag[k] += Gij[k]
-                # 충전-선단 (Dirichlet p = -Pc)
-                k = np.flatnonzero(isFront)
-                diag[k] += Gij[k]
-                rhs[k] += Gij[k] * pfix[jflat[k]]
-                # 입구 (x<0 면): 반셀 거리 → 2g, p_res = 0
-                if dxn == -1:
-                    k = np.flatnonzero(jx < 0)
-                    diag[k] += 2 * gi[k]
-            rows.append(np.arange(nF)); cols.append(np.arange(nF)); vals.append(diag)
-            A = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nF, nF))
-            p = spla.spsolve(A.tocsc(), rhs)
-            p_full[fi] = p
-        # --- 선단 유량 ---
-        q = np.zeros((ny, nx))
-        P2 = p_full.reshape(ny, nx)
-        Pf = -Pc
-        for dy, dxn in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-            src = np.roll(F, (dy, dxn), axis=(0, 1))
-            Psrc = np.roll(P2, (dy, dxn), axis=(0, 1))
-            gsrc = np.roll(g, (dy, dxn), axis=(0, 1))
-            Gp = 2 * g * gsrc / (g + gsrc)
-            if dxn == 1: src[:, 0] = False
-            if dxn == -1: src[:, -1] = False
-            if dy == 1: src[0, :] = False
-            if dy == -1: src[-1, :] = False
-            m = front & src
-            q[m] += Gp[m] * (Psrc[m] - Pf[m])
-        # 입구에서 직접 들어오는 첫 열 선단 셀
-        m = front & inlet_col
-        q_direct = 2 * g[m] * (0.0 - Pf[m])
-        q[m] += q_direct
+                src = np.roll(F, (dy, dxn), axis=(0, 1))
+                Psrc = np.roll(P2, (dy, dxn), axis=(0, 1))
+                gsrc = np.roll(g, (dy, dxn), axis=(0, 1))
+                Gp = 2 * g * gsrc / (g + gsrc)
+                if dxn == 1: src[:, 0] = False
+                if dxn == -1: src[:, -1] = False
+                if dy == 1: src[0, :] = False
+                if dy == -1: src[-1, :] = False
+                m = front_eff & src
+                q[m] += Gp[m] * (Psrc[m] - Pf[m])
+            # 입구에서 직접 들어오는 첫 열 선단 셀
+            m = front_eff & inlet_col
+            q_direct = 2 * g[m] * (0.0 - Pf[m])
+            q[m] += q_direct
+            # 빈 선단 셀(f=0)에서 역류(q<0)가 계산되면 메니스커스가 후퇴할 유체가 없다 → 그 셀은 이번 스텝 비투과(고정)로 다시 푼다
+            bad = front_eff & (f <= 1e-9) & (q < 0) if pin_empty_front else np.zeros_like(front)
+            if not bad.any():
+                break
+            pinned |= bad
         # 역류(q<0, 선단 후퇴)도 허용해야 질량보존이 성립한다 (충전률은 0~1로 제한)
         # 입구 총유량 = 충전 셀의 입구 플럭스 + 첫열 선단 직접 유입
         Q_in = (2 * g[:, 0][F[:, 0]] * (0.0 - P2[:, 0][F[:, 0]])).sum() + q_direct.sum()

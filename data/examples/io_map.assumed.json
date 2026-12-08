@@ -1,6 +1,6 @@
 {
  "schema": "thermoflow.io_map/1",
- "kicad_version": "assumed (Codex 회로 확정 전)",
+ "kicad_version": "assumed (설계 입력 회로 확정 전)",
  "signals": [
   {
    "net": "ESTOP_A/B",

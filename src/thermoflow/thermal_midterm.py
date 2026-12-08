@@ -2,7 +2,7 @@
 
 플랜트: 2극 이산 모델 (dt = 1 s). y = 25 + offset·(1 − e^{−t/800}) + x1 + x2,
         x_i ← a_i x_i + (1 − a_i)·g_i·P·k_dist,   a_i = e^{−1/τ_i}
-        g = (3.445, 0.3197) °C/W, τ = (226.0, 3597.9) s, offset 1.947 °C (FEA 적합값, Codex 패키지 A plant_fit).
+        g = (3.445, 0.3197) °C/W, τ = (226.0, 3597.9) s, offset 1.947 °C (FEA 적합값, 설계 입력 패키지 A plant_fit).
 1.0 제어기: PI Kp 2.2, Ki 0.018 /s, 조건부 적분 anti-windup, 출력 0–30 W (중간고사 그대로).
 외란: 2200–2700 s 히터 이득 ×0.73. 지표 정의도 중간고사와 같다 (정착 = 60 s 창 ±0.5 °C).
 이 모듈의 1.0 결과는 보존 코드와 같은 식이며, 2.0 제어기만 새로 넣어 같은 조건으로 비교한다.
@@ -125,10 +125,10 @@ class ModelFollowPI:
 
 
 class FilteredModelFollowPI(ModelFollowPI):
-    """2.1 온도 제어기: ModelFollowPI + 피드백 경로 1차 저역통과 필터(시정수 tau_f).
+    """2.0 최종 온도 제어기: ModelFollowPI + 피드백 경로 1차 저역통과 필터(시정수 tau_f).
     측정값과 모델 출력에 같은 필터를 걸어 두 신호의 위상 지연을 맞춘다. 필터는 피드백 오차에만 들어가므로
     피드포워드가 만드는 설정 변경 응답은 그대로 두고 센서 잡음이 히터 전력으로 전달되는 것만 줄인다."""
-    name = "2.1 모델추종 2-DOF PI + 피드백 저역통과 필터"
+    name = "2.0 모델추종 2-DOF PI + 측정·모델 동일 저역통과 필터"
     def __init__(self, tau_f=6.0, Kp=8.0, Ki=0.1, **kw):
         super().__init__(Kp=Kp, Ki=Ki, **kw); self.tau_f = tau_f
     def reset(self):

@@ -34,15 +34,27 @@ KO2 = dict(base=("베이스 판", "전체 지지", ""), substrate=("유리 기�
            DRV8825=("DRV8825", "스테퍼 드라이버", ""), MC2_estop_head=("비상정지 버튼", "NC 2접점", ""), MC4_Delta_fan=("배기 팬", "FAN_TACH 감시, 차단 중에도 동작", ""),
            guard_front_removable=("전면 가드 (탈착)", "셀 전면 인출 정비 동선", ""))
 parts = {}
-for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "BOM_TF2_MC4v2.csv"), encoding="utf-8-sig")):
+for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "TF2_BOM.csv"), encoding="utf-8-sig")):
     k = r["part_id"]; ko = KO2.get(k, (k, r["group"], ""))
-    parts[k] = dict(ko=ko[0], role=ko[1], v2=ko[2], material=r["spec"], envelope=r["envelope_mm"], mass=r["mass_g_est"] or None, make=r["make_buy"])
+    dwg = f"TF2-P_{k}" if os.path.exists(os.path.join(ROOT, "drawings", f"TF2-P_{k}.pdf")) else None
+    parts[k] = dict(id=k, ko=ko[0], role=ko[1], v2=ko[2], material=r["spec"], envelope=r["envelope_mm"], mass=r["mass_g_est"] or None, make=r["make_buy"], drawing=dwg)
 rec = json.load(open(os.path.join(ROOT, "validation", "results", "recommend_result.json")))
 rej = [r for r in csv.DictReader(open(os.path.join(ROOT, "validation", "results", "recommend_all.csv"), encoding="utf-8-sig")) if r["feasible"] == "False"]
 import random; random.seed(1)
 rec["rejected"] = random.sample(rej, min(8, len(rej)))
 bump = json.load(open(os.path.join(ROOT, "validation", "results", "opt_bump_best.json")))
-data = dict(glb=glb, parts=parts, cad=dict(ztop=26.2, cell_x=200.0, cell_y=170.0), recommend=rec, bump=bump)
+def num(v):
+    try: return float(v)
+    except ValueError: return None
+rec_all = []
+for r in csv.DictReader(open(os.path.join(ROOT, "validation", "results", "recommend_all.csv"), encoding="utf-8-sig")):
+    rec_all.append(dict(T_C=int(r["T_C"]), gap_um=int(r["gap_um"]), Q_uLmin=int(r["Q_uLmin"]), V0_uL=int(r["V0_uL"]), array=r["array"], void_pct=float(r["void_pct"]),
+                        t_preheat_s=float(r["t_preheat_s"]), t_fill_s=num(r["t_fill_s"]), cycle_s=num(r["cycle_s"]), resin_uL=float(r["resin_uL"]),
+                        starved=r["starved"] == "True", base_reject=r["reject_reasons"]))
+th = {(float(r["mica_mm"]), float(r["T_set_C"]), float(r["T_amb_C"]), r["condition"]): float(r["P_hold_W"])
+      for r in csv.DictReader(open(os.path.join(ROOT, "validation", "results", "fea_cell_thermal_cases.csv"), encoding="utf-8-sig"))}
+mica_gain = {"3": 1.0, "6": round(th[(3.0, 65.0, 25.0, "정상")] / th[(6.0, 65.0, 25.0, "정상")], 4)}   # 같은 온도 상승에 필요한 전력 비 → 플랜트 이득 비
+data = dict(glb=glb, parts=parts, cad=dict(ztop=26.2, cell_x=200.0, cell_y=170.0), recommend=rec, recAll=rec_all, bump=bump, thermal=dict(mica_gain=mica_gain))
 html = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 html = html.replace("/*CSS*/", open(os.path.join(HERE, "style.css"), encoding="utf-8").read())
 html = html.replace("<script>/*DATA*/</script>", "<script>window.TF_DATA=" + json.dumps(data, ensure_ascii=False) + "</script>")

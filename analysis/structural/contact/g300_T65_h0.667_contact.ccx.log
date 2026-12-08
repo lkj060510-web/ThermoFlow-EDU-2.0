@@ -100,9 +100,9 @@ You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
 
  average force= 0.000032
  time avg. forc= 0.000032
- largest residual force= 0.000000 in node 3697 and dof 3
- largest increment of disp= 3.129716e-03
- largest correction to disp= 3.129716e-03 in node 3530 and dof 2
+ largest residual force= 0.000000 in node 3703 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 2.640852e-04 in node 3364 and dof 1
 
  no convergence
 
@@ -119,15 +119,15 @@ You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.636459
+line search factor=0.674145
 
  Using up to 2 cpu(s) for the stress calculation.
 
  average force= 0.000032
  time avg. forc= 0.000032
- largest residual force= 0.000000 in node 2072 and dof 3
- largest increment of disp= 3.129716e-03
- largest correction to disp= 1.169631e-14 in node 3892 and dof 1
+ largest residual force= 0.000000 in node 5673 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 5.933010e-15 in node 3892 and dof 3
 
  convergence
 
@@ -141,7 +141,7 @@ line search factor=0.636459
 
  iteration 1
 
- Number of contact spring elements=19600
+ Number of contact spring elements=13160
 
  Determining the structure of the matrix:
 
@@ -149,7 +149,7 @@ line search factor=0.636459
  number of equations
  55224
  number of nonzero lower triangular matrix elements
- 1583568
+ 1577551
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -160,17 +160,17 @@ line search factor=0.636459
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000033
- time avg. forc= 0.000033
- largest residual force= 0.000000 in node 3572 and dof 3
- largest increment of disp= 3.129716e-03
- largest correction to disp= 4.023241e-08 in node 3592 and dof 1
+ average force= 0.000044
+ time avg. forc= 0.000038
+ largest residual force= 0.000000 in node 3646 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 1.682096e-08 in node 3532 and dof 1
 
  no convergence
 
  iteration 2
 
- Number of contact spring elements=19600
+ Number of contact spring elements=13160
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -181,15 +181,15 @@ line search factor=0.636459
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.777179
+line search factor=0.717137
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000033
- time avg. forc= 0.000033
- largest residual force= 0.000000 in node 3622 and dof 3
- largest increment of disp= 3.129716e-03
- largest correction to disp= 1.035011e-14 in node 3511 and dof 1
+ average force= 0.000044
+ time avg. forc= 0.000038
+ largest residual force= 0.000000 in node 3743 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 1.958550e-14 in node 3530 and dof 1
 
  convergence; the increment size is increased to 1.500000e-01
 
@@ -203,7 +203,7 @@ line search factor=0.777179
 
  iteration 1
 
- Number of contact spring elements=19656
+ Number of contact spring elements=16296
 
  Determining the structure of the matrix:
 
@@ -211,7 +211,7 @@ line search factor=0.777179
  number of equations
  55224
  number of nonzero lower triangular matrix elements
- 1583586
+ 1580400
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -222,17 +222,17 @@ line search factor=0.777179
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000057
- time avg. forc= 0.000041
- largest residual force= 0.000000 in node 3781 and dof 3
- largest increment of disp= 4.694588e-03
- largest correction to disp= 2.917329e-08 in node 3890 and dof 1
+ average force= 0.000066
+ time avg. forc= 0.000047
+ largest residual force= 0.000000 in node 5678 and dof 3
+ largest increment of disp= 3.961277e-04
+ largest correction to disp= 4.258197e-09 in node 3531 and dof 1
 
  no convergence
 
  iteration 2
 
- Number of contact spring elements=19656
+ Number of contact spring elements=16296
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -243,15 +243,15 @@ line search factor=0.777179
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.688423
+line search factor=0.692069
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000057
- time avg. forc= 0.000041
- largest residual force= 0.000000 in node 3781 and dof 3
- largest increment of disp= 4.694588e-03
- largest correction to disp= 1.127516e-14 in node 3591 and dof 1
+ average force= 0.000066
+ time avg. forc= 0.000047
+ largest residual force= 0.000000 in node 3691 and dof 3
+ largest increment of disp= 3.961277e-04
+ largest correction to disp= 1.529825e-14 in node 3883 and dof 1
 
  convergence; the increment size is increased to 2.250000e-01
 
@@ -265,7 +265,7 @@ line search factor=0.688423
 
  iteration 1
 
- Number of contact spring elements=19656
+ Number of contact spring elements=16800
 
  Determining the structure of the matrix:
 
@@ -273,7 +273,7 @@ line search factor=0.688423
  number of equations
  55224
  number of nonzero lower triangular matrix elements
- 1583586
+ 1580805
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -284,17 +284,17 @@ line search factor=0.688423
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000094
- time avg. forc= 0.000054
- largest residual force= 0.000000 in node 3737 and dof 3
- largest increment of disp= 7.041893e-03
- largest correction to disp= 7.842980e-08 in node 3890 and dof 1
+ average force= 0.000106
+ time avg. forc= 0.000062
+ largest residual force= 0.000000 in node 3541 and dof 3
+ largest increment of disp= 5.941916e-04
+ largest correction to disp= 1.141270e-08 in node 5993 and dof 3
 
  no convergence
 
  iteration 2
 
- Number of contact spring elements=19656
+ Number of contact spring elements=16800
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -305,15 +305,15 @@ line search factor=0.688423
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.732504
+line search factor=0.702099
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000094
- time avg. forc= 0.000054
- largest residual force= 0.000000 in node 2088 and dof 3
- largest increment of disp= 7.041893e-03
- largest correction to disp= 7.145522e-15 in node 3513 and dof 1
+ average force= 0.000106
+ time avg. forc= 0.000062
+ largest residual force= 0.000000 in node 3566 and dof 3
+ largest increment of disp= 5.941916e-04
+ largest correction to disp= 1.801903e-14 in node 3652 and dof 1
 
  convergence; the increment size is increased to 3.375000e-01
 
@@ -329,7 +329,7 @@ line search factor=0.732504
 
  iteration 1
 
- Number of contact spring elements=20860
+ Number of contact spring elements=16968
 
  Determining the structure of the matrix:
 
@@ -337,7 +337,7 @@ line search factor=0.732504
  number of equations
  55224
  number of nonzero lower triangular matrix elements
- 1584126
+ 1580976
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -348,17 +348,17 @@ line search factor=0.732504
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000129
- time avg. forc= 0.000069
- largest residual force= 0.000000 in node 3656 and dof 3
- largest increment of disp= 7.824349e-03
- largest correction to disp= 1.852650e-07 in node 3890 and dof 1
+ average force= 0.000151
+ time avg. forc= 0.000080
+ largest residual force= 0.000000 in node 3758 and dof 3
+ largest increment of disp= 6.602129e-04
+ largest correction to disp= 2.438491e-08 in node 5993 and dof 3
 
  no convergence
 
  iteration 2
 
- Number of contact spring elements=20860
+ Number of contact spring elements=16968
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -369,15 +369,15 @@ line search factor=0.732504
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.721404
+line search factor=0.760062
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000129
- time avg. forc= 0.000069
- largest residual force= 0.000000 in node 5738 and dof 3
- largest increment of disp= 7.824349e-03
- largest correction to disp= 1.721951e-14 in node 3892 and dof 1
+ average force= 0.000151
+ time avg. forc= 0.000080
+ largest residual force= 0.000000 in node 5558 and dof 3
+ largest increment of disp= 6.602129e-04
+ largest correction to disp= 1.713240e-14 in node 3531 and dof 1
 
  convergence; the increment size is increased to 3.750000e-01
 
@@ -397,7 +397,7 @@ line search factor=0.721404
 
  iteration 1
 
- Number of contact spring elements=22708
+ Number of contact spring elements=17304
 
  Determining the structure of the matrix:
 
@@ -405,7 +405,7 @@ line search factor=0.721404
  number of equations
  55224
  number of nonzero lower triangular matrix elements
- 1584801
+ 1581318
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -416,17 +416,17 @@ line search factor=0.721404
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000146
- time avg. forc= 0.000082
- largest residual force= 0.000000 in node 3617 and dof 3
- largest increment of disp= 5.477079e-03
- largest correction to disp= 2.254977e-07 in node 3890 and dof 1
+ average force= 0.000180
+ time avg. forc= 0.000097
+ largest residual force= 0.000000 in node 3686 and dof 3
+ largest increment of disp= 4.621490e-04
+ largest correction to disp= 6.557707e-08 in node 5993 and dof 3
 
  no convergence
 
  iteration 2
 
- Number of contact spring elements=22708
+ Number of contact spring elements=17304
 
  Using up to 2 cpu(s) for the stress calculation.
 
@@ -437,15 +437,15 @@ line search factor=0.721404
 
  Using up to 2 cpu(s) for the stress calculation.
 
-line search factor=0.735745
+line search factor=0.696370
 
  Using up to 2 cpu(s) for the stress calculation.
 
- average force= 0.000146
- time avg. forc= 0.000082
- largest residual force= 0.000000 in node 3701 and dof 3
- largest increment of disp= 5.477079e-03
- largest correction to disp= 1.200506e-14 in node 3592 and dof 1
+ average force= 0.000180
+ time avg. forc= 0.000097
+ largest residual force= 0.000000 in node 5563 and dof 3
+ largest increment of disp= 4.621490e-04
+ largest correction to disp= 2.851443e-14 in node 3532 and dof 1
 
  convergence; the increment size is increased to 2.625000e-01
 
@@ -462,5 +462,5 @@ line search factor=0.735745
 
 ________________________________________
 
-Total CalculiX Time: 19.820415
+Total CalculiX Time: 19.822670
 ________________________________________

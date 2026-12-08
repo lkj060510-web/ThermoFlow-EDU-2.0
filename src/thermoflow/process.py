@@ -16,7 +16,7 @@ from .hs2d import simulate_hs2d
 
 FILL_WINDOW = 600.0
 # ISSUE-02: 중간고사 18/6 을 재현하는 미보고 파라미터 (validation/scripts/reproduce_v1_24_conditions.py 민감도 결과).
-# 보존 코드 재실행(Codex baseline_44) 의 65 µL 조건 공급량(35.4/75.3/115.0 µL)에서 저장부 사용 가능량 ≈ 5 µL → V_min 60 µL. 세 모드에 같게 적용.
+# 보존 코드 재실행(설계 입력 baseline_44) 의 65 µL 조건 공급량(35.4/75.3/115.0 µL)에서 저장부 사용 가능량 ≈ 5 µL → V_min 60 µL. 세 모드에 같게 적용.
 V_MIN_RES = 60.0
 
 def preheat(version, T_set, mica=3.0):

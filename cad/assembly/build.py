@@ -19,7 +19,7 @@ import platform
 P(f"# cad_mc4v2_build | CadQuery {cq.__version__} | python {platform.python_version()} | {time.strftime('%Y-%m-%d %H:%M:%S')}")
 parts, cfg = build(200, "inline")
 names = list(parts); solids = {k: parts[k].val() for k in names}; bbs = {k: solids[k].BoundingBox() for k in names}
-P(f"기준 조립: g200_inline, 부품 {len(names)}개 (Codex 부품 ID 120개 전부 생성), 범프 {sum(k.startswith('bump_') for k in names)}개")
+P(f"기준 조립: g200_inline, 부품 {len(names)}개 (설계 입력 부품 ID 120개 전부 생성), 범프 {sum(k.startswith('bump_') for k in names)}개")
 for k in names:
     if not solids[k].isValid(): P("INVALID SOLID", k)
 asm = cq.Assembly(name="ThermoFlow_EDU2_g200_inline")
@@ -123,7 +123,7 @@ for i, k in enumerate(names, 1):
     bom.append(dict(item=i, part_id=k, group=grp, spec=mat, qty=1, envelope_mm=f"{bb.xlen:.2f}×{bb.ylen:.2f}×{bb.zlen:.3f}",
                     volume_mm3=round(s.Volume(), 3), mass_g_est=round(s.Volume() * rho / 1000, 3) if rho else None, make_buy=mb,
                     step=f"cad/assembly/out/parts/{k}.step"))
-with open(os.path.join(DRW, "BOM_TF2_MC4v2.csv"), "w", newline="", encoding="utf-8-sig") as f:
+with open(os.path.join(DRW, "TF2_BOM.csv"), "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=list(bom[0])); w.writeheader(); w.writerows(bom)
 P("BOM 행", len(bom), "가공", sum(b["make_buy"] == "가공" for b in bom), "구매", sum(b["make_buy"] == "구매" for b in bom))
 # ---------------- 렌더 (three.js WebGL, Chrome 헤드리스)

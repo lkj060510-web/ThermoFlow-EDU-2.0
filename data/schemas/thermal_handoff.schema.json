@@ -1,4 +1,4 @@
-{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "thermal_handoff (Codex → Claude)",
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "thermal_handoff (설계 입력 → 소프트웨어)",
  "type": "object", "required": ["schema", "data_class", "insulation"],
  "properties": {
   "schema": {"const": "thermoflow.thermal/1"},

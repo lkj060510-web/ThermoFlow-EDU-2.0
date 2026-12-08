@@ -1,5 +1,6 @@
 {
- "tool": "kicad-cli 7.0.11 netlist + kicad/erc_revf.py",
+ "revision": "F",
+ "tool": "kicad-cli 7.0.11 netlist + electronics/kicad/electrical_rule_check.py",
  "nets": 55,
  "pins": 165,
  "components": 41,
@@ -12,7 +13,7 @@
    "detail": "55개 넷 중 단일 노드 []"
   },
   {
-   "rule": "E2 Codex io_map_rev_f 와 KiCad 넷리스트 일치",
+   "rule": "E2 설계 IO 맵(rev F) 과 KiCad 넷리스트 일치",
    "result": "PASS",
    "detail": "넷 55개 비교, 불일치 []"
   },
@@ -84,7 +85,7 @@
   {
    "rule": "S8b 가드 지락(GND 단락) 검출",
    "result": "WARN",
-   "detail": "GUARD_SENSE 지락 = 닫힘과 같은 0 V → 검출 불가. GP9 는 감시 전용(안전 등급 아님). Rev G 권고: 가드를 PNOZ 3채널(또는 별도 안전 스위치 2채널)로"
+   "detail": "GUARD_SENSE 지락 = 닫힘과 같은 0 V → 검출 불가. GP9 는 감시 전용(안전 등급 아님). Rev G 에서 2채널화"
   }
  ],
  "mutation_tests": [

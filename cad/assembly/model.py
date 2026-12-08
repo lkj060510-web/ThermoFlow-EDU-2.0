@@ -1,10 +1,10 @@
 """r2 (2026-12-08): r1 간섭 8건(드립트레이–제어함/덕트, 볼트–제어함 벽/레일/PNOZ) 수정. r1 기록: logs/cad_mc4v2_build_r1.log
 ThermoFlow-EDU 2.0 MC4 파생 전체 조립 CAD (CadQuery 2.8, 헤드리스 스크립트).
 
-근거: Codex 인수 패키지 v2_B geometry.json 의 부품 ID 120개, 셀 좌표(world origin (200,160,22), 유동 +Y, ROI 190–210 × 160–180),
+근거: 하드웨어 설계 입력 패키지 v2_B geometry.json 의 부품 ID 120개, 셀 좌표(world origin (200,160,22), 유동 +Y, ROI 190–210 × 160–180),
 카메라·렌즈·링조명·쿼츠 z 범위(camera_and_markers.json), 공급계 사양(spec.json: 시린지 내경 4.7, 리드 2 mm).
-주의: Codex 는 부품 ID 와 셀·광학 좌표만 넘겼고 STEP 형상은 받지 못했다. 나머지 형상(프레임·제어함·공급부 치수)은
-중간고사 MC4 외형(420×350×418)과 위 좌표에 맞춰 Claude 가 다시 만들었다. 부품 이름의 숫자(예: cover_tab_268_17)는 위치(mm)로 해석했다.
+주의: 설계 입력은 부품 ID 와 셀·광학 좌표만 넘겼고 STEP 형상은 받지 못했다. 나머지 형상(프레임·제어함·공급부 치수)은
+중간고사 MC4 외형(420×350×418)과 위 좌표에 맞춰 다시 만들었다. 부품 이름의 숫자(예: cover_tab_268_17)는 위치(mm)로 해석했다.
 좌표: X 폭, Y 깊이(+Y = 유동 방향), Z 높이, 단위 mm. 간극 gap_um 으로 쿼츠·스페이서 높이가 바뀐다."""
 from __future__ import annotations
 import json, os, math
@@ -37,7 +37,7 @@ def build(gap_um=200, pattern="inline"):
         add(f"top_side_{x}", box(x, 0, 398, x + 20, 350, 418), "frame")
     for y in (0, 330, 212):
         add(f"top_beam_{y}", box(20, y, 398, 400, y + 20, 418), "frame")
-    # ---- 광학 (카메라 중심 (200,170,295), 렌즈 258–280, 링조명 248–255: Codex 좌표)
+    # ---- 광학 (카메라 중심 (200,170,295), 렌즈 258–280, 링조명 248–255: 설계 입력 좌표)
     add("camera_drop", box(190, 212, 318, 210, 232, 398), "optics")
     add("camera_arm", box(166, 150, 310, 234, 232, 318), "optics")
     add("camera", box(180, 150, 280, 220, 190, 310), "optics")

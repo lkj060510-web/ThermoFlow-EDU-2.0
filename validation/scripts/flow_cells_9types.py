@@ -28,7 +28,7 @@ write_csv("fluid_viscosity.csv", rows)
 # 3) 격자/시간격자 수렴 (plain, staggered)
 conv = []
 for arr in ("plain", "staggered"):
-    g = CADm[(200.0, arr)]          # Codex CAD 셀 (staggered: 부분 높이 범프 65 µm)
+    g = CADm[(200.0, arr)]          # 설계 입력 CAD 셀 (staggered: 부분 높이 범프 65 µm)
     for dx in (0.4, 0.2, 0.1):
         t0 = time.time()
         r = simulate_hs2d(g, dx_mm=dx, theta_sigma_deg=0.0)
@@ -106,7 +106,7 @@ for a_, (a, r) in zip(ax, snaps_for_fig.items()):
     a_.set(title=f"{a}: 보이드 {r.void_ratio[-1]*100:.2f}%", xlabel="x [mm] (유동 방향)")
 fig.suptitle("최종 충전 상태 (노랑=수지, 연두=범프 위 수지(65 µm 범프), 청록=갇힌 공기) — 시뮬레이션")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "flow_void_maps.png")); plt.close(fig)
-# 5) 구조 간극 변화(Codex 패키지 A, CCX 접합 가정)가 충전시간에 주는 영향: t ∝ 1/h (평행판) 1차 민감도
+# 5) 구조 간극 변화(설계 입력 패키지 A, CCX 접합 가정)가 충전시간에 주는 영향: t ∝ 1/h (평행판) 1차 민감도
 import csv as _csv
 gs = list(_csv.DictReader(open(os.path.join(ROOT, "data/design_inputs/thermal_structural_supply/structural/gap_sweep.csv"), encoding="utf-8-sig")))
 rows5 = []
@@ -114,6 +114,6 @@ for r in gs:
     if not r["case"].endswith("dx1"): continue
     h = float(r["gap_um"]); dmin, dmax = float(r["min_delta_um"]), float(r["max_delta_um"])
     rows5.append(dict(gap_um=h, T_C=float(r["nominal_C"]), dgap_min_um=dmin, dgap_max_um=dmax,
-                      fill_time_change_pct_worst=round(-min(dmin, dmax) / h * 100, 3), data="Codex FEA(접합, 미수렴) × 평행판 이론"))
+                      fill_time_change_pct_worst=round(-min(dmin, dmax) / h * 100, 3), data="설계 입력 FEA(접합, 미수렴) × 평행판 이론"))
 write_csv("flow_gap_deformation_effect.csv", rows5); L.p("gap effect", rows5)
 L.p("done")

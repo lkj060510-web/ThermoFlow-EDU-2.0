@@ -1,5 +1,5 @@
 """현재 소프트웨어 모델이 쓰는 값을 인수 스키마 형식으로 내보낸다 (data/examples/*.assumed.json).
-Codex 가 CAD·KiCad·FEA 결과를 같은 형식으로 보내면 이 파일들을 대체한다. 실행: python validation/scripts/export_design_input_examples.py"""
+설계 입력이 CAD·KiCad·FEA 결과를 같은 형식으로 보내면 이 파일들을 대체한다. 실행: python validation/scripts/export_design_input_examples.py"""
 from common import *
 import json
 from thermoflow.geometry import standard_cells
@@ -40,7 +40,7 @@ roles = [("ESTOP_A/B", "estop", "in", "safety_dual_channel"), ("LID_SW", "lid_in
          ("T_BOX", "box_T", "in", "analog"), ("EDM", "edm", "in", "digital"), ("HTR_PWM", "heater_pwm", "out", "pwm"),
          ("STEP", "motor_step", "out", "digital"), ("DIR", "motor_dir", "out", "digital"), ("EN", "motor_enable", "out", "digital"),
          ("K1_K2", "power_relay", "out", "digital"), ("HB", "heartbeat", "in", "digital")]
-dump("io_map.assumed.json", dict(schema="thermoflow.io_map/1", kicad_version="assumed (Codex 회로 확정 전)",
+dump("io_map.assumed.json", dict(schema="thermoflow.io_map/1", kicad_version="assumed (설계 입력 회로 확정 전)",
      signals=[dict(net=n, role=r, direction=d, type=t) for n, r, d, t in roles],
      note="thermoflow/safety.py Inputs 필드와 1:1 대응: " + ", ".join(Inputs.__dataclass_fields__)), "io_map.schema.json")
 cam = V.Camera()

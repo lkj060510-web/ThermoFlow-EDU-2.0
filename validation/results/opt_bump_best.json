@@ -36,5 +36,5 @@
   },
   "N_min": 25,
   "gap_um": 100.0,
-  "note": "기준 = Codex MC4 파생 CAD 배열(inline d1.3 p3.5 h65, 25개). 2D Hele-Shaw 국부 간극 모델, θ 분산 6°, 시드 2개 평균. 시뮬레이션."
+  "note": "기준 = 설계 입력 MC4 파생 CAD 배열(inline d1.3 p3.5 h65, 25개). 2D Hele-Shaw 국부 간극 모델, θ 분산 6°, 시드 2개 평균. 시뮬레이션."
 }
