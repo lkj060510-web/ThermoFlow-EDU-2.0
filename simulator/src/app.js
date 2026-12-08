@@ -159,10 +159,10 @@ function update3D() {
   if (!S) return;
   const ex = +$('explode').value;
   const stack = ['cassette_tray', 'mica_insulator', 'heater_pad', 'al_spreader', 'glass_bottom', 'spacer_L', 'spacer_R', 'bump_array', 'quartz_top', 'open_reservoir', 'clamp_front', 'clamp_back', 'needle_tube_v'];
-  stack.forEach((k, i) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.y += ex * (i + 1) * 14; } }); // glTF 로컬 Y = 월드 Z
+  stack.forEach((k, i) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.z += ex * (i + 1) * 14; } }); // 부품 그룹 로컬 Z = 월드 Z (상위 노드 회전이 상쇄됨, 실측 확인)
   if (fillMesh) fillMesh.position.z = D.cad.ztop - 4.04 + ex * 8 * 14 / 1;
   if (bumpGroup) bumpGroup.position.z = ex * 8 * 14;
-  ['camera_body', 'camera_lens', 'ring_light'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.y += ex * 90; } });
+  ['camera_body', 'camera_lens', 'ring_light'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.z += ex * 90; } });
   // 시린지 플런저·캐리지 이동 (가시화 배율 ×20)
   const dx = Math.min(30, S.syr.xp * 20);
   ['plunger_rod', 'carriage_preload_nut'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.x += dx; } });
@@ -315,7 +315,7 @@ function loop(now) {
   update3D(); drawCell(); readout(); charts.forEach((c) => c.draw(S.hist));
   requestAnimationFrame(loop);
 }
-window.TF = { get S() { return S; }, newSim, tick, runCase, EXPS };
+window.TF = { parts: () => parts3D, get S() { return S; }, newSim, tick, runCase, EXPS, view: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); } };
 addEventListener('DOMContentLoaded', () => {
   charts = [new Chart($('chT'), '셀 온도 [°C] / 설정', [{ k: 'T', c: '#ffb347', n: '셀 온도' }, { k: 'Tset', c: '#888', n: '설정', d: 1 }], [20, 70]),
     new Chart($('chX'), '선단 위치 [mm]', [{ k: 'x', c: '#38d39f', n: '실제(2D)' }, { k: 'xmeas', c: '#00e5ff', n: '영상 측정' }, { k: 'xpred', c: '#fff', n: '1D 예측', d: 1 }], [0, 20]),

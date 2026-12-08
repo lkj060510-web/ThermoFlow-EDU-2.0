@@ -1,0 +1,4 @@
+﻿mode,conditions,completed,incomplete,mean_cycle_s,mean_preheat_s,max_overshoot_C,mean_void_pct
+1.0-reproduce,24,21,3,644.2,422.8,17.075,0.0
+1.0-design@2.0-model,24,20,4,662.8,422.8,17.075,1.388
+2.0,24,24,0,215.1,192.8,0.061,1.633
