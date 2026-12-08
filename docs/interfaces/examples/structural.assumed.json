@@ -1,0 +1,40 @@
+{
+ "schema": "thermoflow.structural/1",
+ "data_class": "fea",
+ "source": "중간고사 보고서 p8–10 의 보고값 (원본 해석 파일 없음, 재실행 안 함)",
+ "contact_model": "nonlinear contact (중간고사 보고)",
+ "cases": [
+  {
+   "gap_um": 100,
+   "T_C": 25,
+   "clamp_N": 6.0,
+   "rel_gap_change_max_um": 0.00323
+  },
+  {
+   "gap_um": 200,
+   "T_C": 25,
+   "clamp_N": 6.0,
+   "rel_gap_change_max_um": 0.00225
+  },
+  {
+   "gap_um": 300,
+   "T_C": 25,
+   "clamp_N": 6.0,
+   "rel_gap_change_max_um": 0.00191
+  },
+  {
+   "gap_um": 200,
+   "T_C": 65,
+   "clamp_N": 6.0,
+   "mica_mm": 3.0,
+   "rel_gap_change_max_um": 0.17598
+  },
+  {
+   "gap_um": 200,
+   "T_C": 65,
+   "clamp_N": 6.0,
+   "mica_mm": 6.0,
+   "rel_gap_change_max_um": 0.17569
+  }
+ ]
+}
