@@ -1,0 +1,10 @@
+﻿cond,truth,pred_filled,pred_unfilled,pred_void
+nominal,filled,4920037,64911,711
+nominal,unfilled,140957,2229264,1170
+nominal,void,68881,285,124684
+reflection,filled,2939510,35555,146123
+reflection,unfilled,90780,751996,916
+reflection,void,43440,104,95326
+low_contrast,filled,4905570,65690,14399
+low_contrast,unfilled,140072,2230151,1168
+low_contrast,void,66758,294,126798

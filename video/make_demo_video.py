@@ -59,7 +59,7 @@ clip(["run"], ["200 μm gap, inline bump cell 을 45 °C, 25 μL/min 으로 운�
 clip(["short1"], ["Reservoir 저장량 30 μL, 1 μL/min 의 supply-limited 조건입니다. 먼저 선행 모델 1.0 입니다.",
                   "1.0 은 reservoir 잔량을 감시하지 않아 flow front 가 느려진 채로 진행합니다."])
 clip(["short2"], ["같은 조건에서 2.0 은 reservoir level 과 flow front 를 함께 보고 supply shortage 를 판단합니다.",
-                  "공급량을 보정해 fill 을 끝까지 진행합니다."])
+                  "공급량을 보정해 fill 을 끝까지 진행합니다."], max_speed=3.0)
 clip(["fault"], ["Fault injection: 예열 중 cooling fan 정지를 주입합니다.",
                  "Supervisor 가 FAULT 로 latch 하고 heater 와 motor 출력을 차단하며, root-cause code 를 표시합니다. 원인을 해제하고 RESET 을 눌렀다 떼야 IDLE 로 돌아갑니다."])
 clip(["estop"], ["운전 중 E-STOP 을 누르면 즉시 FAULT 가 되고 출력이 차단됩니다.",
@@ -113,6 +113,7 @@ for i, s in enumerate(SEGS):
         fc = f"[0:v]scale=2016:1134,zoompan=z='1+0.03*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},format=yuv420p"
         vin = ["-i", s["img"]]
     else:
+        vin = ["-i", RAW]
         parts = [(M["s_" + k] - F0, M["e_" + k] - F0) for k in s["scenes"]]
         pieces = [f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[p{k}]" for k, (a, b) in enumerate(parts)]
         L = sum(b - a for a, b in parts)
@@ -128,6 +129,7 @@ for i, s in enumerate(SEGS):
         srt.append((t_acc + t0, t_acc + t1 - 0.06, "\n".join(textwrap.wrap(t, 46)))); t0 = t1
     open(ass, "w", encoding="utf-8").write(ASS_HEAD + "\n".join(ev) + "\n")
     fc += f",ass={ass}[v]"
+    if os.environ.get("DBG"): print(" ".join(["ffmpeg", *vin, "-filter_complex", fc, "-t", f"{dur:.3f}"]))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *vin, "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}", "-r", str(FPS),
                     "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-an", out], check=True)
     files.append(out); t_acc += dur

@@ -69,14 +69,14 @@ allrows, rec, why = recommend(vt, Constraints())
 write_csv("recommend_all.csv", allrows)
 feas = [r for r in allrows if r["feasible"]]
 L.p("recommend feasible", len(feas), "/", len(allrows)); L.p("BEST", rec); L.p(why)
-# 제약 강화 시 '만족 조건 없음' 시연
+# 제약 강화 시: strict = 만족 조건 없음 시연, tight = 온도·사이클 상한을 낮춰도 추천이 나오는 경우
 allrows2, rec2, why2 = recommend(vt, Constraints(void_max_pct=0.5, cycle_max_s=200))
 L.p("strict:", rec2, why2)
 allrows3, rec3, why3 = recommend(vt, Constraints(T_max=40.0, cycle_max_s=60.0))
-L.p("infeasible demo:", rec3, why3)
-write_csv("recommend_infeasible_demo.csv", allrows3)
+L.p("tight demo:", rec3, why3)
+write_csv("recommend_tight_demo.csv", allrows3)
 write_json("recommend_result.json", dict(best=rec, reason=why, n_feasible=len(feas), n_total=len(allrows),
-                                         infeasible_case=dict(constraints="T ≤ 40 °C, cycle ≤ 60 s", best=rec3, message=why3),
+                                         tight_case=dict(constraints="T ≤ 40 °C, cycle ≤ 60 s", best=rec3, message=why3),
                                          strict_case=dict(constraints="void ≤ 0.5 %, cycle ≤ 200 s", best=rec2, message=why2),
                                          top10=sorted(feas, key=lambda r: (r["cycle_s"], r["void_pct"]))[:10]))
 L.p("done")

@@ -15,8 +15,15 @@ WHO = "20251253 이경진"
 FILES = ["ch00_summary.md", "ch01_03.md", "ch04.md", "ch05.md", "ch06.md", "ch07.md", "ch08_09.md", "ch10_14.md"]
 
 
-def numbered_md():
+def filled_md():
     src = "\n\n".join(open(os.path.join(V3, f), encoding="utf-8").read() for f in FILES)
+    import fill
+    for k, v in fill.values().items(): src = src.replace("⟦" + k + "⟧", str(v))
+    return src
+
+
+def numbered_md():
+    src = filled_md()
     left = re.findall(r"⟦[^⟧]*⟧", src)
     if left: raise SystemExit(f"미해결 자리표시 {len(left)}개: {sorted(set(left))[:20]}")
     out, ch, nf, nt = [], 0, 0, 0

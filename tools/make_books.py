@@ -178,7 +178,7 @@ def analysis_book():
     md += table(V + "hw_enclosure_energy_check.csv", [("ambient_C", "외기 [°C]"), ("load_W", "발열 [W]"), ("fan_case", "팬 조건"), ("flow_L_s", "유량 [L/s]"), ("exhaust_design_C", "배기 설계식 [°C]"), ("exhaust_energy_balance_C", "에너지 수지 [°C]"), ("max_design_C", "내부 최고 [°C]")], "제어함 냉각 계산")
     md += table(V + "hw_enclosure_fanfail.csv", [("ambient_C", "외기 [°C]"), ("load_W", "발열 [W]"), ("steady_inside_fanfail_C", "팬 정지 정상 온도 [°C]"), ("tau_s", "시정수 [s]"), ("t_to_50C_s", "50 °C 도달")], "팬 정지 시 제어함 온도")
     md += ["# 5. Structural Analysis · 구조 해석", "", "## 5.1 Contact Model", "",
-           "석영 상판–PET 스페이서–유리 기판 적층을 축대칭 단순화 모델로 두고, 스페이서와 상판 사이를 접촉(마찰 없음) 또는 접합으로 모델링했다. 온도 상승에 따른 관찰 영역 간극 변화와 응력을 계산했다.", ""]
+           "석영 상판–PET 스페이서–유리 기판 적층을 1/4 대칭 모델(C3D8I 요소)로 두고, 층 사이를 마찰 없는 접촉 또는 접합으로 모델링했다. 클램프 하중 6 N 과 균일 온도 25/45/65 °C 를 넣었다. 온도 상승에 따른 관찰 영역 간극 변화와 응력을 계산했다.", ""]
     md += table(V + "fea_contact.csv", [("tag", "케이스"), ("nodes", "절점"), ("dgap_center_um", "중앙 간극 변화 [µm]"), ("dgap_roi_mean_um", "영역 평균 [µm]"), ("vm_max_quartz_MPa", "석영 응력 [MPa]"), ("vm_max_glass_MPa", "유리 응력 [MPa]"), ("contact_p_max_MPa", "접촉압 [MPa]")], "접촉·접합 해석", nd=3)
     md += ["## 5.2 Mesh Convergence", ""]
     md += table(V + "fea_contact_gci.csv", [("mode", "모델"), ("quantity", "물리량"), ("coarse_1mm", "1 mm"), ("medium_0_667mm", "0.667 mm"), ("fine_0_444mm", "0.444 mm"), ("order_p", "차수"), ("GCI_fine_pct", "GCI [%]"), ("note", "비고")], "구조 해석 격자 수렴")
@@ -193,7 +193,7 @@ def analysis_book():
     md += ["# 8. Limitations · 한계", "",
            "- 유동: 2D 깊이 평균 모델이며 범프 주위 3D 메니스커스, 접촉각 이력, 벽면 미끄럼은 다루지 않는다.",
            "- 열: 정상 상태 열전도와 일정한 대류계수 가정. 복사·접촉 열저항은 단순화했다.",
-           "- 구조: 축대칭 단순화 형상. 접합 모서리 응력은 특이점이라 격자에 따라 커지므로 응력 값은 참고용이다.",
+           "- 구조: 1/4 대칭 단순화 형상, 균일 온도. 접합 모서리 응력은 특이점이라 격자에 따라 커지므로 응력 값은 참고용이다.",
            "- 회로: Rev G 안전 체인은 과도해석을 다시 하지 않았다.",
            "- 모든 해석 결과는 실물 측정으로 검증되지 않았다."]
     front = os.path.join(OUT, "ThermoFlow2_Engineering_Analysis.pdf")
@@ -265,9 +265,40 @@ def validation_report():
     print("validation report", n, "pages")
 
 
+
+def algo_books():
+    import re as _re
+    spec = [("ThermoFlow2_Control.pdf", "ThermoFlow-EDU 2.0 Control", "제어 설계서 · 온도 제어 · 정밀 공급 · 안전 감시",
+             [("## 5.2 ", "## 5.4 "), ("## 5.6 ", "## 5.7 ")]),
+            ("ThermoFlow2_Vision.pdf", "ThermoFlow-EDU 2.0 Vision", "영상 설계서 · 선단 추적 · 보이드 분류 · 점도 보정", [("## 5.4 ", "## 5.6 ")]),
+            ("ThermoFlow2_Optimization.pdf", "ThermoFlow-EDU 2.0 Optimization", "최적화 설계서 · 범프 배열 · 공정 조건 추천", [("## 5.7 ", "\n# 6. "), ("## 8.4 ", "## 8.5 ")])]
+    sys.path.insert(0, os.path.join(ROOT, "docs", "report", "final"))
+    import build
+    src = build.filled_md().replace("![@F ", "![").replace(": @T ", ": ")
+    src = _re.sub(r"\]\(#ref-\d+\)", "]", src)
+    for fn, title, sub, parts in spec:
+        md = []
+        for a, b in parts:
+            i = src.index(a); j = src.index(b, i)
+            md.append(_re.sub(r"^## ", "# ", src[i:j], count=1))
+        md.append("\n# Source Code · 코드\n\n코드 사본은 이 폴더의 code_snapshot/, 원본과 변경 이력은 GitHub 저장소(https://github.com/lkj060510-web/ThermoFlow-EDU-2.0)에 있다. 수치는 모두 시뮬레이션값이다.")
+        n = convert("\n\n".join(md), os.path.join(OUT, fn), title, sub)
+        print(fn, n, "pages")
+
+
+
+def lab_manual():
+    md = open(os.path.join(ROOT, "docs", "manual", "ThermoFlow2_Laboratory_Manual.md"), encoding="utf-8").read()
+    n = convert(md, os.path.join(ROOT, "docs", "manual", "ThermoFlow2_Laboratory_Manual.pdf"), "ThermoFlow-EDU 2.0 Laboratory Manual",
+                "실습 매뉴얼 · 장비 이해 · 기본 조작 · 학생 실험 · 고장 대응")
+    print("lab manual", n, "pages")
+
+
 if __name__ == "__main__":
     w = sys.argv[1] if len(sys.argv) > 1 else "all"
     if w in ("drawing", "all"): drawing_book()
     if w in ("electrical", "all"): electrical_book()
     if w in ("analysis", "all"): analysis_book()
     if w in ("validation", "all"): validation_report()
+    if w in ("algo", "all"): algo_books()
+    if w in ("manual", "all"): lab_manual()

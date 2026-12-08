@@ -25,9 +25,15 @@ write_csv("flow_midterm_reproduction.csv", rows)
 rows = [dict(T_C=T, mu_Pas=round(DEFAULT_FLUID.viscosity(T), 5), gamma_Nm=round(DEFAULT_FLUID.surface_tension(T), 5)) for T in range(25, 70, 5)]
 write_csv("fluid_viscosity.csv", rows)
 
-# 3) 격자/시간격자 수렴 (plain, staggered)
+# 3) 격자/시간격자 수렴 (plain, staggered). FLOW_REUSE_GRID=1 이면 저장된 결과를 다시 쓴다 (셀 9종만 재계산할 때).
 conv = []
-for arr in ("plain", "staggered"):
+REUSE = os.environ.get("FLOW_REUSE_GRID") == "1" and os.path.exists(os.path.join(RES, "flow_grid_convergence.csv"))
+if REUSE:
+    import csv as _csv
+    conv = [{k: (float(v) if k not in ("array",) and v not in ("", "None") else (None if v in ("", "None") else v)) for k, v in r.items()}
+            for r in _csv.DictReader(open(os.path.join(RES, "flow_grid_convergence.csv"), encoding="utf-8-sig"))]
+    L.p("grid: 저장된 flow_grid_convergence.csv 사용")
+for arr in (() if REUSE else ("plain", "staggered")):
     g = CADm[(200.0, arr)]          # 설계 입력 CAD 셀 (staggered: 부분 높이 범프 65 µm)
     for dx in (0.4, 0.2, 0.1):
         t0 = time.time()
@@ -53,14 +59,18 @@ for arr in ("plain", "staggered"):
 write_csv("flow_grid_convergence.csv", conv)
 write_csv("flow_gci.csv", gci)
 
-# 4) 9종 표준 셀 × 2온도 (2D, dx=0.25, 젖음 불균일 σ=6°)
+# 4) 9종 표준 셀 × 2온도 (2D, dx=0.25, 젖음 불균일 σ=6°), 프로세스 4개로 병렬 계산
+def _cell(job):
+    gi, T = job; g = CAD[gi]; t0 = time.time()
+    r = simulate_hs2d(g, T_of_t=lambda t, T=T: T, dx_mm=0.25, theta_sigma_deg=6.0, seed=3, snapshot_every_s=None)
+    return gi, T, r, round(time.time() - t0, 1)
 rows = []
 snaps_for_fig = {}
-for g in CAD:
-    for T in (45.0, 65.0):
-        t0 = time.time()
-        r = simulate_hs2d(g, T_of_t=lambda t, T=T: T, dx_mm=0.25, theta_sigma_deg=6.0, seed=3,
-                          snapshot_every_s=None)
+from multiprocessing import Pool
+with Pool(int(os.environ.get("FLOW_WORKERS", "4"))) as _pool:
+    _res = _pool.map(_cell, [(gi, T) for gi in range(len(CAD)) for T in (45.0, 65.0)])
+for gi, T, r, wall in _res:
+        g = CAD[gi]; t0 = time.time() - wall
         rows.append(dict(cell=g.label(), gap_um=g.gap_um, array=g.array, T_C=T, n_bumps=len(g.bump_centers()),
                          phi=round(g.solid_fraction(), 4), t_complete_2D_s=round(r.t_complete, 3),
                          t_1D_homog_s=round(ideal_fill_time(g, T_C=T), 3),

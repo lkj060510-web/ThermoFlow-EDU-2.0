@@ -348,8 +348,38 @@ def fig_git():
     save(fig, "f_git.png")
 
 
+def fig_compare():
+    """1.0 대비 2.0 의 주요 지표 (낮을수록 좋은 지표, 1.0 = 100 %)."""
+    t = {(x["controller"], x["scenario"]): x for x in rd("control_midterm_temperature.csv")}
+    sp = {(x["version"], x["q_uL_min"]): x for x in rd("control_midterm_supply.csv")}
+    ig = rd("integrated_24_summary_common.csv"); A = ig[0]; C = [x for x in ig if x["mode"].startswith("C ")][-1]
+    sf = {x["version"]: x for x in rd("safety_v2_summary.csv")}
+    def tv(ctrl, sc, k): return float(t[(ctrl, sc)][k])
+    def miss(v): r = sf[v]; return 42 - (int(r["old20_detected"]) + int(r["new_detected"].split("/")[0]) + int(r["composite_root_ok"].split("/")[0]))
+    items = [("온도 정착 시간", tv("1.0", "nominal", "settle_s"), tv("2.0", "nominal", "settle_s"), "s"),
+             ("열손실 외란 최대 편차", tv("1.0", "loss", "loss_max_dev_C"), tv("2.0", "loss", "loss_max_dev_C"), "°C"),
+             ("외란 후 ±0.2 °C 복귀", tv("1.0", "loss", "recovery_0p2_s"), tv("2.0", "loss", "recovery_0p2_s"), "s"),
+             ("첫 토출 (25 µL/min)", float(sp[("1.0", "25")]["first_delivery_s"]), float(sp[("2.0", "25")]["first_delivery_s"]), "s"),
+             ("평균 사이클 (공통 조건)", float(A["mean_cycle_common_s"]), float(C["mean_cycle_common_s"]), "s"),
+             ("놓친 고장·근본 원인 오판", miss("1.0"), miss("2.0"), "건")]
+    items = [i for i in items if i[1] is not None and i[2] is not None]
+    fig, ax = plt.subplots(figsize=(9.5, 0.62 * len(items) + 1.2)); ys = np.arange(len(items))[::-1]
+    ax.barh(ys + .18, [100] * len(items), .34, color=C1, label="1.0 (선행 모델)")
+    rel = [100 * b / a if a else 0 for _, a, b, _ in items]
+    ax.barh(ys - .18, rel, .34, color=C2, label="2.0")
+    for y, (n, a, b, u), r in zip(ys, items, rel):
+        ax.text(101, y + .18, f"{a:g} {u}", va="center", fontsize=8.5, color="#555")
+        ax.text(r + 1, y - .18, f"{b:g} {u}  ({r - 100:+.0f} %)", va="center", fontsize=8.5, color=C2)
+    ax.set_yticks(ys, [i[0] for i in items]); ax.set_xlim(0, 135); ax.set_xlabel("1.0 대비 비율 [%] (낮을수록 좋음)")
+    ax.legend(fontsize=8.5, loc="lower right"); ax.set_title("영역별 개선 요약 (시뮬레이션값)")
+    save(fig, "f_compare.png")
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        for n in sys.argv[1:]: globals()["fig_" + n](); print("ok", n)
+        sys.exit()
     for f in (fig_overview, fig_cuf, fig_arch, fig_ctrl, fig_fsm, fig_temp, fig_temp_robust, fig_supply, fig_flow9, fig_fea, fig_hw,
-              fig_vision_frames, fig_vision, fig_mu, fig_pareto, fig_integ, fig_safety, fig_git, fig_fea_sign):
+              fig_vision_frames, fig_vision, fig_mu, fig_pareto, fig_integ, fig_safety, fig_git, fig_fea_sign, fig_compare):
         f(); print("ok", f.__name__)
     crop_top("validation/figures/flow_void_maps.png", "f_void_maps.png", 0.115)

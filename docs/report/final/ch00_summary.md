@@ -19,7 +19,7 @@ ThermoFlow-EDU 2.0 은 반도체 패키징의 모세관 언더필(Capillary Unde
 | Precision dispensing | 900 s 누적 토출 오차 (1 µL/min) | +0.03 % | −0.11 % |
 | Process | 24개 시험 조건 충전 완료 | 18/24 | ⟦C_done⟧/24 |
 | Process | 평균 사이클 시간 (공통 18조건) | ⟦A_cyc⟧ s | ⟦C_cyc⟧ s |
-| Vision | 정상 조명 선단 출력 비율 / 평균 오차 | 50.4 % / 0.243 mm | 97.6 % / 0.047 mm |
+| Vision | 정상 조명 선단 출력 비율 / 평균 오차 | ⟦v1_nom⟧ | ⟦v2_nom⟧ |
 | Safety | 고장 시나리오 42건 감지 | 37/42 | 42/42 |
 | Safety | 복합 고장 8건 근본 원인(root cause) 일치 | 6/8 | 8/8 |
 | Hardware | CAD / 제작 도면 / 회로 | 95 CAD 객체 / 보고서 그림 / 46 넷 | 120 부품 / 도면 24장 / Rev G 57 넷 |

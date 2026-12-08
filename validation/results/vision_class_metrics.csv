@@ -1,0 +1,10 @@
+﻿cond,cls,pixels_true,precision,recall,F1,IoU
+nominal,filled,4985659,0.9591,0.9868,0.9728,0.947
+nominal,unfilled,2371391,0.9716,0.9401,0.9556,0.9149
+nominal,void,193850,0.9851,0.6432,0.7783,0.637
+reflection,filled,3121188,0.9563,0.9418,0.949,0.903
+reflection,unfilled,843692,0.9547,0.8913,0.9219,0.8552
+reflection,void,138870,0.3933,0.6864,0.5001,0.3334
+low_contrast,filled,4985659,0.9595,0.9839,0.9716,0.9447
+low_contrast,unfilled,2371391,0.9713,0.9404,0.9556,0.915
+low_contrast,void,193850,0.8907,0.6541,0.7543,0.6055

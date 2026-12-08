@@ -37,10 +37,14 @@ def run_pair(g, T, seed, snaps=60):
     model = simulate_hs2d(g, T_of_t=lambda t: T, dx_mm=0.2, theta_sigma_deg=6.0, seed=3, snapshot_every_s=(model.t_complete or 120) / snaps)
     return real, model
 
+def _pair(job): return run_pair(*job)
+from multiprocessing import Pool
+with Pool(4) as _pool:   # 보정 조건과 검증 조건 3개의 유동 계산을 병렬로 먼저 한다
+    PAIRS = _pool.map(_pair, [(g_, T_, s_) for _, g_, T_, s_ in [CAL] + VAL])
 rows = []; curves = {}
 # 1) 보정: 합성 카메라 영상을 Tracker2 로 추적
 _, g, T, seed = CAL
-real, model = run_pair(g, T, seed)
+real, model = PAIRS[0]
 tm, xm = front_curve(model)
 for cond in ("", "reflection"):
     tr = Tracker2(g); pts = []
@@ -60,9 +64,7 @@ for cond in ("", "reflection"):
     L.p(rows[-1])
 k_use = curves["nominal"][1]
 # 2) 예측: 보정 조건 + 보정에 쓰지 않은 3개 조건
-for split, g, T, seed in [CAL] + VAL:
-    if split == "cal": r_real, r_model = real, model
-    else: r_real, r_model = run_pair(g, T, seed)
+for (split, g, T, seed), (r_real, r_model) in zip([CAL] + VAL, PAIRS):
     t_true = r_real.t_complete; t0 = r_model.t_complete
     rows.append(dict(step="prediction", cond="nominal", split=split, cell=g.label(), T_C=T, t_true_s=round(t_true, 2), t_pred_uncal_s=round(t0, 2),
                      t_pred_cal_s=round(k_use * t0, 2), err_uncal_pct=round(100 * (t0 / t_true - 1), 2), err_cal_pct=round(100 * (k_use * t0 / t_true - 1), 2),
