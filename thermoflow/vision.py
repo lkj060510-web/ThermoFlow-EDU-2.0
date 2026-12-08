@@ -267,15 +267,15 @@ class TrackerV2:
     """2.0: CLAHE+적응 이진화 마커, 3-마커 아핀/직전 정합 유지(≤0.2 s), 기준영상 차분(Lab),
     반사(포화) 마스크, 범프 마스크, 열별 충전률 프로파일 → 등가 선단, 칼만(단조 제약), 신뢰도."""
     name = "2.0 tracker"
-    def __init__(self, cam: Camera, geom, hold_s=0.2, conf_min=0.45):
-        self.cam = cam; self.geom = geom
+    def __init__(self, cam: Camera, geom, hold_s=0.2, conf_min=0.45, bump_margin_mm=0.05):
+        self.cam = cam; self.geom = geom; self.bump_margin_mm = bump_margin_mm
         self.hold_s = hold_s; self.conf_min = conf_min
         n = 20 * RECT_PX_PER_MM
         xs = (np.arange(n) + 0.5) / RECT_PX_PER_MM
         X, Y = np.meshgrid(xs, xs)
         bm = np.zeros((n, n), bool)
         for cx, cy in geom.bump_centers():
-            bm |= (X - cx) ** 2 + (Y - cy) ** 2 <= (geom.bump_d_mm / 2 + 0.15) ** 2
+            bm |= (X - cx) ** 2 + (Y - cy) ** 2 <= (geom.bump_d_mm / 2 + self.bump_margin_mm) ** 2
         self.bump_mask = bm
         self.reset()
     def reset(self):
@@ -358,7 +358,7 @@ def classify_defects_v1(rect_gray, x_front_mm):
     m[:, :xf] |= dark[:, :xf]
     return m
 
-def classify_defects_v2(out, x_front_mm, bump_mask, min_area_px=6):
+def classify_defects_v2(out, x_front_mm, bump_mask, min_area_px=4, border_px=3):
     """2.0: 수지 마스크의 여집합 중 범프·반사 제외 → 연결요소 분석.
     선단 앞 미충전 영역과 연결 = 미충전(unfilled), 수지로 둘러싸인 고립 요소 = 보이드(void).
     반사 오인 방지: 포화 화소 인접 요소 중 원형도 높고 작은 것은 제외."""
@@ -366,6 +366,7 @@ def classify_defects_v2(out, x_front_mm, bump_mask, min_area_px=6):
     cand = ~resin & ~bump_mask
     cand = cv2.morphologyEx(cand.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)).astype(bool)
     n = cand.shape[0]
+    cand[:border_px, :] = False; cand[-border_px:, :] = False; cand[:, :border_px] = False   # 정합 경계 잡음 제외
     xf = int(min(n, max(0, x_front_mm) * RECT_PX_PER_MM))
     nl, lab, stats, _ = cv2.connectedComponentsWithStats(cand.astype(np.uint8), connectivity=4)
     void = np.zeros_like(cand); unfilled = np.zeros_like(cand)
@@ -392,3 +393,20 @@ def mask_scores(pred, truth):
     F1 = 2 * P * R / (P + R) if P + R else 0.0
     IoU = tp / (tp + fp + fn) if tp + fp + fn else 1.0
     return dict(TP=int(tp), FP=int(fp), FN=int(fn), precision=float(P), recall=float(R), F1=float(F1), IoU=float(IoU))
+
+
+def object_scores(pred, truth, min_px=10):
+    """객체 수준 평가: 정답 결함 연결요소(≥ min_px)가 예측과 겹치면 검출(TP), 예측 요소가 정답과 겹치지 않으면 오검출(FP)."""
+    nt, lt = cv2.connectedComponents(truth.astype(np.uint8), connectivity=8)
+    npd, lp = cv2.connectedComponents(pred.astype(np.uint8), connectivity=8)
+    tp = fn = fp = 0
+    for l in range(1, nt):
+        m = lt == l
+        if m.sum() < min_px: continue
+        if (pred & m).any(): tp += 1
+        else: fn += 1
+    for l in range(1, npd):
+        m = lp == l
+        if m.sum() < min_px: continue
+        if not (truth & m).any(): fp += 1
+    return dict(obj_TP=tp, obj_FN=fn, obj_FP=fp)

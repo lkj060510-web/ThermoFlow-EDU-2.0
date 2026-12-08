@@ -52,6 +52,9 @@ def pareto_front(rows, keys=("t_fill_s", "void_pct", "skew_mm")):
 
 def score_rows(rows, w=(0.4, 0.4, 0.2), keys=("t_fill_s", "void_pct", "skew_mm")):
     arr = np.array([[r[k] for k in keys] for r in rows], float)
+    # NaN(선단이 중간 위치에 도달하지 못한 경우 등)은 해당 목적의 최악값으로 처리
+    worst = np.nanmax(arr, axis=0)
+    arr = np.where(np.isnan(arr), worst, arr)
     lo, hi = arr.min(0), arr.max(0)
     nrm = (arr - lo) / np.where(hi > lo, hi - lo, 1)
     return nrm @ np.array(w)
@@ -60,11 +63,12 @@ def score_rows(rows, w=(0.4, 0.4, 0.2), keys=("t_fill_s", "void_pct", "skew_mm")
 @dataclass
 class Constraints:
     T_max: float = 65.0           # 수지/안전 상한
-    void_max_pct: float = 1.5
+    void_max_pct: float = 3.0        # 교육용 확대 셀의 판정선 (상부 투영 면적률)
     resin_max_uL: float = 260.0   # 1회 실험 수지 사용량 상한
     Q_max: float = 100.0          # 시린지 구동 상한
     cycle_max_s: float = 900.0
     require_fill: bool = True
+    forbid_starvation: bool = True   # 저장부 고갈(공급 제한) 상태 충전은 입구 기포 혼입 위험 → 품질 제약
 
 def preheat_time(T_target, T_amb=25.0, P_max=30.0, plant=None):
     """25 °C → 목표온도 ±0.3 °C 진입까지 근사 시간 (2-노드 플랜트, 최대출력 후 정착 30 s 가정)."""
@@ -91,7 +95,7 @@ def recommend(void_table: dict, constraints=Constraints(), temps=(35, 45, 55, 65
             continue
         void_pct, geom = void_table[key]
         geom = geom.with_(gap_um=float(g))
-        r = simulate_flow1d(geom, lambda t: T, lambda t: Q, V0, t_end=constraints.cycle_max_s, dt=0.05)
+        r = simulate_flow1d(geom, lambda t: T, lambda t: Q, V0, t_end=constraints.cycle_max_s, dt=0.02)
         t_pre = preheat_time(T)
         t_fill = r.t_fill if r.t_fill else math.inf
         cell_vol = geom.L_mm * geom.W_mm * geom.gap_um * 1e-3 * (1 - geom.solid_fraction())
@@ -101,6 +105,7 @@ def recommend(void_table: dict, constraints=Constraints(), temps=(35, 45, 55, 65
         if Q > constraints.Q_max: reasons.append("유량 상한 초과")
         if void_pct > constraints.void_max_pct: reasons.append(f"보이드 {void_pct:.2f}% > {constraints.void_max_pct}%")
         if constraints.require_fill and not math.isfinite(t_fill): reasons.append("시간 내 미충전 (공급 부족)")
+        if constraints.forbid_starvation and r.starved.any(): reasons.append("저장부 고갈로 공급 제한 충전 (기포 혼입 위험)")
         if resin_used > constraints.resin_max_uL: reasons.append(f"수지 사용 {resin_used:.0f} µL > {constraints.resin_max_uL}")
         if V0 < cell_vol + 5: reasons.append(f"초기 저장량 {V0} < 셀 체적 {cell_vol:.0f}+5 µL (공급 의존)") if Q < 5 else None
         cycle = t_pre + t_fill
@@ -119,5 +124,6 @@ def recommend(void_table: dict, constraints=Constraints(), temps=(35, 45, 55, 65
     why = (f"제약(보이드 ≤ {constraints.void_max_pct}%, T ≤ {constraints.T_max}°C, 수지 ≤ {constraints.resin_max_uL} µL)을 "
            f"만족하는 {len(feas)}개 조건 중 사이클 시간(예열 {best['t_preheat_s']} s + 충전 {best['t_fill_s']} s)이 최소이며, "
            f"같은 시간대에서는 보이드 {best['void_pct']}% 로 가장 낮다. 저장량 {best['V0_uL']} µL 은 셀 체적보다 커서 "
-           f"공급 부족 없이 모세관력만으로 충전된다." if not best["starved"] else "공급 제한 구간 포함")
+           f"공급 부족 없이 모세관력만으로 충전된다." if not best["starved"] else
+           f"단, 충전 후반 저장부가 바닥나 공급 유량에 의존하는 구간이 있다(공급 제한).")
     return rows, best, why

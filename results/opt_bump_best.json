@@ -1,0 +1,36 @@
+{
+  "best": {
+    "label": "G200-staggered-d0.4-p1.6",
+    "array": "staggered",
+    "gap_um": 200.0,
+    "d_mm": 0.4,
+    "pitch_mm": 1.6,
+    "n_bumps": 156,
+    "phi": 0.0567,
+    "t_fill_s": 13.292648725477466,
+    "void_pct": 1.7893043827905106,
+    "skew_mm": 1.7999999999999998,
+    "pareto": true,
+    "score": 0.003
+  },
+  "baseline": {
+    "label": "G200-inline-d0.8-p2",
+    "array": "inline",
+    "gap_um": 200.0,
+    "d_mm": 0.8,
+    "pitch_mm": 2.0,
+    "n_bumps": 90,
+    "phi": 0.1257,
+    "t_fill_s": 13.980582298519174,
+    "void_pct": 2.564655172413793,
+    "skew_mm": 1.7999999999999998,
+    "pareto": false,
+    "score": 0.0174
+  },
+  "weights": {
+    "t_fill": 0.4,
+    "void": 0.4,
+    "skew": 0.2
+  },
+  "N_min": 64
+}

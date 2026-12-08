@@ -5,7 +5,7 @@ import numpy as np, cv2
 from thermoflow.geometry import CellGeometry
 from thermoflow.hs2d import simulate_hs2d
 from thermoflow.vision import (Camera, Disturb, render_world, camera_image, truth_masks, TrackerV1, TrackerV2,
-                               classify_defects_v1, classify_defects_v2, mask_scores, RECT_PX_PER_MM)
+                               classify_defects_v1, classify_defects_v2, mask_scores, object_scores, RECT_PX_PER_MM)
 
 L = Log("run_vision.log")
 cam = Camera()
@@ -50,7 +50,7 @@ for cname, g in cells.items():
                 pv1 = classify_defects_v1(cv2.cvtColor(o2["rect"], cv2.COLOR_BGR2GRAY), o2["x"])
                 defect_truth = (tm["void"] | tm["unfilled"]) & behind
                 for name, pred in (("1.0 threshold", pv1 & behind), ("2.0 classifier", (pv2 | pu2) & behind)):
-                    s = mask_scores(pred, defect_truth)
+                    s = mask_scores(pred, defect_truth); s.update(object_scores(pred, defect_truth))
                     defect_rows.append(dict(cell=cname, cond=cond, frame=i, t=round(t, 2), method=name, **s,
                                             truth_area_pct=round(defect_truth.mean() * 100, 3), pred_area_pct=round(pred.mean() * 100, 3)))
                 if example is None and cname == "staggered" and v.any() and i > n * 0.7:
@@ -71,8 +71,11 @@ for cell in cells:
         if not sel: continue
         TP = sum(d["TP"] for d in sel); FP = sum(d["FP"] for d in sel); FN = sum(d["FN"] for d in sel)
         P = TP / (TP + FP) if TP + FP else 0; R_ = TP / (TP + FN) if TP + FN else 0
+        oT = sum(d["obj_TP"] for d in sel); oN = sum(d["obj_FN"] for d in sel); oF = sum(d["obj_FP"] for d in sel)
+        oP = oT / (oT + oF) if oT + oF else 0; oR = oT / (oT + oN) if oT + oN else 0
         summ.append(dict(cell=cell, method=meth, frames=len(sel), precision=round(P, 4), recall=round(R_, 4),
-                         F1=round(2 * P * R_ / (P + R_), 4) if P + R_ else 0, IoU=round(TP / (TP + FP + FN), 4) if TP + FP + FN else 1))
+                         F1=round(2 * P * R_ / (P + R_), 4) if P + R_ else 0, IoU=round(TP / (TP + FP + FN), 4) if TP + FP + FN else 1,
+                         obj_precision=round(oP, 4), obj_recall=round(oR, 4), obj_F1=round(2 * oP * oR / (oP + oR), 4) if oP + oR else 0))
         L.p(summ[-1])
 write_csv("vision_defect_summary.csv", summ)
 # 그림

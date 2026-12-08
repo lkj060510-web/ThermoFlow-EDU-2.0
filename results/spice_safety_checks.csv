@@ -1,0 +1,15 @@
+﻿rev,check,result
+D,C1 리셋 후 버스 인가 (1.5 s),PASS
+D,C2 E-stop 차단: 3 s 후 0.5 s 내 < 5 V,PASS
+D,C3 E-stop 해제 순간 리셋 유지 중 재인가 없음 (4.0–5.9 s),PASS
+D,C4 MCU 정지+열폭주 시 85 °C 도달 후 1 s 내 차단,FAIL
+D,C5 커버 열림 시 0.5 s 내 차단,FAIL
+D,C6 K2 용착 후 E-stop·리셋 → 재기동 금지(EDM) 18.5–20 s,PASS
+D,샘플 수,20263
+E2,C1 리셋 후 버스 인가 (1.5 s),PASS
+E2,C2 E-stop 차단: 3 s 후 0.5 s 내 < 5 V,PASS
+E2,C3 E-stop 해제 순간 리셋 유지 중 재인가 없음 (4.0–5.9 s),PASS
+E2,C4 MCU 정지+열폭주 시 85 °C 도달 후 1 s 내 차단,PASS
+E2,C5 커버 열림 시 0.5 s 내 차단,PASS
+E2,C6 K2 용착 후 E-stop·리셋 → 재기동 금지(EDM) 18.5–20 s,PASS
+E2,샘플 수,20321

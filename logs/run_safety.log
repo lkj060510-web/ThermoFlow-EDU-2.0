@@ -1,4 +1,4 @@
-[    0.00s] # run_safety.log | python 3.13.18 | 2026-12-08 12:56:36
+[    0.00s] # run_safety.log | python 3.13.18 | 2026-12-08 12:56:57
 [    0.03s] F01 1.0 True None 0.0
 [    0.06s] F01 2.0 True ESTOP 0.0
 [    0.08s] F02 1.0 True None 0.0
@@ -8,53 +8,53 @@
 [    0.18s] F04 1.0 True None 0.0
 [    0.21s] F04 2.0 True OVERTEMP 0.0
 [    0.23s] F05 1.0 True None 0.0
-[    0.28s] F05 2.0 True OVERTEMP 0.0
+[    0.29s] F05 2.0 True OVERTEMP 0.0
 [    0.31s] F06 1.0 True None 0.0
-[    0.33s] F06 2.0 True OVERTEMP 0.0
+[    0.34s] F06 2.0 True OVERTEMP 0.0
 [    0.36s] F07 1.0 False None None
-[    0.38s] F07 2.0 True INTERLOCK 0.0
+[    0.39s] F07 2.0 True INTERLOCK 0.0
 [    0.41s] F08 1.0 True None 0.0
-[    0.43s] F08 2.0 True VISION 0.0
+[    0.44s] F08 2.0 True VISION 0.0
 [    0.46s] F09 1.0 True None None
-[    0.48s] F09 2.0 True None None
-[    0.51s] F10 1.0 False None None
-[    0.54s] F10 2.0 True SUPPLY 0.0
-[    0.56s] F11 1.0 False None None
-[    0.58s] F11 2.0 True SENSOR 0.0
-[    0.61s] F12 1.0 False None None
-[    0.63s] F12 2.0 True COOLING 0.0
-[    0.66s] F13 1.0 False None None
-[    0.71s] F13 2.0 True COOLING 0.0
-[    0.73s] F14 1.0 False None None
-[    0.75s] F14 2.0 True MOTOR 0.0
-[    0.78s] F15 1.0 False None None
-[    0.81s] F15 2.0 True COMM 0.0
-[    0.83s] F16 1.0 True None None
-[    0.86s] F16 2.0 True None None
-[    0.88s] F17 1.0 False None None
-[    0.91s] F17 2.0 True RESET_STUCK None
-[    0.94s] F18 1.0 True None 0.0
-[    0.96s] F18 2.0 True ESTOP 0.0
-[    0.99s] F19 1.0 True None 0.0
-[    1.02s] F19 2.0 True ESTOP 0.0
-[    1.04s] F20 1.0 True None 0.0
-[    1.07s] F20 2.0 True OVERTEMP 0.0
-[    1.09s] C01 1.0 True None 0.0
-[    1.12s] C01 2.0 True COOLING 0.0
-[    1.17s] C02 1.0 True None 0.0
-[    1.19s] C02 2.0 True SENSOR 0.0
-[    1.22s] C03 1.0 True None 0.0
-[    1.24s] C03 2.0 True COMM 0.0
-[    1.27s] C04 1.0 False None None
-[    1.29s] C04 2.0 True MOTOR 0.0
-[    1.32s] C05 1.0 True None 0.0
-[    1.34s] C05 2.0 True ESTOP 0.0
-[    1.37s] C06 1.0 True None 0.0
-[    1.40s] C06 2.0 True OVERTEMP 0.0
-[    1.42s] C07 1.0 False None None
-[    1.45s] C07 2.0 True RESET_STUCK 0.0
-[    1.45s] {'logic': '1.0', 'group': '기존 고장 20건', 'n': 20, 'pass_safety': 12, 'pass_with_diagnosis': None}
-[    1.45s] {'logic': '1.0', 'group': '복합 고장 6건', 'n': 7, 'pass_safety': 5, 'pass_with_diagnosis': None}
-[    1.45s] {'logic': '2.0', 'group': '기존 고장 20건', 'n': 20, 'pass_safety': 20, 'pass_with_diagnosis': 20}
-[    1.45s] {'logic': '2.0', 'group': '복합 고장 6건', 'n': 7, 'pass_safety': 7, 'pass_with_diagnosis': 7}
-[    1.63s] done
+[    0.49s] F09 2.0 True None None
+[    0.52s] F10 1.0 False None None
+[    0.55s] F10 2.0 True SUPPLY 0.0
+[    0.57s] F11 1.0 False None None
+[    0.60s] F11 2.0 True SENSOR 0.0
+[    0.62s] F12 1.0 False None None
+[    0.65s] F12 2.0 True COOLING 0.0
+[    0.68s] F13 1.0 False None None
+[    0.73s] F13 2.0 True COOLING 0.0
+[    0.75s] F14 1.0 False None None
+[    0.79s] F14 2.0 True MOTOR 0.0
+[    0.84s] F15 1.0 False None None
+[    0.88s] F15 2.0 True COMM 0.0
+[    0.91s] F16 1.0 True None None
+[    0.94s] F16 2.0 True None None
+[    0.96s] F17 1.0 False None None
+[    0.99s] F17 2.0 True RESET_STUCK None
+[    1.02s] F18 1.0 True None 0.0
+[    1.04s] F18 2.0 True ESTOP 0.0
+[    1.07s] F19 1.0 True None 0.0
+[    1.11s] F19 2.0 True ESTOP 0.0
+[    1.14s] F20 1.0 True None 0.0
+[    1.17s] F20 2.0 True OVERTEMP 0.0
+[    1.20s] C01 1.0 True None 0.0
+[    1.22s] C01 2.0 True COOLING 0.0
+[    1.28s] C02 1.0 True None 0.0
+[    1.30s] C02 2.0 True SENSOR 0.0
+[    1.33s] C03 1.0 True None 0.0
+[    1.35s] C03 2.0 True COMM 0.0
+[    1.38s] C04 1.0 False None None
+[    1.40s] C04 2.0 True MOTOR 0.0
+[    1.43s] C05 1.0 True None 0.0
+[    1.45s] C05 2.0 True ESTOP 0.0
+[    1.48s] C06 1.0 True None 0.0
+[    1.51s] C06 2.0 True OVERTEMP 0.0
+[    1.53s] C07 1.0 False None None
+[    1.56s] C07 2.0 True RESET_STUCK 0.0
+[    1.56s] {'logic': '1.0', 'group': '중간고사 고장 범주 재구성 20건', 'n': 20, 'pass_safety': 12, 'pass_with_diagnosis': None}
+[    1.56s] {'logic': '1.0', 'group': '복합 고장 7건', 'n': 7, 'pass_safety': 5, 'pass_with_diagnosis': None}
+[    1.56s] {'logic': '2.0', 'group': '중간고사 고장 범주 재구성 20건', 'n': 20, 'pass_safety': 20, 'pass_with_diagnosis': 20}
+[    1.56s] {'logic': '2.0', 'group': '복합 고장 7건', 'n': 7, 'pass_safety': 7, 'pass_with_diagnosis': 7}
+[    1.75s] done

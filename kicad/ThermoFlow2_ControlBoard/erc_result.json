@@ -1,0 +1,10 @@
+{
+ "nets": 52,
+ "nodes": 145,
+ "intended_connections": 141,
+ "mismatches": 0,
+ "unconnected_pins_flagged_NC": 4,
+ "errors": 0,
+ "warnings": 0,
+ "issues": []
+}

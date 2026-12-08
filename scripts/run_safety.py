@@ -122,7 +122,7 @@ for sid, desc, fn, expect in SCEN:
 write_csv("safety_sil_results.csv", rows)
 summ = []
 for nm in ("1.0", "2.0"):
-    for grp, pre in (("기존 고장 20건", "F"), ("복합 고장 6건", "C")):
+    for grp, pre in (("중간고사 고장 범주 재구성 20건", "F"), ("복합 고장 7건", "C")):
         sel = [r for r in rows if r["logic"] == nm and r["scenario"].startswith(pre)]
         summ.append(dict(logic=nm, group=grp, n=len(sel), pass_safety=sum(r["PASS"] for r in sel),
                          pass_with_diagnosis=sum(bool(r["PASS_with_diag"]) for r in sel) if nm == "2.0" else None))

@@ -1,0 +1,188 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        77513
+   elements:        51800
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:           15
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:        13802
+   distributed volumetric loads:            0
+   concentrated loads:          182
+   single point constraints:         9135
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           13
+   terms in all sets:        72533
+
+   materials:            7
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            5
+   data points in all amplitudes:            5
+   print requests:            4
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ Static analysis was selected
+
+ Newton-Raphson iterative procedure is active
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 4 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 300917
+ number of nonzero lower triangular matrix elements
+ 9829698
+
+ increment 1 attempt 1 
+ increment size= 1.000000e+00
+ sum of previous increments=0.000000e+00
+ actual step time=1.000000e+00
+ actual total time=1.000000e+00
+
+ iteration 1
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 4 cpu(s) for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+ average force= 0.000576
+ time avg. forc= 0.000576
+ largest residual force= 0.000000 in node 75792 and dof 3
+ largest increment of disp= 4.270709e-05
+ largest correction to disp= 4.270709e-05 in node 20286 and dof 3
+
+ average flux= 0.256772
+ time avg. flux= 0.256772
+ largest residual flux= 0.901274 in node 33162 and dof 0
+ largest increment of temp= 4.533641e+01
+ largest correction to temp= 4.533641e+01 in node 52229 and dof 0
+
+ no convergence
+
+ iteration 2
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 4 cpu(s) for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+ average force= 12.326254
+ time avg. forc= 12.326254
+ largest residual force= 253.242501 in node 15809 and dof 3
+ largest increment of disp= 4.270709e-05
+ largest correction to disp= 9.781327e-18 in node 27 and dof 3
+
+ average flux= 0.256772
+ time avg. flux= 0.256772
+ largest residual flux= 0.000000 in node 33037 and dof 0
+ largest increment of temp= 4.533641e+01
+ largest correction to temp= 2.048352e-05 in node 27696 and dof 0
+
+ no convergence
+
+ iteration 3
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 4 cpu(s) for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+ average force= 3.320486
+ time avg. forc= 3.320486
+ largest residual force= 0.000026 in node 15804 and dof 3
+ largest increment of disp= 1.294547e-02
+ largest correction to disp= 1.294547e-02 in node 31 and dof 3
+
+ average flux= 0.256772
+ time avg. flux= 0.256772
+ largest residual flux= 0.000000 in node 37736 and dof 0
+ largest increment of temp= 4.533641e+01
+ largest correction to temp= 2.156263e-14 in node 54213 and dof 0
+
+ no convergence
+
+ iteration 4
+
+ Using up to 4 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 4 cpu(s) for spooles.
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+ average force= 3.320485
+ time avg. forc= 3.320485
+ largest residual force= 0.000000 in node 34844 and dof 3
+ largest increment of disp= 1.294547e-02
+ largest correction to disp= 1.393904e-09 in node 27 and dof 3
+
+ average flux= 0.256782
+ time avg. flux= 0.256782
+ largest residual flux= 0.000168 in node 15804 and dof 0
+ largest increment of temp= 4.533641e+01
+ largest correction to temp= 6.587346e-03 in node 30906 and dof 0
+
+ convergence
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ Using up to 4 cpu(s) for the stress calculation.
+
+ Using up to 4 cpu(s) for the heat flux calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 403.546610
+________________________________________

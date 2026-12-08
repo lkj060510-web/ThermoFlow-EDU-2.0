@@ -1,0 +1,5 @@
+﻿cell,method,frames,precision,recall,F1,IoU
+plain,1.0 threshold,24,0.3791,0.8261,0.5197,0.3511
+plain,2.0 classifier,24,0.2091,0.6239,0.3132,0.1857
+staggered,1.0 threshold,30,0.0247,0.9166,0.0481,0.0247
+staggered,2.0 classifier,30,0.2298,0.4868,0.3122,0.185

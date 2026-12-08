@@ -1,0 +1,13 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * thermoflow-edu safety circuit rev e2
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using transient initial conditions
+
+No. of Data Rows : 20321
+Note: Simulation executed from .control section 
+Using SPARSE 1.3 as Direct Linear Solver

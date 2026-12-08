@@ -1,14 +1,14 @@
 ﻿cell,condition,frames,v1_MAE_mm,v1_output_pct,v1_wrong_output_pct,v2_MAE_mm,v2_output_pct,v2_wrong_output_pct,v2_stop_frames
 plain,nominal,55,0.2265,100.0,1.8,0.115,100.0,1.8,0
 plain,reflection,55,0.9484,100.0,5.5,0.3124,100.0,5.5,0
-plain,blur_moderate,55,,0.0,0.0,,0.0,0.0,55
+plain,blur_moderate,55,,0.0,0.0,0.1193,89.1,1.8,6
 plain,low_contrast,55,0.864,100.0,9.1,0.1515,98.2,1.8,1
 plain,transient_occlusion,55,0.2303,94.5,1.8,0.1282,100.0,1.8,0
 plain,persistent_occlusion,55,0.1391,49.1,0.0,0.222,49.1,1.8,28
 plain,severe_blur,55,,0.0,0.0,,0.0,0.0,55
 staggered,nominal,65,4.5712,100.0,100.0,0.2109,100.0,1.5,0
 staggered,reflection,65,4.5657,100.0,100.0,0.1901,100.0,1.5,0
-staggered,blur_moderate,65,,0.0,0.0,,0.0,0.0,65
+staggered,blur_moderate,65,,0.0,0.0,0.1346,86.2,1.5,9
 staggered,low_contrast,65,4.5336,100.0,100.0,0.1349,98.5,1.5,1
 staggered,transient_occlusion,65,4.5632,95.4,95.4,0.2174,100.0,1.5,0
 staggered,persistent_occlusion,65,7.4031,49.2,49.2,0.233,49.2,1.5,33
