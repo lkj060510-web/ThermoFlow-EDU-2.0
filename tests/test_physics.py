@@ -36,8 +36,13 @@ def test_temperature_pi2_less_overshoot():
     a = simulate_temperature(PIBaseline(I0=0.0), pl, lambda t: 45.0, t_end=600, dt=0.1, seed=1)
     b = simulate_temperature(PI2(), pl, lambda t: 45.0, t_end=600, dt=0.1, seed=1)
     ma, mb = step_metrics(a, 25, 45), step_metrics(b, 25, 45)
-    assert mb["overshoot"] < ma["overshoot"]
-    assert mb["overshoot"] < 0.3
+    # 냉간 기동: 1.0(I0=0)은 느려 오버슈트가 0 이므로 '더 작다' 비교 대신 KPI(±0.2 °C 대역) 기준으로 검사
+    assert mb["overshoot"] < 0.2
+    assert mb["t_settle"] < ma["t_settle"] or ma["t_settle"] != ma["t_settle"]
+    c = simulate_temperature(PIBaseline(I0=pl.steady_power(45)), pl, lambda t: 65.0, t_end=600, T0=45, seed=1)
+    d = simulate_temperature(PI2(), pl, lambda t: 65.0, t_end=600, T0=45, seed=1)
+    mc, md = step_metrics(c, 45, 65), step_metrics(d, 45, 65)
+    assert md["overshoot"] < mc["overshoot"] and md["t_settle"] < mc["t_settle"]
 
 def test_steady_power_matches_midterm():
     assert ThermalPlant(3.0).steady_power(65.0) == pytest.approx(10.387, rel=0.02)

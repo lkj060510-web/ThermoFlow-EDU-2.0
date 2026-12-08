@@ -3,7 +3,7 @@ from common import *
 import itertools
 import numpy as np
 from thermoflow.thermal import ThermalPlant, PIBaseline, PI2, simulate_temperature, step_metrics
-from thermoflow.supply import HW_V1, HW_V2, SupplyCtrl, simulate_supply, window_error
+from thermoflow.supply import HW_V1, HW_V2, HW_MC2, REVD_PRIME_MM, SupplyCtrl, simulate_supply, window_error
 
 L = Log("run_control.log")
 # ---------- 온도: 이득 탐색 기록
@@ -61,8 +61,9 @@ for a in ax: a.grid(alpha=.3)
 ax[0].legend(fontsize=8); fig.tight_layout(); fig.savefig(os.path.join(FIG, "control_temperature.png")); plt.close(fig)
 
 # ---------- 공급: 1 / 25 µL/min
-cases = [("1.0 (Rev D 기준, 프라이밍 없음)", HW_V1, SupplyCtrl()),
-         ("1.0 + 명령 프라이밍", HW_V1, SupplyCtrl(priming=True)),
+cases = [("1.0 초기 (프라이밍 없음)", HW_V1, SupplyCtrl()),
+         ("1.0 Rev D (명령 프라이밍)", HW_V1, SupplyCtrl(priming=True, prime_mode="command", prime_dist_mm=REVD_PRIME_MM)),
+         ("MC2 가정 (중간고사 제시)", HW_MC2, SupplyCtrl(priming=True, prime_mode="command", prime_dist_mm=REVD_PRIME_MM)),
          ("2.0 하드웨어 (1/16 µstep, 600 N/mm, 예압너트)", HW_V2, SupplyCtrl()),
          ("2.0 하드웨어 + 압력 프라이밍", HW_V2, SupplyCtrl(priming=True)),
          ("2.0 + 프라이밍 + 관측기 보정", HW_V2, SupplyCtrl(priming=True, observer=True))]

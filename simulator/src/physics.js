@@ -145,24 +145,24 @@ export class HS2D {
 
 // ---------------------------------------------------------------- 열 플랜트 + 제어기 (thermal.py 포팅)
 export class ThermalPlant {
-  constructor(mica = 3) { this.Ch = 45; this.Cc = 30; this.Rhc = 0.9; this.Tamb = 25; const P65 = mica === 6 ? 6.524 : 10.387;
+  constructor(mica = 3) { this.Ch = 74.34; this.Cc = 15.29; this.Rhc = 0.0750; this.Tamb = 25; const P65 = mica === 6 ? 6.524 : 10.387;
     this.Rtot = 40 / P65; this.Rhl = this.Rtot / 0.55; this.Rcl = this.Rtot / 0.45 + this.Rhc; this.Th = 25; this.Tc = 25; this.Ts = 25; this.lossGain = 1; }
   steadyPower(Tc) { const qcl = (Tc - this.Tamb) / this.Rcl, Th = Tc + qcl * this.Rhc; return qcl + (Th - this.Tamb) / this.Rhl; }
   step(P, dt) { const dTh = (P - (this.Th - this.Tc) / this.Rhc - (this.Th - this.Tamb) / this.Rhl) / this.Ch;
     const dTc = ((this.Th - this.Tc) / this.Rhc - this.lossGain * (this.Tc - this.Tamb) / this.Rcl) / this.Cc;
     this.Th += dTh * dt; this.Tc += dTc * dt; this.Ts += (this.Tc - this.Ts) / 1.5 * dt; }
 }
-export class PIBaseline { constructor() { this.Kp = 2; this.Ki = 0.02; this.I = 0; this.name = '1.0 PI'; }
+export class PIBaseline { constructor() { this.Kp = 3.90; this.Ki = 0.00664; this.I = 0; this.name = '1.0 PI'; }
   reset(I0 = 0) { this.I = I0; } update(Ts, Tm, dt) { const e = Ts - Tm; this.I += this.Ki * e * dt; return this.Kp * e + this.I; } }
-export class PI2 { constructor() { this.Kp = 8; this.Ki = 0.2; this.b = 1; this.Kaw = 0.5; this.ramp = 2; this.name = '2.0 PI+FF+AW'; this.reset(); }
+export class PI2 { constructor() { this.Kp = 16; this.Ki = 0.8; this.b = 1; this.Kaw = 0.5; this.ramp = 0.5; this.Cff = 1.0; this.name = '2.0 PI+FF+AW'; this.reset(); }
   reset() { this.I = 0; this.r = null; }
-  update(Ts, Tm, dt, plant) { if (this.r === null) this.r = Tm; this.r += Math.max(-this.ramp * dt, Math.min(this.ramp * dt, Ts - this.r));
-    const ff = plant.steadyPower(this.r), e = this.r - Tm, v = this.Kp * (this.b * this.r - Tm) + this.I + ff, u = Math.max(0, Math.min(30, v));
+  update(Ts, Tm, dt, plant) { if (this.r === null) this.r = Tm; const st = Math.max(-this.ramp * dt, Math.min(this.ramp * dt, Ts - this.r)); this.r += st;
+    const ff = plant.steadyPower(this.r) + this.Cff * (plant.Ch + plant.Cc) * st / dt, e = this.r - Tm, v = this.Kp * (this.b * this.r - Tm) + this.I + ff, u = Math.max(0, Math.min(30, v));
     this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; return u; } }
 
 // ---------------------------------------------------------------- 시린지 (supply.py stick-slip 포팅)
 export class Syringe {
-  constructor(v2 = true) { Object.assign(this, v2 ? { micro: 16, k: 600, b: 0.005, Fs: 24.5, Fk: 24 } : { micro: 4, k: 150, b: 0.04, Fs: 26, Fk: 24 });
+  constructor(v2 = true) { Object.assign(this, v2 ? { micro: 16, k: 600, b: 0.005, Fs: 24.5, Fk: 24 } : { micro: 4, k: 150, b: 0.04, Fs: 27, Fk: 24 });
     this.A = Math.PI * (4.7e-3) ** 2 / 4; this.uLmm = this.A * 1e-3 * 1e9; this.mmPerStep = 2 / (200 * this.micro);
     this.Cf = 5e-14; this.Rout = 2.4e13; this.pos = 0; this.xm = 0; this.xp = 0; this.p = 0; this.Vout = 0; this.priming = false; this.primed = false; this.stall = false; }
   startPriming() { if (!this.primed) this.priming = true; }
