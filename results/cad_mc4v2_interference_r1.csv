@@ -1,0 +1,12 @@
+﻿part_a,part_b,overlap_mm3,intended,note
+drip_tray,MC2_shell,1440.0,False,의도하지 않은 간섭
+drip_tray,MC2_DIN35,70.0,False,의도하지 않은 간섭
+drip_tray,base_M4_252_181,115.454,False,의도하지 않은 간섭
+drip_tray,duct_232,432.0,False,의도하지 않은 간섭
+leadscrew,carriage,1005.31,True,예압 너트 나사 물림
+fluid_route,nozzle,0.683,True,튜브–노즐 연결
+MC2_shell,base_M4_252_181,3.66,False,의도하지 않은 간섭
+MC2_shell,base_M4_388_181,76.969,True,제어함 바닥 체결 볼트
+MC2_shell,rail_M4_260,3.66,False,의도하지 않은 간섭
+MC2_DIN35,base_M4_388_181,38.485,False,의도하지 않은 간섭
+PNOZ_s4_750104,rail_M4_260,57.727,False,의도하지 않은 간섭
