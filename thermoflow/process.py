@@ -16,13 +16,13 @@ from .hs2d import simulate_hs2d
 
 FILL_WINDOW = 600.0
 # ISSUE-02: 중간고사 18/6 을 재현하는 미보고 파라미터 (scripts/run_24cond_midterm_repro.py 민감도 결과).
-# V_min 40 µL, 창 600 s 에서 (1 µL/min, 65 µL) 6 조건만 공급 제한 → 18/6. 추정값이며 세 모드에 같게 적용.
-V_MIN_RES = 40.0
+# 보존 코드 재실행(Codex baseline_44) 의 65 µL 조건 공급량(35.4/75.3/115.0 µL)에서 저장부 사용 가능량 ≈ 5 µL → V_min 60 µL. 세 모드에 같게 적용.
+V_MIN_RES = 60.0
 
 def preheat(version, T_set, mica=3.0):
     pl = ThermalPlant(mica)
     c = PI2() if version == "2.0" else PIBaseline(I0=0.0)
-    o = simulate_temperature(c, pl, lambda t: T_set, t_end=900, dt=0.1, seed=5)
+    o = simulate_temperature(c, pl, lambda t: T_set, t_end=2400, dt=0.1, seed=5)   # 1.0 냉간 65 °C 는 900 s 안에 정착하지 못함 (ISSUE-02)
     t, T = o["t"], o["T_cell"]
     ok = np.abs(T - T_set) < 0.3
     # 10 s 연속 ±0.3 °C 를 처음 만족하는 시각
