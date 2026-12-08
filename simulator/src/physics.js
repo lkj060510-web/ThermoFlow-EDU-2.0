@@ -234,7 +234,8 @@ export class MidtermPlant {
     this.offset = 1.9473353906249997; this.Tamb = 25; this.gainScale = gainScale; this.x = [0, 0]; this.t = 0; this.lossGain = 1; }
   get T() { return this.Tamb + this.offset * (1 - Math.exp(-this.t / 800)) + this.x[0] + this.x[1]; }
   steadyPower(T) { return Math.max(0, (T - this.Tamb - this.offset) / (this.gain[0] + this.gain[1])); }
-  step(P, dt) { for (let i = 0; i < 2; i++) { const a = Math.exp(-dt / this.tau[i]); this.x[i] = a * this.x[i] + (1 - a) * this.gain[i] * this.gainScale * P * this.lossGain; } this.t += dt; }
+  get Tc() { return this.T; } get Ts() { return this.T; } get Th() { return this.T + 0.9 * (this.Plast || 0); }   // 2극 모델은 셀 온도 하나만 준다 (히터 온도는 표시용 근사)
+  step(P, dt) { this.Plast = P; for (let i = 0; i < 2; i++) { const a = Math.exp(-dt / this.tau[i]); this.x[i] = a * this.x[i] + (1 - a) * this.gain[i] * this.gainScale * P * this.lossGain; } this.t += dt; }
 }
 export class LegacyPI { constructor() { this.Kp = 2.2; this.Ki = 0.018; this.name = '1.0 PI (중간고사 보존, 조건부 적분)'; this.reset(); }
   reset() { this.I = 0; }
@@ -262,6 +263,12 @@ export class Motion {
     if (this.k * this.spring >= this.fs) { const stroke = this.spring - this.fk / this.k; actual = stroke * this.A; this.spring -= stroke; this.volume += actual; }
     return actual; }
   // 명령 유량 Q µL/min 로 dt 진행 → 실토출 µL (dt 는 0.02 s 단위로 쪼개 적분)
+  // 시뮬레이터 연결부: 명령 0 이면 정지(모터 비활성). 반환은 µL/min
+  startPriming() {}
+  step(Q, dt) { if (Q <= 0 || this.stall) return 0; const v = this.run(Q, dt); this.Vout = this.volume; return v / dt * 60; }
+  get primed() { return this.first !== null; }
+  get p() { return this.force / this.A * 1e6; }   // Pa (축력/단면적, 표시용)
+  get xp() { return this.command; }
   run(Q, dt) { let v = 0, left = dt;
     while (left > 1e-9) { const h = Math.min(0.02, left); let q = Q;
       if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25); if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }

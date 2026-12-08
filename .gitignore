@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 video/build/
 report/report.html
+fea/contact/*.frd
+fea/contact/*.12d
+fea/contact/*.nam
+fea/contact/*.dat

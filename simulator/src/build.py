@@ -6,7 +6,7 @@ NODE_PATH = os.environ.get("TF_NODE_MODULES", "/tmp/npmx/node_modules")
 out_js = os.path.join(SIM, "dist", "app.bundle.js"); os.makedirs(os.path.dirname(out_js), exist_ok=True)
 subprocess.run([ESBUILD, os.path.join(HERE, "app.js"), "--bundle", "--minify", "--format=iife", f"--outfile={out_js}"],
                check=True, env={**os.environ, "NODE_PATH": NODE_PATH}, cwd=HERE)
-glb = base64.b64encode(open(os.path.join(ROOT, "cad", "out", "ThermoFlow2_assembly.glb"), "rb").read()).decode()
+glb = base64.b64encode(open(os.path.join(ROOT, "cad", "mc4v2", "out", "ThermoFlow_EDU2_g200_inline.glb"), "rb").read()).decode()
 KO = {"frame": ("프레임", "Al 20×20 프로파일 골조, 외형 420×350×418 mm", ""), "base": ("베이스 판", "전체 지지·접지", ""),
       "stage": ("셀 스테이지", "카세트 트레이 지지", "카세트 인출식으로 변경"), "cassette_tray": ("셀 카세트 트레이", "셀 적층을 담아 전면으로 인출 (9종 셀 교체)", "신규: 정비 동선 PASS"),
       "mica_insulator": ("마이카 단열판 3 mm", "하부 열손실 차단", "3/6 mm 비교 검증"), "heater_pad": ("필름 히터 24 V", "셀 가열 (PI+FF+AW 제어)", "44×40 mm 로 확대"),
@@ -24,18 +24,25 @@ KO = {"frame": ("프레임", "Al 20×20 프로파일 골조, 외형 420×350×41
       "control_box": ("제어함", "24 V 전원, 제어 PCB, 안전릴레이", "프레임 내부로 재배치"), "fan_cassette_60mm": ("팬 카세트", "후면 인출식 냉각팬", ""),
       "din_rail": ("DIN 레일", "", ""), "controller_pcb": ("제어 PCB", "MCU, MAX31865, DRV8825", "스탠드오프 상부 배치"), "psu_24V": ("24 V 전원", "", ""),
       "safety_relay": ("안전릴레이", "감시형 리셋 + EDM", ""), "estop_button": ("비상정지 버튼", "NC 2접점", ""), "lid_interlock_sw": ("커버 인터록", "하드와이어 안전 채널", "신규")}
+KO2 = dict(base=("베이스 판", "전체 지지", ""), substrate=("유리 기판 + 범프", "40×36×2, 범프 25개 Ø1.3 높이 65 µm", "신규: 부분 높이 범프"), quartz=("쿼츠 상판", "28×26×4 관찰창", ""),
+           spacer=("PET 스페이서", "간극 100/200/300 µm", ""), heater=("필름 히터", "셀 가열 (2.0 모델추종 제어)", ""), spreader=("Al 확산판 2 mm", "온도 균일화", "신규"),
+           thermal_isolator=("단열 블록", "마이카 + PEEK", ""), reservoir=("개방 저장부", "노즐이 위에서 떨어뜨려 공급 (강제 압입 아님)", ""), nozzle=("노즐", "저장부와 이격", ""),
+           camera=("카메라", "선단 추적·보이드 분류", ""), lens=("렌즈", "", ""), ring_light=("링 조명", "", ""), stepper=("스테퍼 모터", "1/16 µstep, 토크곡선 미확인(가정 모델)", ""),
+           carriage=("캐리지 + 예압 너트", "백래시 0.01 → 0.005 mm", "신규: 예압"), syringe_barrel=("시린지 ID 4.7", "", ""), plunger=("플런저", "", ""),
+           MC2_shell=("제어함 MC2", "PNOZ s4 + K1/K2 + Pico + DRV8825", ""), PNOZ_s4_750104=("안전릴레이 PNOZ s4", "E-stop 2채널, 감시형 리셋, EDM", ""),
+           LC1D09BD_K1=("접촉기 K1", "P24_SAFE 직렬 1", ""), LC1D09BD_K2=("접촉기 K2", "P24_SAFE 직렬 2", ""), Pico=("Raspberry Pi Pico", "제어 MCU (GP9 가드 감시)", ""),
+           DRV8825=("DRV8825", "스테퍼 드라이버", ""), MC2_estop_head=("비상정지 버튼", "NC 2접점", ""), MC4_Delta_fan=("배기 팬", "FAN_TACH 감시, 차단 중에도 동작", ""),
+           guard_front_removable=("전면 가드 (탈착)", "셀 전면 인출 정비 동선", ""))
 parts = {}
-for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "BOM_ThermoFlow2.csv"), encoding="utf-8-sig")):
-    k = r["name"]
-    if k in KO:
-        parts[k] = dict(ko=KO[k][0], role=KO[k][1], v2=KO[k][2], material=r["material_or_spec"], envelope=r["envelope_mm"], mass=r["mass_g_est"] or None, make=r["make_buy"])
-cs = json.load(open(os.path.join(ROOT, "results", "cad_summary.json")))
+for r in csv.DictReader(open(os.path.join(ROOT, "drawings", "mc4v2", "BOM_TF2_MC4v2.csv"), encoding="utf-8-sig")):
+    k = r["part_id"]; ko = KO2.get(k, (k, r["group"], ""))
+    parts[k] = dict(ko=ko[0], role=ko[1], v2=ko[2], material=r["spec"], envelope=r["envelope_mm"], mass=r["mass_g_est"] or None, make=r["make_buy"])
 rec = json.load(open(os.path.join(ROOT, "results", "recommend_result.json")))
 rej = [r for r in csv.DictReader(open(os.path.join(ROOT, "results", "recommend_all.csv"), encoding="utf-8-sig")) if r["feasible"] == "False"]
 import random; random.seed(1)
 rec["rejected"] = random.sample(rej, min(8, len(rej)))
 bump = json.load(open(os.path.join(ROOT, "results", "opt_bump_best.json")))
-data = dict(glb=glb, parts=parts, cad=dict(ztop=cs["ztop"], cell_x=cs["params"]["cell_x"], cell_y=cs["params"]["cell_y"]), recommend=rec, bump=bump)
+data = dict(glb=glb, parts=parts, cad=dict(ztop=26.2, cell_x=200.0, cell_y=170.0), recommend=rec, bump=bump)
 html = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 html = html.replace("/*CSS*/", open(os.path.join(HERE, "style.css"), encoding="utf-8").read())
 html = html.replace("<script>/*DATA*/</script>", "<script>window.TF_DATA=" + json.dumps(data, ensure_ascii=False) + "</script>")

@@ -84,6 +84,11 @@ def render(f, void, geom, fault="", rng=None, t=0.0):
     noise = rng.normal(0, 2.5, raw.shape)
     return np.clip(raw + noise, 0, 255).astype(np.uint8)
 
+SHARP_REL_OK = 6e-4      # 튜닝 세트에서 정함 (tune: G200 inline/staggered 45 °C seed 3)
+CONTRAST_REL_OK = 0.12
+UNFILLED_REL = 169 / 227   # 빈 셀 보정: 미충전 회색 / 보드 흰색 (설치 시 빈 셀 1장으로 정하는 값)
+GLARE_MARGIN_REL = 0.08
+
 class Tracker2:
     """2.0 선단 추적 + 충전률 + 신뢰도 + 보이드 분류."""
     def __init__(self, geom, hold_s=1.0, conf_min=0.45, stop_after_s=0.2, use_bump_mask=True):
@@ -113,6 +118,8 @@ class Tracker2:
         thr_otsu, _ = cv.threshold(pix.astype(np.uint8).reshape(-1, 1), 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU)
         lo, hi_ = np.percentile(pix, 5), np.percentile(pix, 95)
         thr = thr_otsu if (hi_ - lo) > 25 else 0.62 * ref
+        # 빈 셀 보정 수준으로 임계값을 묶는다: 미충전 회색보다 위로 가면(반사광이 Otsu 를 끌어올림) 미충전 전체가 '수지'로 보인다
+        thr = float(np.clip(thr, 0.45 * ref, (UNFILLED_REL - 0.03) * ref))
         dark = roi < thr
         # 범프 위치는 주변 다수결로 채움 (범프를 보이드/미충전으로 오인하지 않음)
         if self.bm.any():
@@ -128,13 +135,23 @@ class Tracker2:
         closed = cv.morphologyEx(dark.astype(np.uint8), cv.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool)
         fronts = []
         for r in range(0, 300, 2):
-            nd = ~closed[r]
-            run = np.convolve(nd.astype(int), np.ones(12, int), "valid") == 12
+            # 행별 선단 = 길이 6 px 이상 어두운(수지) 구간의 마지막 끝. 선단 뒤의 반사광·보이드(밝은 섬)는 선단으로 오인하지 않는다.
+            run = np.convolve(closed[r].astype(int), np.ones(6, int), "valid") == 6
             k = np.flatnonzero(run)
-            fronts.append(k[0] / PX if k.size else 20.0)
+            fronts.append((k[-1] + 6) / PX if k.size else 0.0)
         fr = np.array(fronts)
         x = float(np.median(fr)); iqr = float(np.subtract(*np.percentile(fr, [75, 25])))
-        conf = min(1.0, sharp / 40.0) * min(1.0, contrast / 40.0) * (0.6 if held else 1.0) * max(0.0, 1.0 - iqr / 6.0)
+        # 밝기 정규화: 조명이 어두워져도(dim) 상대 대비·상대 선명도가 유지되면 신뢰도를 깎지 않는다
+        crel = contrast / max(ref, 1.0); srel = sharp / max(ref, 1.0) ** 2
+        conf = min(1.0, srel / SHARP_REL_OK) * min(1.0, crel / CONTRAST_REL_OK)
+        # 반사광 감지: 미충전 회색보다 뚜렷이 밝은 부드러운 영역 → 위치 판정 불신 (STOP 쪽으로)
+        roi_s = cv.GaussianBlur(view[ROI0:ROI1, ROI0:ROI1].astype(np.float32), (0, 0), 3)
+        glare = (roi_s > (UNFILLED_REL + GLARE_MARGIN_REL) * ref) & ~self.bm
+        if glare.sum() > 150:
+            self.t_glare = t
+        self.glare = t - getattr(self, "t_glare", -1e9) <= 1.0      # 반사광이 보인 뒤 1 s 동안은 불신 유지
+        if self.glare:
+            conf *= 0.3 * (0.6 if held else 1.0) * max(0.0, 1.0 - iqr / 6.0)
         if self.x is not None and dt > 0:
             if x < self.x - 0.25 or x - self.x > 1.2 + 10 * dt:     # 물리적으로 불가능한 이동 → 예측값 유지, 신뢰도 하향
                 x = self.x + max(self.v, 0) * dt; conf *= 0.5
@@ -142,8 +159,9 @@ class Tracker2:
                 self.v = 0.7 * self.v + 0.3 * (x - self.x) / dt
         if conf < self.conf_min:
             self.low_since = t if self.low_since is None else self.low_since
-            if t - self.low_since > self.stop_after_s:
-                return dict(state="STOP", x=None, conf=conf, held=held, dark=closed)
+            # 신뢰도가 낮은 프레임은 위치를 내보내지 않는다 (잘못된 출력보다 '모름'이 안전). 0.2 s 넘게 이어지면 STOP
+            st = "STOP" if t - self.low_since > self.stop_after_s else "LOW_CONF"
+            return dict(state=st, x=None, conf=conf, held=held, dark=closed)
         else:
             self.low_since = None
         self.x = x

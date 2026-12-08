@@ -12,7 +12,9 @@ from thermoflow.legacy_vision import new_detector, load
 L = Log("run_vision2.log")
 CAD = {(c.gap_um, c.array): c for c in cells_from_codex_geometry(json.load(open(os.path.join(ROOT, "docs/interfaces/handoff/codex_phase3_v1/geometry.json"))))}
 SETS = [("tune", 200.0, "inline", 45.0, 3), ("tune", 200.0, "staggered", 45.0, 3),
-        ("valid", 100.0, "staggered", 65.0, 21), ("valid", 300.0, "inline", 45.0, 22), ("valid", 200.0, "plain", 65.0, 23)]
+        ("valid_seen", 100.0, "staggered", 65.0, 21), ("valid_seen", 300.0, "inline", 45.0, 22), ("valid_seen", 200.0, "plain", 65.0, 23),
+        ("valid_new", 100.0, "inline", 45.0, 31), ("valid_new", 300.0, "staggered", 65.0, 32), ("valid_new", 200.0, "staggered", 55.0, 33)]
+# valid_seen: 1차 평가(results/vision2_run1)에서 이미 본 검증 세트. valid_new: 2차 수정 후 처음 실행하는 세트 (수정 후 1회만 실행).
 CONDS = ["nominal", "reflection", "blur", "low_contrast", "transient_occlusion", "persistent_occlusion", "dim", "severe_blur"]
 c = load(); rows = []; vrows = []; bub = []; video_frames = []
 for split, gap, arr, T, seed in SETS:
@@ -49,7 +51,7 @@ for split, gap, arr, T, seed in SETS:
                 for meth, p in (("2.0", pv2), ("2.0 ablation (범프 마스크 없음)", pvn2)):
                     sm = seg_metrics(p, tv); om = obj_metrics(p, tv)
                     vrows.append(dict(split=split, cell=g.label(), T_C=T, cond=cond, frame=k, method=meth, **sm, **om))
-            if split == "valid" and cond in ("nominal", "reflection") and gap == 100.0:
+            if split == "valid_new" and cond in ("nominal", "reflection", "dim") and gap == 100.0:
                 video_frames.append((raw, o, xt, cond, g.label(), t))
         rows.append(dict(split=split, cell=g.label(), T_C=T, cond=cond, frames=n,
                          v1_output_pct=round(100 * o1 / n, 1), v1_MAE_mm=round(float(np.mean(e1)), 4) if e1 else None, v1_wrong_gt1mm=int(w1), v1_stop=int(s1), v1_ms=round(float(np.median(ms1)), 2),
@@ -81,10 +83,10 @@ tr = pd.DataFrame(rows)
 ts = tr.groupby(["split", "cond"])[["v1_output_pct", "v1_MAE_mm", "v1_wrong_gt1mm", "v2_output_pct", "v2_MAE_mm", "v2_wrong_gt1mm"]].mean().round(4).reset_index()
 write_csv("vision2_tracking_summary.csv", ts.to_dict("records")); L.p(ts.to_string())
 # 독립 검증 영상 (오버레이)
-vw = cv.VideoWriter(os.path.join(ROOT, "video", "vision2_independent_validation.mp4"), cv.VideoWriter_fourcc(*"mp4v"), 8, (640, 480))
+vw = cv.VideoWriter(os.path.join(ROOT, "video", "vision2_validation_new_seeds.mp4"), cv.VideoWriter_fourcc(*"mp4v"), 8, (640, 480))
 for raw, o, xt, cond, lab, t in video_frames:
     im = cv.cvtColor(raw, cv.COLOR_GRAY2BGR)
     cv.putText(im, f"SYNTHETIC  {lab}  {cond}  t={t:.1f}s", (8, 18), cv.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 255), 1)
-    cv.putText(im, f"truth {xt:5.2f} mm | 2.0 {('%.2f' % o['x']) if o['x'] is not None else 'STOP'} mm conf {o['conf']:.2f}", (8, 470), cv.FONT_HERSHEY_SIMPLEX, 0.45, (0, 120, 0), 1)
+    cv.putText(im, f"truth {xt:5.2f} mm | 2.0 {('%.2f' % o['x']) if o['x'] is not None else o['state']} mm conf {o['conf']:.2f}", (8, 470), cv.FONT_HERSHEY_SIMPLEX, 0.45, (0, 120, 0), 1)
     vw.write(im)
 vw.release(); L.p("video frames", len(video_frames)); L.p("done")
