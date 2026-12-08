@@ -6,10 +6,10 @@ plain,low_contrast,55,0.864,100.0,9.1,0.1515,98.2,1.8,1
 plain,transient_occlusion,55,0.2303,94.5,1.8,0.1282,100.0,1.8,0
 plain,persistent_occlusion,55,0.1391,49.1,0.0,0.222,49.1,1.8,28
 plain,severe_blur,55,,0.0,0.0,,0.0,0.0,55
-staggered,nominal,65,4.5712,100.0,100.0,0.2109,100.0,1.5,0
-staggered,reflection,65,4.5657,100.0,100.0,0.1901,100.0,1.5,0
-staggered,blur_moderate,65,,0.0,0.0,0.1346,86.2,1.5,9
-staggered,low_contrast,65,4.5336,100.0,100.0,0.1349,98.5,1.5,1
-staggered,transient_occlusion,65,4.5632,95.4,95.4,0.2174,100.0,1.5,0
-staggered,persistent_occlusion,65,7.4031,49.2,49.2,0.233,49.2,1.5,33
+staggered,nominal,65,4.5712,100.0,100.0,0.1521,100.0,1.5,0
+staggered,reflection,65,4.5657,100.0,100.0,0.3997,100.0,23.1,0
+staggered,blur_moderate,65,,0.0,0.0,0.0975,86.2,1.5,9
+staggered,low_contrast,65,4.5336,100.0,100.0,0.3119,98.5,12.3,1
+staggered,transient_occlusion,65,4.5632,95.4,95.4,0.1781,100.0,3.1,0
+staggered,persistent_occlusion,65,7.4031,49.2,49.2,0.1668,49.2,1.5,33
 staggered,severe_blur,65,,0.0,0.0,,0.0,0.0,65

@@ -58,6 +58,11 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
                   theta_sigma_deg: float = 4.0, theta_corr_mm: float = 0.6, seed: int = 1,
                   V_min_uL: float = 5.0, t_end: float = 3600.0, df_max: float = 0.35,
                   snapshot_every_s: float | None = None, max_steps: int = 200000) -> HS2DResult:
+    import inspect
+    try:
+        _two_arg = len(inspect.signature(Q_supply_of_t).parameters) >= 2
+    except (TypeError, ValueError):
+        _two_arg = False
     solid = geom.raster(dx_mm)
     ny, nx = solid.shape
     h = geom.h
@@ -157,7 +162,7 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
         # 입구 총유량 = 충전 셀의 입구 플럭스 + 첫열 선단 직접 유입
         Q_in = (2 * G * (0.0 - P2[:, 0][F[:, 0]])).sum() + q_direct.sum()
         Q_in_uLmin = Q_in * 1e9 * 60
-        Q_sup = max(0.0, Q_supply_of_t(t))
+        Q_sup = max(0.0, Q_supply_of_t(t, V) if _two_arg else Q_supply_of_t(t))
         starved = (V <= V_min_uL) and (Q_in_uLmin > Q_sup)
         scale = (Q_sup / Q_in_uLmin) if (starved and Q_in_uLmin > 0) else 1.0
         q *= scale

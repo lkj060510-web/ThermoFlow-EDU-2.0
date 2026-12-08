@@ -1,0 +1,2 @@
+[    0.00s] # run_integrated.log | python 3.13.18 | 2026-12-08 13:21:42
+[    0.18s] {'gap_um': 100, 'T_C': 45, 'Q_uLmin': 1, 'V0_uL': 65, 'mode': '1.0-reproduce', 't_preheat_s': 318.0, 'overshoot_C': 5.192, 't_prime_s': 223.93, 'filled': True, 't_fill_s': 24.44, 'cycle_s': 566.4, 'void_pct': 0.0, 'reason': 'filled'}
