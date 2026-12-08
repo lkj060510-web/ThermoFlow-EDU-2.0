@@ -9,7 +9,7 @@
 | 무엇 | 파일 |
 |---|---|
 | 기술 보고서 (개요 + 1–14장, 트러블슈팅 중심) | `report/ThermoFlow2_Report.pdf`, `.docx` |
-| 음성 설명 시뮬레이션 영상 (8분 31초, 기계음 TTS, 자막) | `video/ThermoFlow2_demo.mp4`, `.srt`, `narration_script.md` |
+| 시뮬레이션 설명 영상 (3분 24초, 자막, 장비 시연 중심) | `video/ThermoFlow2_demo.mp4`, `.srt`, `narration_script.txt` |
 | 3D 시뮬레이터 (브라우저로 열기) | `simulator/dist/ThermoFlow2_Simulator.html` |
 | 시뮬레이터 + Python 정밀 계산 | `python simulator/server.py` → http://127.0.0.1:8765 |
 | 하드웨어 도면 24장, DXF, BOM 120행 | `drawings/mc4v2/` |
@@ -83,7 +83,7 @@ python fea/contact_fea.py && python fea/report_contact.py
 python cad/mc4v2/build.py && python cad/mc4v2/drawings.py
 python kicad/gen_revf.py && python kicad/erc_revf.py
 python simulator/src/build.py && python simulator/server.py
-python video/record_sim.py && python video/make_video.py
+python video/record_sim.py && python video/make_video.py   # 무음 + 자막
 bash report/build_v2.sh
 ```
 

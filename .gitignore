@@ -6,3 +6,6 @@ fea/contact/*.frd
 fea/contact/*.12d
 fea/contact/*.nam
 fea/contact/*.dat
+report/v3/report_v3.html
+report/v3/pass.pdf
+report/v3/__pycache__/
