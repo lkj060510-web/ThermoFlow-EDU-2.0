@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ThermoFlow 2.0 scenario v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "seed",
+    "geometry_id",
+    "setpoint_C",
+    "q_cmd_uL_min",
+    "reservoir_initial_uL",
+    "fluid_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "geometry_id": {
+      "pattern": "^g(100|200|300)_(plain|inline|staggered)$"
+    },
+    "setpoint_C": {
+      "type": "number",
+      "minimum": 25,
+      "maximum": 65
+    },
+    "q_cmd_uL_min": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "reservoir_initial_uL": {
+      "type": "number",
+      "minimum": 0
+    },
+    "fluid_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "faults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at_s",
+          "type"
+        ],
+        "properties": {
+          "at_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

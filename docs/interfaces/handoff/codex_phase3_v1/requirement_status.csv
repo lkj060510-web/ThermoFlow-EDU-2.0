@@ -1,0 +1,24 @@
+﻿id,requirement,status,phase2_evidence
+C01,중간 프로토타입 고도화 및 안정성·정밀제어·오류처리·UI/UX,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+C02,기술 보고서: 설계 철학·전체 구조·트러블슈팅·개선 성과,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+C03,"기말고사 기간 라이브 데모, 실제 구동 및 핵심 성과",BLOCKED,실물 시연 대체 인정 미확인
+C04,음성 설명 시뮬레이션 동영상,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+C05,"장비 설계도면·소스·시뮬레이션 파일/영상, 상세 설계 데이터",NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+C06,기능 브랜치·병합 전 코드 리뷰·팀 규칙·PR·Commit/Revert,BLOCKED,"로컬 Git만 수행, 원격 및 PR/리뷰 미확정"
+C07,"Issue 실시간 기록, README의 개요·아키텍처·제어·알고리즘·트러블슈팅",BLOCKED,"README 및 트러블슈팅 기록, 원격 Issue 미생성"
+C08,도면·배선·펌웨어 바이너리(해당 시)·영상의 체계적 관리,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+C09,Public GitHub 예시와 10대·첨단 패키징 공정 자료,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+P01,컴퓨터 기반·실측과 합성/SIL 분리·기존/신규 동일 조건,PASS,기존 저장결과와 실제 코드 재실행 비교 완료
+P02,"최종 제출 15종, 개요+14장, 단계별 ZIP",NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+F01,전체 CAD 및 회로,BLOCKED,MC4 파생 CAD 생성·검사; 신규 KiCad 회로 및 ERC/상세 제작도 미완
+F02,교체형 범프 셀,PASS,9종 기하 파일·라운드트립·DXF 확인; 미세 공정 보증 범위 밖
+F03,열관리 및 정밀 공급,BLOCKED,공급 모델 및 열·구조 부분 검증; 전체 온도 ROI/접촉·공차 검증 미완
+F04,온도 및 공급 제어,NOT_STARTED,공급 프라이밍 실험만; 통합 정밀 제어 재설계 Phase 3
+F05,선단 추적,NOT_STARTED,기존 영상처리 재실행; 신규 알고리즘 Phase 3
+F06,보이드·미충전 분류,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+F07,범프 배열 최적화,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+F08,자동 공정 조건 추천,NOT_STARTED,최종 범위 유지; 이후 지정 Phase에서 수행
+F09,오류 핸들링/안전,BLOCKED,기존 SIL; 신규 회로와 통합 안전 알고리즘 미완
+F10,3D 탐색 UI,NOT_STARTED,"WebGL 스모크 PASS, UI 통합 Phase 4"
+F11,가상 통합 장비,NOT_STARTED,기존 SIL 확인; 실행 통합기 Phase 4
+F12,학생 가상 실습,NOT_STARTED,가상 실습 시스템 Phase 4
