@@ -1,0 +1,13 @@
+{
+  "Kp": 8,
+  "Ki": 0.08,
+  "ramp": 0.1,
+  "Kaw": 0.2,
+  "worst_settle_s": 196,
+  "nominal_settle_s": 195,
+  "worst_overshoot_C": 0.1519,
+  "loss_max_dev_C": 0.4108,
+  "loss_recovery_s": 0,
+  "noise_ripple_C": 0.2124,
+  "rise63_s": 180
+}

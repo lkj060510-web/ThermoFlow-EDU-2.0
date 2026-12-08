@@ -1,36 +1,40 @@
 {
   "best": {
-    "label": "G200-staggered-d0.4-p1.6",
-    "array": "staggered",
-    "gap_um": 200.0,
-    "d_mm": 0.4,
-    "pitch_mm": 1.6,
-    "n_bumps": 156,
-    "phi": 0.0567,
-    "t_fill_s": 13.292648725477466,
-    "void_pct": 1.7893043827905106,
-    "skew_mm": 1.7999999999999998,
+    "label": "G100-inline-d0.8-p3.5-h25",
+    "array": "inline",
+    "gap_um": 100.0,
+    "d_mm": 0.8,
+    "pitch_mm": 3.5,
+    "h_b_um": 25.0,
+    "n_bumps": 30,
+    "phi": 0.041,
+    "t_fill_s": 26.059207390373654,
+    "void_pct": 1.9,
+    "skew_mm": 1.3999999999999995,
     "pareto": true,
-    "score": 0.003
+    "score": 0.0352
   },
   "baseline": {
-    "label": "G200-inline-d0.8-p2",
+    "label": "CAD-G100-inline-d1.3-p3.5-h65",
     "array": "inline",
-    "gap_um": 200.0,
-    "d_mm": 0.8,
-    "pitch_mm": 2.0,
-    "n_bumps": 90,
-    "phi": 0.1257,
-    "t_fill_s": 13.980582298519174,
-    "void_pct": 2.564655172413793,
-    "skew_mm": 1.7999999999999998,
+    "gap_um": 100.0,
+    "d_mm": 1.3,
+    "pitch_mm": 3.5,
+    "h_b_um": 65.0,
+    "n_bumps": 25,
+    "phi": 0.1084,
+    "t_fill_s": 29.451563067971744,
+    "void_pct": 2.46,
+    "skew_mm": 1.5999999999999996,
     "pareto": false,
-    "score": 0.0174
+    "score": 0.2272
   },
   "weights": {
     "t_fill": 0.4,
     "void": 0.4,
     "skew": 0.2
   },
-  "N_min": 64
+  "N_min": 25,
+  "gap_um": 100.0,
+  "note": "기준 = Codex MC4 파생 CAD 배열(inline d1.3 p3.5 h65, 25개). 2D Hele-Shaw 국부 간극 모델, θ 분산 6°, 시드 2개 평균. 시뮬레이션."
 }

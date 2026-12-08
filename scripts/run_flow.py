@@ -7,6 +7,10 @@ from thermoflow.flow1d import baseline_midterm_fill_time, ideal_fill_time, simul
 from thermoflow.hs2d import simulate_hs2d
 from thermoflow.materials import DEFAULT_FLUID
 
+import json as _json
+from thermoflow.interfaces import cells_from_codex_geometry
+CAD = cells_from_codex_geometry(_json.load(open(os.path.join(ROOT, "docs/interfaces/handoff/codex_phase3_v1/geometry.json"))))
+CADm = {(c.gap_um, c.array): c for c in CAD}
 L = Log("run_flow.log")
 # 1) 중간고사 기준 모델 재현
 mid_rep = {100: 25.02, 200: 12.54, 300: 8.36}
@@ -24,7 +28,7 @@ write_csv("fluid_viscosity.csv", rows)
 # 3) 격자/시간격자 수렴 (plain, staggered)
 conv = []
 for arr in ("plain", "staggered"):
-    g = CellGeometry(array=arr)
+    g = CADm[(200.0, arr)]          # Codex CAD 셀 (staggered: 부분 높이 범프 65 µm)
     for dx in (0.4, 0.2, 0.1):
         t0 = time.time()
         r = simulate_hs2d(g, dx_mm=dx, theta_sigma_deg=0.0)
@@ -52,7 +56,7 @@ write_csv("flow_gci.csv", gci)
 # 4) 9종 표준 셀 × 2온도 (2D, dx=0.25, 젖음 불균일 σ=6°)
 rows = []
 snaps_for_fig = {}
-for g in standard_cells():
+for g in CAD:
     for T in (45.0, 65.0):
         t0 = time.time()
         r = simulate_hs2d(g, T_of_t=lambda t, T=T: T, dx_mm=0.25, theta_sigma_deg=6.0, seed=3,
@@ -89,16 +93,27 @@ lab = [r["cell"] for r in rows if r["T_C"] == 45.0]
 x = np.arange(len(lab))
 ax.bar(x - 0.2, [r["t_complete_2D_s"] for r in rows if r["T_C"] == 45.0], 0.4, label="45 °C")
 ax.bar(x + 0.2, [r["t_complete_2D_s"] for r in rows if r["T_C"] == 65.0], 0.4, label="65 °C")
-ax.set_xticks(x, [l.replace("-d0.8-p2", "") for l in lab], rotation=30)
+ax.set_xticks(x, [l.replace("-d1.3-p3.5-h65", "") for l in lab], rotation=30)
 ax.set(ylabel="충전 완료 시간 [s]", title="9종 교체형 셀의 2D Hele-Shaw 충전시간 (시뮬레이션)")
 ax.grid(axis="y", alpha=.3); ax.legend(); fig.tight_layout(); fig.savefig(os.path.join(FIG, "flow_9cells.png")); plt.close(fig)
 
 # 그림: 최종 충전/보이드 맵
 fig, ax = plt.subplots(1, 3, figsize=(12, 4))
 for a_, (a, r) in zip(ax, snaps_for_fig.items()):
-    img = np.where(r.solid, 0.25, np.where(r.void_mask, 0.6, r.final_f))
+    bump = CADm[(200.0, a)].raster(r.final_f.shape[1] and 20.0 / r.final_f.shape[1])
+    img = np.where(r.void_mask, 0.6, r.final_f); img = np.where(bump & (img > 0.99), 0.8, img)
     a_.imshow(img, cmap="viridis", origin="lower", extent=[0, 20, 0, 20])
     a_.set(title=f"{a}: 보이드 {r.void_ratio[-1]*100:.2f}%", xlabel="x [mm] (유동 방향)")
-fig.suptitle("최종 충전 상태 (노랑=수지, 청록=갇힌 공기, 남색=범프)")
+fig.suptitle("최종 충전 상태 (노랑=수지, 연두=범프 위 수지(65 µm 범프), 청록=갇힌 공기) — 시뮬레이션")
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "flow_void_maps.png")); plt.close(fig)
+# 5) 구조 간극 변화(Codex 패키지 A, CCX 접합 가정)가 충전시간에 주는 영향: t ∝ 1/h (평행판) 1차 민감도
+import csv as _csv
+gs = list(_csv.DictReader(open(os.path.join(ROOT, "docs/interfaces/handoff/codex_phase3_v2_A/structural/gap_sweep.csv"), encoding="utf-8-sig")))
+rows5 = []
+for r in gs:
+    if not r["case"].endswith("dx1"): continue
+    h = float(r["gap_um"]); dmin, dmax = float(r["min_delta_um"]), float(r["max_delta_um"])
+    rows5.append(dict(gap_um=h, T_C=float(r["nominal_C"]), dgap_min_um=dmin, dgap_max_um=dmax,
+                      fill_time_change_pct_worst=round(-min(dmin, dmax) / h * 100, 3), data="Codex FEA(접합, 미수렴) × 평행판 이론"))
+write_csv("flow_gap_deformation_effect.csv", rows5); L.p("gap effect", rows5)
 L.p("done")

@@ -1,0 +1,7 @@
+g200_t45_q1_stock65 match
+g200_t45_q25_stock225 match
+{"count": 2, "matched": 2, "source_sha256": "f2d4d236944cb97ecd7983cb1432db37805641ca99bb0431ba68d0e6ec75e4ff", "python": "3.13.18", "numpy": "2.5.3", "opencv": "5.1.0"}
+
+real	1m27.758s
+user	1m27.019s
+sys	0m0.265s

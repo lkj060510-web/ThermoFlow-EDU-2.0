@@ -1,0 +1,121 @@
+﻿item,part_id,group,spec,qty,envelope_mm,volume_mm3,mass_g_est,make_buy,step
+1,base,frame,Al 5052 판 6 t,1,420.00×350.00×6.000,882000.0,2363.76,가공,cad/mc4v2/out/parts/base.step
+2,post_0_0,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×20.00×392.000,156800.0,423.36,가공,cad/mc4v2/out/parts/post_0_0.step
+3,post_0_330,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×20.00×392.000,156800.0,423.36,가공,cad/mc4v2/out/parts/post_0_330.step
+4,top_side_0,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×350.00×20.000,140000.0,378.0,가공,cad/mc4v2/out/parts/top_side_0.step
+5,post_400_0,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×20.00×392.000,156800.0,423.36,가공,cad/mc4v2/out/parts/post_400_0.step
+6,post_400_330,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×20.00×392.000,156800.0,423.36,가공,cad/mc4v2/out/parts/post_400_330.step
+7,top_side_400,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,20.00×350.00×20.000,140000.0,378.0,가공,cad/mc4v2/out/parts/top_side_400.step
+8,top_beam_0,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,380.00×20.00×20.000,152000.0,410.4,가공,cad/mc4v2/out/parts/top_beam_0.step
+9,top_beam_330,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,380.00×20.00×20.000,152000.0,410.4,가공,cad/mc4v2/out/parts/top_beam_330.step
+10,top_beam_212,frame,Al 6063-T5 20×20 프로파일 / Al 5052 판,1,380.00×20.00×20.000,152000.0,410.4,가공,cad/mc4v2/out/parts/top_beam_212.step
+11,camera_drop,optics,구매품 + Al 브래킷,1,20.00×20.00×80.000,32000.0,,가공,cad/mc4v2/out/parts/camera_drop.step
+12,camera_arm,optics,구매품 + Al 브래킷,1,68.00×82.00×8.000,44608.0,,가공,cad/mc4v2/out/parts/camera_arm.step
+13,camera,optics,구매품 + Al 브래킷,1,40.00×40.00×30.000,48000.0,,가공,cad/mc4v2/out/parts/camera.step
+14,lens,optics,구매품 + Al 브래킷,1,22.00×22.00×22.000,8362.92,,가공,cad/mc4v2/out/parts/lens.step
+15,ring_light,optics,구매품 + Al 브래킷,1,64.00×64.00×7.000,17570.928,,가공,cad/mc4v2/out/parts/ring_light.step
+16,ring_hanger_172,optics,구매품 + Al 브래킷,1,4.00×4.00×55.000,691.15,,가공,cad/mc4v2/out/parts/ring_hanger_172.step
+17,ring_hanger_224,optics,구매품 + Al 브래킷,1,4.00×4.00×55.000,691.15,,가공,cad/mc4v2/out/parts/ring_hanger_224.step
+18,guard_left,guard,폴리카보네이트 3 t,1,3.00×350.00×412.000,432600.0,519.12,가공,cad/mc4v2/out/parts/guard_left.step
+19,guard_right,guard,폴리카보네이트 3 t,1,3.00×350.00×412.000,432600.0,519.12,가공,cad/mc4v2/out/parts/guard_right.step
+20,guard_rear,guard,폴리카보네이트 3 t,1,420.00×3.00×412.000,519120.0,622.944,가공,cad/mc4v2/out/parts/guard_rear.step
+21,guard_front_removable,guard,폴리카보네이트 3 t,1,420.00×3.00×412.000,519120.0,622.944,가공,cad/mc4v2/out/parts/guard_front_removable.step
+22,drip_tray,cell,셀 모듈 (아래 개별),1,90.00×120.00×3.000,26604.0,,가공,cad/mc4v2/out/parts/drip_tray.step
+23,thermal_isolator,cell,마이카 3 t + PEEK 받침,1,44.00×40.00×11.700,20592.0,32.947,가공,cad/mc4v2/out/parts/thermal_isolator.step
+24,heater,cell,폴리이미드 필름 히터 24 V,1,40.00×36.00×0.300,432.0,0.605,구매,cad/mc4v2/out/parts/heater.step
+25,spreader,cell,Al 6061 2 t,1,44.00×40.00×2.000,3520.0,9.504,가공,cad/mc4v2/out/parts/spreader.step
+26,substrate,cell,"붕규산 유리 2 t + 범프 (SU-8, 65 µm)",1,40.00×36.00×2.000,2880.0,6.422,가공,cad/mc4v2/out/parts/substrate.step
+27,PT100_left,cell,PT100 Class A 박막,1,1.50×4.00×1.000,6.0,,구매,cad/mc4v2/out/parts/PT100_left.step
+28,PT100_right,cell,PT100 Class A 박막,1,1.50×4.00×1.000,6.0,,구매,cad/mc4v2/out/parts/PT100_right.step
+29,spacer,cell,PET 심 100/200/300 µm,1,28.00×26.00×0.200,41.6,0.057,가공,cad/mc4v2/out/parts/spacer.step
+30,quartz,cell,용융 석영 4 t,1,28.00×26.00×4.000,2912.0,6.406,구매,cad/mc4v2/out/parts/quartz.step
+31,pad_L,cell,셀 모듈 (아래 개별),1,4.00×20.00×1.000,80.0,,가공,cad/mc4v2/out/parts/pad_L.step
+32,clamp_L,cell,셀 모듈 (아래 개별),1,20.00×20.00×3.000,1200.0,,가공,cad/mc4v2/out/parts/clamp_L.step
+33,clamp_support_L,cell,셀 모듈 (아래 개별),1,4.00×20.00×18.200,1456.0,,가공,cad/mc4v2/out/parts/clamp_support_L.step
+34,clamp_tab_L,cell,셀 모듈 (아래 개별),1,8.00×10.00×6.000,480.0,,가공,cad/mc4v2/out/parts/clamp_tab_L.step
+35,pad_R,cell,셀 모듈 (아래 개별),1,4.00×20.00×1.000,80.0,,가공,cad/mc4v2/out/parts/pad_R.step
+36,clamp_R,cell,셀 모듈 (아래 개별),1,20.00×20.00×3.000,1200.0,,가공,cad/mc4v2/out/parts/clamp_R.step
+37,clamp_support_R,cell,셀 모듈 (아래 개별),1,4.00×20.00×18.200,1456.0,,가공,cad/mc4v2/out/parts/clamp_support_R.step
+38,clamp_tab_R,cell,셀 모듈 (아래 개별),1,8.00×10.00×6.000,480.0,,가공,cad/mc4v2/out/parts/clamp_tab_R.step
+39,reservoir,cell,PTFE 개방 저장부,1,16.00×5.00×6.000,268.8,0.591,가공,cad/mc4v2/out/parts/reservoir.step
+40,vent_lip,cell,PTFE 배기 립,1,16.00×3.00×1.000,48.0,0.106,가공,cad/mc4v2/out/parts/vent_lip.step
+41,bump_0_0,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_0_0.step
+42,bump_0_1,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_0_1.step
+43,bump_0_2,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_0_2.step
+44,bump_0_3,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_0_3.step
+45,bump_0_4,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_0_4.step
+46,bump_1_0,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_1_0.step
+47,bump_1_1,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_1_1.step
+48,bump_1_2,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_1_2.step
+49,bump_1_3,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_1_3.step
+50,bump_1_4,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_1_4.step
+51,bump_2_0,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_2_0.step
+52,bump_2_1,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_2_1.step
+53,bump_2_2,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_2_2.step
+54,bump_2_3,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_2_3.step
+55,bump_2_4,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_2_4.step
+56,bump_3_0,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_3_0.step
+57,bump_3_1,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_3_1.step
+58,bump_3_2,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_3_2.step
+59,bump_3_3,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_3_3.step
+60,bump_3_4,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_3_4.step
+61,bump_4_0,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_4_0.step
+62,bump_4_1,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_4_1.step
+63,bump_4_2,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_4_2.step
+64,bump_4_3,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_4_3.step
+65,bump_4_4,cell,범프 (기판과 일체 포토 공정),1,1.30×1.30×0.065,0.086,0.0,가공,cad/mc4v2/out/parts/bump_4_4.step
+66,pump_mount,supply,공급부 (아래 개별),1,192.00×50.00×6.000,57600.0,,가공,cad/mc4v2/out/parts/pump_mount.step
+67,pump_upright,supply,공급부 (아래 개별),1,8.00×50.00×80.000,32000.0,,가공,cad/mc4v2/out/parts/pump_upright.step
+68,stepper,supply,NEMA17 스테퍼 (토크곡선 미확인),1,40.00×42.00×42.000,70560.0,,구매,cad/mc4v2/out/parts/stepper.step
+69,coupling,supply,강성 커플링,1,18.00×18.00×18.000,4580.442,,구매,cad/mc4v2/out/parts/coupling.step
+70,leadscrew,supply,리드 2 mm 스크루 Ø8,1,93.00×8.00×8.000,4674.69,36.93,구매,cad/mc4v2/out/parts/leadscrew.step
+71,guide_87,supply,Ø6 h6 샤프트,1,134.00×6.00×6.000,3788.761,29.742,구매,cad/mc4v2/out/parts/guide_87.step
+72,guide_137,supply,Ø6 h6 샤프트,1,134.00×6.00×6.000,3788.761,29.742,구매,cad/mc4v2/out/parts/guide_137.step
+73,KSM_0608_06_87,supply,KSM-0608-06 부싱,1,6.00×12.00×12.000,508.938,,구매,cad/mc4v2/out/parts/KSM_0608_06_87.step
+74,KSM_0608_06_137,supply,KSM-0608-06 부싱,1,6.00×12.00×12.000,508.938,,구매,cad/mc4v2/out/parts/KSM_0608_06_137.step
+75,carriage,supply,Al 6061 캐리지 + 예압 너트,1,20.00×46.00×44.000,39272.372,106.035,가공,cad/mc4v2/out/parts/carriage.step
+76,syringe_holder,supply,Al 6061,1,10.00×30.00×22.000,6097.345,16.463,가공,cad/mc4v2/out/parts/syringe_holder.step
+77,syringe_barrel,supply,유리 시린지 ID 4.7,1,56.00×8.00×8.000,1843.298,,구매,cad/mc4v2/out/parts/syringe_barrel.step
+78,plunger,supply,PTFE 팁 플런저,1,43.00×4.60×4.600,714.618,,구매,cad/mc4v2/out/parts/plunger.step
+79,fluid_route,supply,PTFE 튜브 Ø1.6,1,40.80×112.10×1.600,330.454,0.727,구매,cad/mc4v2/out/parts/fluid_route.step
+80,nozzle,supply,"SUS 니들 (저장부 위 이격, 비접촉)",1,1.60×1.60×45.000,90.478,0.715,구매,cad/mc4v2/out/parts/nozzle.step
+81,MC2_shell,control,SPCC 2 t 분체도장,1,139.50×220.00×100.000,101475.0,796.579,가공,cad/mc4v2/out/parts/MC2_shell.step
+82,MC2_cover,control,SPCC 2 t,1,139.50×220.00×2.000,61380.0,481.833,가공,cad/mc4v2/out/parts/MC2_cover.step
+83,MC2_estop_head,control,비상정지 버튼 Ø40,1,40.00×40.00×20.000,25132.741,,구매,cad/mc4v2/out/parts/MC2_estop_head.step
+84,MC2_estop_block,control,NC×2 접점 블록,1,20.00×20.00×20.000,8000.0,,구매,cad/mc4v2/out/parts/MC2_estop_block.step
+85,MC2_DIN35,control,DIN 레일 TS35,1,134.00×35.00×7.500,35175.0,276.124,구매,cad/mc4v2/out/parts/MC2_DIN35.step
+86,PNOZ_s4_750104,control,안전릴레이 PNOZ s4 750104,1,22.50×31.00×74.500,51963.75,,구매,cad/mc4v2/out/parts/PNOZ_s4_750104.step
+87,LC1D09BD_K1,control,접촉기 LC1D09BD (K1),1,33.00×31.00×74.500,76213.5,,구매,cad/mc4v2/out/parts/LC1D09BD_K1.step
+88,LC1D09BD_K2,control,접촉기 LC1D09BD (K2),1,33.00×31.00×74.500,76213.5,,구매,cad/mc4v2/out/parts/LC1D09BD_K2.step
+89,DDR15L5,control,DIN 전원 DDR-15L-5,1,17.50×31.00×74.500,40416.25,,구매,cad/mc4v2/out/parts/DDR15L5.step
+90,Pico,control,Raspberry Pi Pico,1,51.00×21.00×1.600,1713.6,,구매,cad/mc4v2/out/parts/Pico.step
+91,DRV8825,control,DRV8825 드라이버,1,15.00×20.00×12.000,3600.0,,구매,cad/mc4v2/out/parts/DRV8825.step
+92,RTD_boards,control,MAX31865 ×2,1,38.00×30.00×4.000,4560.0,,구매,cad/mc4v2/out/parts/RTD_boards.step
+93,fuses_terminal_PWM,control,퓨즈·단자대·MOSFET 보드,1,60.00×25.00×22.000,33000.0,,구매,cad/mc4v2/out/parts/fuses_terminal_PWM.step
+94,M16_gland_283,control,제어함 (아래 개별),1,22.00×22.00×18.000,6842.389,,가공,cad/mc4v2/out/parts/M16_gland_283.step
+95,M16_gland_305,control,제어함 (아래 개별),1,22.00×22.00×18.000,6842.389,,가공,cad/mc4v2/out/parts/M16_gland_305.step
+96,base_M4_252_181,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/base_M4_252_181.step
+97,base_M4_252_315,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/base_M4_252_315.step
+98,base_M4_388_181,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/base_M4_388_181.step
+99,base_M4_388_315,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/base_M4_388_315.step
+100,rail_M4_260,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/rail_M4_260.step
+101,rail_M4_380,fastener,SUS304 볼트,1,7.00×7.00×3.000,115.454,0.912,구매,cad/mc4v2/out/parts/rail_M4_380.step
+102,cover_tab_268_17,control,제어함 (아래 개별),1,10.00×10.00×3.000,300.0,,가공,cad/mc4v2/out/parts/cover_tab_268_17.step
+103,cover_M3_268_17,fastener,SUS304 볼트,1,5.50×5.50×2.500,59.396,0.469,구매,cad/mc4v2/out/parts/cover_M3_268_17.step
+104,cover_tab_268_226,control,제어함 (아래 개별),1,10.00×10.00×3.000,300.0,,가공,cad/mc4v2/out/parts/cover_tab_268_226.step
+105,cover_M3_268_226,fastener,SUS304 볼트,1,5.50×5.50×2.500,59.396,0.469,구매,cad/mc4v2/out/parts/cover_M3_268_226.step
+106,cover_tab_373_17,control,제어함 (아래 개별),1,10.00×10.00×3.000,300.0,,가공,cad/mc4v2/out/parts/cover_tab_373_17.step
+107,cover_M3_373_17,fastener,SUS304 볼트,1,5.50×5.50×2.500,59.396,0.469,구매,cad/mc4v2/out/parts/cover_M3_373_17.step
+108,cover_tab_373_226,control,제어함 (아래 개별),1,10.00×10.00×3.000,300.0,,가공,cad/mc4v2/out/parts/cover_tab_373_226.step
+109,cover_M3_373_226,fastener,SUS304 볼트,1,5.50×5.50×2.500,59.396,0.469,구매,cad/mc4v2/out/parts/cover_M3_373_226.step
+110,drip_hood_44,supply,공급부 (아래 개별),1,56.00×54.00×2.000,6048.0,,가공,cad/mc4v2/out/parts/drip_hood_44.step
+111,drip_hood_205,supply,공급부 (아래 개별),1,40.00×46.00×2.000,3680.0,,가공,cad/mc4v2/out/parts/drip_hood_205.step
+112,duct_232,control,제어함 (아래 개별),1,20.00×20.00×54.000,7776.0,,가공,cad/mc4v2/out/parts/duct_232.step
+113,duct_258,control,제어함 (아래 개별),1,90.00×4.00×60.000,4544.0,,가공,cad/mc4v2/out/parts/duct_258.step
+114,MC4_rear_gasket,control,제어함 (아래 개별),1,70.00×1.00×70.000,1536.0,,가공,cad/mc4v2/out/parts/MC4_rear_gasket.step
+115,MC4_exhaust_cassette,control,제어함 (아래 개별),1,70.00×29.00×70.000,30624.0,,가공,cad/mc4v2/out/parts/MC4_exhaust_cassette.step
+116,MC4_Delta_fan,control,Delta 60 mm 24 V 팬,1,60.00×25.00×60.000,40598.456,,구매,cad/mc4v2/out/parts/MC4_Delta_fan.step
+117,MC4_exhaust_guard,control,제어함 (아래 개별),1,70.00×2.00×70.000,4800.0,,가공,cad/mc4v2/out/parts/MC4_exhaust_guard.step
+118,MC4_intake_hood,control,제어함 (아래 개별),1,50.00×8.00×30.000,3628.0,,가공,cad/mc4v2/out/parts/MC4_intake_hood.step
+119,MC4_intake_screen,control,제어함 (아래 개별),1,50.00×1.50×30.000,2250.0,,가공,cad/mc4v2/out/parts/MC4_intake_screen.step
+120,MC4_filter,control,제어함 (아래 개별),1,50.00×7.00×28.000,9800.0,,가공,cad/mc4v2/out/parts/MC4_filter.step

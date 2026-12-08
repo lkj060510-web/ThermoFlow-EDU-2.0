@@ -1,0 +1,56 @@
+﻿net,nodes,role,source
+A1,J2.1 U5.12,Motor coil A1,Claude 추가 (회로 해석)
+A2,J2.2 U5.13,Motor coil A2,Claude 추가 (회로 해석)
+AF+,J3.1 U6.7,PT100 4-wire lead AF+,Claude 추가 (회로 해석)
+AF-,J3.4 U6.10,PT100 4-wire lead AF-,Claude 추가 (회로 해석)
+AR+,J3.2 U6.8,PT100 4-wire lead AR+,Claude 추가 (회로 해석)
+AR-,J3.3 U6.9,PT100 4-wire lead AR-,Claude 추가 (회로 해석)
+B1,J2.3 U5.14,Motor coil B1,Claude 추가 (회로 해석)
+B2,J2.4 U5.15,Motor coil B2,Claude 추가 (회로 해석)
+BF+,J4.1 U7.7,PT100 4-wire lead BF+,Claude 추가 (회로 해석)
+BF-,J4.4 U7.10,PT100 4-wire lead BF-,Claude 추가 (회로 해석)
+BR+,J4.2 U7.8,PT100 4-wire lead BR+,Claude 추가 (회로 해석)
+BR-,J4.3 U7.9,PT100 4-wire lead BR-,Claude 추가 (회로 해석)
+BUS_FUSED,F1.2 U1.1,Input after F1,Claude 추가 (회로 해석)
+CH1_OK,K3.S12 PS1.2 S3.1,Flow permissive out to safety relay S12,Codex net_roles
+CH1_TEST,K3.S11 S1.11,Safety relay test pulse S11 -> E-stop ch1,Claude 추가 (회로 해석)
+CH2_OK,K3.S22 KT1.14,Temperature permissive out to safety relay S22,Codex net_roles
+CH2_TEST,K3.S21 S1.21,Safety relay test pulse S21 -> E-stop ch2,Claude 추가 (회로 해석)
+COIL1,K1.A1 K3.14,K3 output 14 -> K1 coil,Claude 추가 (회로 해석)
+COIL2,K2.A1 K3.24,K3 output 24 -> K2 coil,Claude 추가 (회로 해석)
+COOL_SCL,R6.2 U3.2 U9.1,Differential pressure sensor serial clock,Codex net_roles
+COOL_SDA,R5.2 U3.1 U9.4,Differential pressure sensor serial data,Codex net_roles
+DIR,U3.5 U5.4,Pico -> DRV8825 DIR,Claude 추가 (회로 해석)
+E1,PS1.3 S1.12,E-stop channel 1 output before flow permissive,Codex net_roles
+E2,KT1.11 S1.22,E-stop channel 2 output before temperature permissive,Codex net_roles
+FAN_TACH,J6.3 R4.2 U3.11,Cooling fan tachometer input,Codex net_roles
+GND,C1.2 C2.2 C3.2 D1.2 J1.2 J6.2 J8.2 K1.A2 K2.A2 K3.A2 KT1.A2 R3.2 U1.2 U2.2 U3.38 U4.2 U5.2 U5.7 U5.8 U6.2 U7.2 U8.2 U9.3,Common return,Claude 추가 (회로 해석)
+GUARD_LOOP,J8.1 R8.1,"Dry-contact field connection, prototype",Codex net_roles
+GUARD_SENSE,C3.1 R7.2 R8.2 U3.12,"Rev F GP9 monitoring input; 0 closed, 1 open/broken, stuck-low undetectable in this circuit; issue process inhibit",Codex net_roles
+HEATER_RETURN,H1.2 U4.3,Heater low side to MOSFET drain,Claude 추가 (회로 해석)
+HEAT_24,F3.2 H1.1,Heater feed from P24_SAFE via F3,Claude 추가 (회로 해석)
+HEAT_PWM,R3.1 U3.9 U4.1,Heater MOSFET command,Codex net_roles
+LED_PWM,U3.10 U8.3,Ring light dimming,Claude 추가 (회로 해석)
+MOTOR_24,C1.1 F4.2 U5.1,Driver VMOT from P24_SAFE via F4,Claude 추가 (회로 해석)
+MOTOR_FAULT,R2.2 U3.7 U5.6,"DRV8825 nFAULT (open drain, R2 pull-up)",Claude 추가 (회로 해석)
+MOTOR_NEN,R1.2 U3.6 U5.5,Active-low DRV8825 enable,Codex net_roles
+P24_ALWAYS,D1.1 F2.1 F5.1 K1.1L1 U1.3 U2.1,"Unswitched 24 V after protection (fan, coil supply, logic buck)",Claude 추가 (회로 해석)
+P24_COIL,F2.2 K3.13 K3.23 K3.A1 KT1.A1,Fused supply for safety relay / limiter coils,Claude 추가 (회로 해석)
+P24_FAN,F5.2 J6.1,Fused fan supply - stays on in fault (cooling continues),Claude 추가 (회로 해석)
+P24_SAFE,F3.1 F4.1 K2.2T1,Switched load rail after the two series contactors,Codex net_roles
+P3V3,C2.1 R1.1 R2.1 R4.1 R5.1 R6.1 R7.1 U3.36 U5.10 U5.11 U5.9 U6.1 U7.1 U9.2,3.3 V from Pico regulator,Claude 추가 (회로 해석)
+P5_LOGIC,U2.3 U3.39 U8.1,"5 V logic (Pico VSYS, LED driver)",Claude 추가 (회로 해석)
+RESET_NC1,K1.21 S3.2,Reset request loop into K1 mirror contact,Codex net_roles
+RESET_NC2,K1.22 K2.21,Series feedback between K1 and K2 mirror contacts,Codex net_roles
+RTD_CS0,U3.22 U6.6,MAX31865 #0 chip select,Claude 추가 (회로 해석)
+RTD_CS1,U3.26 U7.6,MAX31865 #1 chip select,Claude 추가 (회로 해석)
+SAFE_MID,K1.2T1 K2.1L1,Between K1 and K2 main contacts,Claude 추가 (회로 해석)
+SPI_MISO,U3.21 U6.5 U7.5,RTD SPI MISO,Claude 추가 (회로 해석)
+SPI_MOSI,U3.25 U6.4 U7.4,RTD SPI MOSI,Claude 추가 (회로 해석)
+SPI_SCK,U3.24 U6.3 U7.3,RTD SPI clock,Claude 추가 (회로 해석)
+START_FB,K2.22 K3.S34,Reset feedback loop into safety relay S34; this net is not an independent operational START input,Codex net_roles
+STEP,U3.4 U5.3,Pico -> DRV8825 STEP,Claude 추가 (회로 해석)
+TA,J7.1 KT1.A,Limiter PT100 lead A,Claude 추가 (회로 해석)
+TB1,J7.2 KT1.B+,Limiter PT100 lead B+,Claude 추가 (회로 해석)
+TB2,J7.3 KT1.B-,Limiter PT100 lead B-,Claude 추가 (회로 해석)
+VIN,F1.1 J1.1,24 V DC input (J1),Claude 추가 (회로 해석)

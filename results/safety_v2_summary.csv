@@ -1,0 +1,3 @@
+﻿version,old20_detected,old20_reason_match,old20_delay_match,new12_detected,auto_restart_any,multi_code_cases
+1.0,20,20,20,9,False,0
+2.0,20,20,20,11,False,6

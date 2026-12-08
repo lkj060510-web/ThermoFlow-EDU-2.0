@@ -1,12 +1,16 @@
-// JS 물리엔진 ↔ Python 솔버 동등성 검증용: JSON 으로 결과 출력
-import { HS2D, ThermalPlant, PI2, Syringe } from '../simulator/src/physics.mjs';
+// JS 물리엔진 ↔ Python 솔버 동등성 검증 (최종 모델): JSON 출력
+import { HS2D, MidtermPlant, LegacyPI, ModelFollowPI, Motion, codexCenters } from '../simulator/src/physics.mjs';
 const out = [];
-for (const [gap, array] of [[100, 'plain'], [200, 'plain'], [300, 'plain'], [200, 'inline'], [200, 'staggered']]) {
-  const g = { gap, array, d: 0.8, pitch: 2.0, L: 20, W: 20, margin: 1 };
-  const fl = new HS2D(g, { dx: 0.4, thetaSigma: 0 }); let t = 0, V = 1e9;
-  while (!fl.done) { const r = fl.step(45, V, 1e9, 10); t += r.dt; if (r.dt === 0) break; }
-  out.push({ kind: 'hs2d', gap, array, t_complete: t, void: fl.stats().voidPct });
+for (const [gap, array] of [[100, 'plain'], [200, 'plain'], [300, 'plain'], [200, 'inline'], [200, 'staggered'], [100, 'staggered']]) {
+  const g = { gap, array, d: 1.3, pitch: 3.5, L: 20, W: 20, margin: 1, hb: array === 'plain' ? null : 65, centers: array === 'plain' ? null : codexCenters(array) };
+  const fl = new HS2D(g, { dx: 0.4, thetaSigma: 0 }); let t = 0;
+  while (!fl.done) { const r = fl.step(45, 1e9, 1e9, 10); t += r.dt; if (r.dt === 0) break; }
+  out.push({ kind: 'hs2d', gap, array, t_complete: t });
 }
-const pl = new ThermalPlant(3); out.push({ kind: 'plant', P65: pl.steadyPower(65) });
-const s = new Syringe(false); let first = null; for (let i = 0; i < 30000; i++) { s.step(1.0, 0.01); if (first === null && s.Vout >= 0.05) first = i * 0.01; } out.push({ kind: 'syringe_v1_first', first });
+for (const [name, C] of [['1.0', LegacyPI], ['2.0', ModelFollowPI]]) {
+  const pl = new MidtermPlant(), c = new C(), T = [];
+  for (let s = 0; s <= 2200; s++) { const Ts = s < 1000 ? 45 : 65; const y = pl.T; T.push(y); pl.step(c.update(Ts, y, 1), 1); }
+  out.push({ kind: 'thermal', ctrl: name, T1100: T[1100], T1300: T[1300], T2199: T[2199] });
+}
+for (const v2 of [false, true]) { const m = new Motion(v2); m.run(1.0, 30); out.push({ kind: 'motion', v2, first: m.first }); }
 console.log(JSON.stringify(out));

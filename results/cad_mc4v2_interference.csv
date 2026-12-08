@@ -1,0 +1,4 @@
+﻿part_a,part_b,overlap_mm3,intended,note
+leadscrew,carriage,1005.31,True,예압 너트 나사 물림
+fluid_route,nozzle,0.683,True,튜브–노즐 연결
+MC2_shell,base_M4_388_181,38.485,True,제어함 바닥 체결 볼트

@@ -1,0 +1,169 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        60613
+   elements:        14114
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            8
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:          207
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:         2911
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:            2
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           27
+   terms in all sets:        68032
+
+   materials:            3
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            3
+   data points in all amplitudes:            3
+   print requests:            6
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned off
+
+ *WARNING reading *STATIC:
+          the minimum increment    0.0000000000000000     
+          is smaller then 1.e-6 times the 
+          step time;
+          the minimum increment is changed
+          to    9.9999999999999995E-007
+          which is the minimum of the initial
+          increment time and 1.e-6 times the step time
+
+ *WARNING in modaldynamics: parameter not recognized:
+          TOTALS=NO
+ *WARNING reading *NODE PRINT. Card image:
+          *NODEPRINT,NSET=SUB_TOP,TOTALS=NO
+
+ Static analysis was selected
+
+ *WARNING in gentiedmpc:
+          DOF            2  of node         9874  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         9998  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10122  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10246  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10370  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10494  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10618  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10742  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10866  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            1  of node        10990  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10990  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         9871  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         9995  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10119  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10243  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10367  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10491  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10615  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10739  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10863  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            1  of node        10987  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node        10987  is not active;
+          no tied constraint is generated
+ *INFO in gentiedmpc:
+       failed nodes are stored in file
+       g200_T65_h0.444_bonded_WarnNodeMissTiedContact.nam
+       This file can be loaded into
+       an active cgx-session by typing
+       read g200_T65_h0.444_bonded_WarnNodeMissTiedContact.nam inp
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 177090
+ number of nonzero lower triangular matrix elements
+ 5342854
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 8.069086
+________________________________________

@@ -1,0 +1,151 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        18854
+   elements:         4254
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            8
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:           90
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:         1338
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:            2
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           27
+   terms in all sets:        23977
+
+   materials:            3
+   constants per material and temperature:            2
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            3
+   data points in all amplitudes:            3
+   print requests:            6
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned off
+
+ *WARNING reading *STATIC:
+          the minimum increment    0.0000000000000000     
+          is smaller then 1.e-6 times the 
+          step time;
+          the minimum increment is changed
+          to    9.9999999999999995E-007
+          which is the minimum of the initial
+          increment time and 1.e-6 times the step time
+
+ *WARNING in modaldynamics: parameter not recognized:
+          TOTALS=NO
+ *WARNING reading *NODE PRINT. Card image:
+          *NODEPRINT,NSET=SUB_TOP,TOTALS=NO
+
+ Static analysis was selected
+
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3475  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3535  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3595  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3655  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3715  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3775  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            1  of node         3835  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3835  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3473  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3533  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3593  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3653  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3713  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3773  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            1  of node         3833  is not active;
+          no tied constraint is generated
+ *WARNING in gentiedmpc:
+          DOF            2  of node         3833  is not active;
+          no tied constraint is generated
+ *INFO in gentiedmpc:
+       failed nodes are stored in file
+       g100_T45_h0.667_bonded_WarnNodeMissTiedContact.nam
+       This file can be loaded into
+       an active cgx-session by typing
+       read g100_T45_h0.667_bonded_WarnNodeMissTiedContact.nam inp
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 54400
+ number of nonzero lower triangular matrix elements
+ 1616237
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 1.614063
+________________________________________

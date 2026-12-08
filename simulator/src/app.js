@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { HS2D, ThermalPlant, PIBaseline, PI2, Syringe, Supervisor, FAULTS, viscosity, bumpCenters } from './physics.js';
+import { HS2D, MidtermPlant, LegacyPI, ModelFollowPI, Motion, Supervisor, FAULTS, viscosity, bumpCenters, codexCenters } from './physics.js';
 
 const D = window.TF_DATA || {};
 const $ = (id) => document.getElementById(id);
@@ -15,17 +15,18 @@ function cond() {
 }
 function newSim() {
   const c = cond();
-  const g = { gap: c.gap, array: c.array, d: c.d, pitch: c.pitch, L: 20, W: 20, margin: 1 };
-  if (g.array !== 'plain' && g.d >= 0.95 * g.pitch) { alert('범프 직경은 피치의 0.95배보다 작아야 합니다.'); g.d = 0.8; g.pitch = 2.0; }
-  const plant = new ThermalPlant(c.mica);
-  const ctrl = c.v2 ? new PI2() : new PIBaseline();
-  S = { c, g, plant, ctrl, flow: new HS2D(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Syringe(c.v2), sup: new Supervisor(c.v2),
+  const g = { gap: c.gap, array: c.array, d: c.d, pitch: c.pitch, L: 20, W: 20, margin: 1, hb: c.array === 'plain' ? null : 65 };
+  if (g.array !== 'plain' && g.d >= 0.95 * g.pitch) { alert('범프 직경은 피치의 0.95배보다 작아야 합니다.'); g.d = 1.3; g.pitch = 3.5; }
+  if (g.array !== 'plain' && Math.abs(g.d - 1.3) < 1e-6 && Math.abs(g.pitch - 3.5) < 1e-6) g.centers = codexCenters(g.array);   // CAD 설계 그대로
+  const plant = new MidtermPlant();
+  const ctrl = c.v2 ? new ModelFollowPI() : new LegacyPI();
+  S = { c, g, plant, ctrl, flow: new HS2D(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2), sup: new Supervisor(c.v2),
     t: 0, V: c.V0, P: 0, Qsup: 0, Qcmd: c.Q, hist: { t: [], T: [], Tset: [], P: [], x: [], xpred: [], xmeas: [], V: [], Qs: [], Qc: [] },
     in: { estop: false, reset: false, start: false, lid: false, power: true }, faults: {}, xmeas: 0, visionLost: 0, stalled: 0, lastX: 0, lastXt: 0,
     dispStart: null, fillDone: false, tFill: null, logN: 0, csv: [] };
   S.sup.log = []; $('log').textContent = '';
   logMsg(`조건 적용: 간극 ${c.gap} µm, ${c.array}${c.array !== 'plain' ? ` d${c.d} p${c.pitch}` : ''}, ${c.Tset} °C, ${c.Q} µL/min, 저장량 ${c.V0} µL, 마이카 ${c.mica} mm, 로직 ${c.v2 ? '2.0' : '1.0'}`);
-  logMsg(`2D 격자 ${S.flow.nx}×${S.flow.ny} (0.4 mm), 범프 ${bumpCenters(g).length}개`);
+  logMsg(`2D 격자 ${S.flow.nx}×${S.flow.ny} (0.4 mm), 범프 ${bumpCenters(g).length}개${g.hb ? ` (높이 ${g.hb} µm 부분 범프 → 국부 간극 ${c.gap - g.hb} µm)` : ''}, 제어기 ${ctrl.name}`);
   drawCell(); updateBumps3D();
 }
 function logMsg(m) { const el = $('log'); el.textContent += `[${S ? S.t.toFixed(1) : '0.0'} s] ${m}\n`; el.scrollTop = 1e9; }
@@ -147,29 +148,29 @@ function onClick3D(ev) {
 function setupFillOverlay() {
   const cv = document.createElement('canvas'); cv.width = cv.height = 200; fillTex = new THREE.CanvasTexture(cv); fillTex.colorSpace = THREE.SRGBColorSpace;
   fillMesh = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ map: fillTex, transparent: true }));
-  const z = D.cad.ztop - 4.0 - 0.1; fillMesh.position.set(D.cad.cell_x, D.cad.cell_y, z + 0.06); root.add(fillMesh); fillMesh.renderOrder = 2;
+  const z = D.cad.ztop - 4.0 - 0.1; fillMesh.position.set(D.cad.cell_x, D.cad.cell_y, z + 0.06); fillMesh.rotation.z = Math.PI / 2; fillMesh.scale.y = -1; root.add(fillMesh); fillMesh.renderOrder = 2;   // 유동 방향 = CAD +Y
   bumpGroup = new THREE.Group(); root.add(bumpGroup);
 }
 function updateBumps3D() {
-  if (!bumpGroup || !S) return; bumpGroup.clear(); if (parts3D['bump_array']) parts3D['bump_array'].visible = false;
-  const z = D.cad.ztop - 4.0 - S.g.gap / 1000, h = S.g.gap / 1000, geo = new THREE.CylinderGeometry(S.g.d / 2, S.g.d / 2, h * 6, 20), mat = new THREE.MeshStandardMaterial({ color: 0xc98a3a, metalness: 0.6, roughness: 0.4 });
-  for (const [x, y] of bumpCenters(S.g)) { const m = new THREE.Mesh(geo, mat); m.rotation.x = Math.PI / 2; m.position.set(D.cad.cell_x - 10 + x, D.cad.cell_y - 10 + y, z + h * 3); bumpGroup.add(m); }
+  if (!bumpGroup || !S) return; bumpGroup.clear(); Object.keys(parts3D).filter((k) => k.startsWith('bump_')).forEach((k) => { parts3D[k].visible = false; });
+  const z = D.cad.ztop - 4.0 - S.g.gap / 1000, h = (S.g.hb || 0) / 1000, geo = new THREE.CylinderGeometry(S.g.d / 2, S.g.d / 2, h * 6, 20), mat = new THREE.MeshStandardMaterial({ color: 0xc98a3a, metalness: 0.6, roughness: 0.4 });
+  for (const [x, y] of bumpCenters(S.g)) { const m = new THREE.Mesh(geo, mat); m.rotation.x = Math.PI / 2; m.position.set(D.cad.cell_x - 10 + y, D.cad.cell_y - 10 + x, z + h * 3); bumpGroup.add(m); }   // 높이 ×6 확대 표시
 }
 function update3D() {
   if (!S) return;
   const ex = +$('explode').value;
-  const stack = ['cassette_tray', 'mica_insulator', 'heater_pad', 'al_spreader', 'glass_bottom', 'spacer_L', 'spacer_R', 'bump_array', 'quartz_top', 'open_reservoir', 'clamp_front', 'clamp_back', 'needle_tube_v'];
+  const stack = ['thermal_isolator', 'heater', 'spreader', 'substrate', 'spacer', 'quartz', 'reservoir', 'pad_L', 'pad_R', 'clamp_L', 'clamp_R', 'nozzle'];
   stack.forEach((k, i) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.z += ex * (i + 1) * 14; } }); // 부품 그룹 로컬 Z = 월드 Z (상위 노드 회전이 상쇄됨, 실측 확인)
   if (fillMesh) fillMesh.position.z = D.cad.ztop - 4.04 + ex * 8 * 14 / 1;
   if (bumpGroup) bumpGroup.position.z = ex * 8 * 14;
-  ['camera_body', 'camera_lens', 'ring_light'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.z += ex * 90; } });
+  ['camera', 'lens', 'ring_light'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.z += ex * 90; } });
   // 시린지 플런저·캐리지 이동 (가시화 배율 ×20)
   const dx = Math.min(30, S.syr.xp * 20);
-  ['plunger_rod', 'carriage_preload_nut'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.x += dx; } });
+  ['plunger', 'carriage'].forEach((k) => { const p = parts3D[k]; if (p) { p.position.copy(partBase[k]); p.position.x += dx; } });
   // 히터 온도 색
-  const hp = parts3D['heater_pad']; if (hp) { const c = Math.min(1, Math.max(0, (S.plant.Th - 25) / 50)); hp.traverse((m) => { if (m.isMesh) m.material.emissive.setRGB(c * 0.9, c * 0.25, 0); }); }
-  const es = parts3D['estop_button']; if (es) es.traverse((m) => { if (m.isMesh) m.material.emissive.setHex(S.in.estop ? 0xff2200 : 0); });
-  const xr = $('xray').checked; ['frame', 'control_box', 'stage'].forEach((k) => parts3D[k]?.traverse((m) => { if (m.isMesh) { m.material.transparent = xr || m.material.opacity < 1; m.material.opacity = xr ? 0.25 : 1; } }));
+  const hp = parts3D['heater']; if (hp) { const c = Math.min(1, Math.max(0, (S.plant.Th - 25) / 50)); hp.traverse((m) => { if (m.isMesh) m.material.emissive.setRGB(c * 0.9, c * 0.25, 0); }); }
+  const es = parts3D['MC2_estop_head']; if (es) es.traverse((m) => { if (m.isMesh) m.material.emissive.setHex(S.in.estop ? 0xff2200 : 0); });
+  const xr = $('xray').checked; Object.keys(parts3D).filter((k) => /^(post_|top_|guard|MC2_shell|MC2_cover|base$)/.test(k)).forEach((k) => { const base = /^guard/.test(k) ? 0.18 : 1; /* 가드는 투명 PC 판 */ parts3D[k]?.traverse((m) => { if (m.isMesh) { const op = xr ? Math.min(base, 0.25) : base; m.material.transparent = op < 1; m.material.depthWrite = op >= 1; m.material.opacity = op; } }); });
   if (fillTex) { const c2 = fillTex.image.getContext('2d'); c2.clearRect(0, 0, 200, 200); paintFill(c2, 200, true); fillTex.needsUpdate = true; }
   renderer.render(scene, camera);
 }

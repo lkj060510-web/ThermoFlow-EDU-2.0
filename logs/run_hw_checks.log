@@ -1,0 +1,16 @@
+[    0.00s] # run_hw_checks.log | python 3.13.18 | 2026-12-08 18:12:36
+[    0.00s] {'case': '최저 1 µL/min', 'Q_uLmin': 1, 'plunger_mm_s': 0.00096, 'motor_rpm': 0.0288, 'microsteps_per_s': 1.54, 'T_avail_Nm': 0.2828, 'T_req_codex_Nm': 0.0786, 'SF_codex': 3.6, 'T_fric_Nm': 0.0173, 'SF_fric': 16.3}
+[    0.00s] {'case': '기준 25 µL/min', 'Q_uLmin': 25, 'plunger_mm_s': 0.02402, 'motor_rpm': 0.7205, 'microsteps_per_s': 38.43, 'T_avail_Nm': 0.2828, 'T_req_codex_Nm': 0.0786, 'SF_codex': 3.6, 'T_fric_Nm': 0.0173, 'SF_fric': 16.3}
+[    0.00s] {'case': '프라이밍 100 µL/min', 'Q_uLmin': 100, 'plunger_mm_s': 0.09606, 'motor_rpm': 2.8819, 'microsteps_per_s': 153.7, 'T_avail_Nm': 0.2828, 'T_req_codex_Nm': 0.0786, 'SF_codex': 3.6, 'T_fric_Nm': 0.0173, 'SF_fric': 16.3}
+[    0.00s] SF≥2 유지 최대 속도 ≈ 427 rpm (가정 모델) — 운전 최대 2.8819 rpm 의 148 배
+[    0.00s] {'ambient_C': 35.0, 'load_W': 17.0, 'fan_case': 'clean', 'flow_L_s': 6.87, 'exhaust_codex_C': 37.53, 'exhaust_energy_balance_C': 37.12, 'diff_C': -0.41, 'max_codex_C': 40.48}
+[    0.00s] {'ambient_C': 35.0, 'load_W': 17.0, 'fan_case': 'loaded', 'flow_L_s': 5.24, 'exhaust_codex_C': 38.26, 'exhaust_energy_balance_C': 37.78, 'diff_C': -0.48, 'max_codex_C': 42.14}
+[    0.00s] {'ambient_C': 35.0, 'load_W': 17.0, 'fan_case': 'restrictive', 'flow_L_s': 3.97, 'exhaust_codex_C': 39.2, 'exhaust_energy_balance_C': 38.67, 'diff_C': -0.54, 'max_codex_C': 44.37}
+[    0.00s] {'ambient_C': 35.0, 'load_W': 22.0, 'fan_case': 'clean', 'flow_L_s': 6.87, 'exhaust_codex_C': 38.11, 'exhaust_energy_balance_C': 37.74, 'diff_C': -0.37, 'max_codex_C': 41.07}
+[    0.00s] {'ambient_C': 35.0, 'load_W': 22.0, 'fan_case': 'loaded', 'flow_L_s': 5.24, 'exhaust_codex_C': 39.0, 'exhaust_energy_balance_C': 38.6, 'diff_C': -0.41, 'max_codex_C': 42.91}
+[    0.00s] {'ambient_C': 35.0, 'load_W': 22.0, 'fan_case': 'restrictive', 'flow_L_s': 3.97, 'exhaust_codex_C': 40.16, 'exhaust_energy_balance_C': 39.74, 'diff_C': -0.42, 'max_codex_C': 45.36}
+[    0.00s] 팬 정지 {'ambient_C': 25, 'load_W': 17, 'wall_area_m2': 0.1028, 'steady_inside_fanfail_C': 40.3, 'tau_s': 1975, 't_to_50C_s': '도달 안 함'}
+[    0.00s] 팬 정지 {'ambient_C': 25, 'load_W': 22, 'wall_area_m2': 0.1028, 'steady_inside_fanfail_C': 44.5, 'tau_s': 1953, 't_to_50C_s': '도달 안 함'}
+[    0.00s] 팬 정지 {'ambient_C': 35, 'load_W': 17, 'wall_area_m2': 0.1028, 'steady_inside_fanfail_C': 49.5, 'tau_s': 1877, 't_to_50C_s': '도달 안 함'}
+[    0.00s] 팬 정지 {'ambient_C': 35, 'load_W': 22, 'wall_area_m2': 0.1028, 'steady_inside_fanfail_C': 53.6, 'tau_s': 1856, 't_to_50C_s': 2185}
+[    0.39s] done

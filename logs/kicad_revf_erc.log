@@ -1,0 +1,24 @@
+{'rule': 'E1 단일 노드 넷', 'result': 'PASS', 'detail': '55개 넷 중 단일 노드 []'}
+{'rule': 'E2 Codex io_map_rev_f 와 KiCad 넷리스트 일치', 'result': 'PASS', 'detail': '넷 55개 비교, 불일치 []'}
+{'rule': 'E3 연결 안 된 핀', 'result': 'PASS', 'detail': '핀 165개, 미연결 []'}
+{'rule': 'E4 전원 출력 충돌', 'result': 'PASS', 'detail': "전원 출력 ['J1.1', 'U1.3', 'U2.3', 'U3.36'], 충돌 넷 []"}
+{'rule': 'E5 Pico 핀 이중 할당', 'result': 'PASS', 'detail': 'Pico 사용 핀 18개, 중복 {}'}
+{'rule': 'S1 P24_SAFE 는 K1·K2 직렬로만 도달', 'result': 'PASS', 'detail': 'K1 개방 시 / K2 개방 시 P24_SAFE 도달 불가 확인'}
+{'rule': 'S2 히터·모터 전원은 안전 레일 뒤', 'result': 'PASS', 'detail': 'K1 또는 K2 개방 시 HEAT_24, MOTOR_24 모두 무전압'}
+{'rule': 'S3 냉각 팬은 차단 중에도 유지', 'result': 'PASS', 'detail': 'K1·K2·K3 모두 개방에서도 P24_FAN 도달'}
+{'rule': 'S4 K1/K2 코일은 안전릴레이 출력으로만', 'result': 'PASS', 'detail': 'K3 출력(13–14, 23–24) 개방 시 코일 무전압'}
+{'rule': 'S5 비상정지 2채널 분리', 'result': 'PASS', 'detail': "CH1 경로 ['CH1_OK', 'CH1_TEST', 'E1'] / CH2 경로 ['CH2_OK', 'CH2_TEST', 'E2'], 공통 넷 []"}
+{'rule': 'S6 리셋 루프가 K1·K2 미러접점 경유 (EDM)', 'result': 'PASS', 'detail': 'K1 또는 K2 미러접점이 열리면(접점 용착 등) START_FB 루프 끊김 → 리셋 거부'}
+{'rule': 'S7a 히터 PWM 리셋 기본값 OFF (풀다운)', 'result': 'PASS', 'detail': 'R3 HEAT_PWM–GND'}
+{'rule': 'S7b 모터 비활성 기본값 (nEN 풀업)', 'result': 'PASS', 'detail': 'R1 MOTOR_NEN–P3V3 → Pico 리셋 중 드라이버 비활성'}
+{'rule': 'S7c DRV8825 nFAULT 풀업', 'result': 'PASS', 'detail': 'R2'}
+{'rule': 'S8a 가드 입력 풀업 + 직렬저항 + RC 필터', 'result': 'PASS', 'detail': 'R7 풀업, R8 직렬, C3 필터'}
+{'rule': 'S8b 가드 지락(GND 단락) 검출', 'result': 'WARN', 'detail': 'GUARD_SENSE 지락 = 닫힘과 같은 0 V → 검출 불가. GP9 는 감시 전용(안전 등급 아님). Rev G 권고: 가드를 PNOZ 3채널(또는 별도 안전 스위치 2채널)로'}
+ERC Rev F: 넷 55, 핀 165, 부품 41 → 오류 0, 경고 1
+mutation {'mutation': '히터 퓨즈 F3 를 상시 전원에 연결', 'expected_fail': 'S2', 'flagged': True, 'correct': True}
+mutation {'mutation': 'K2 주접점 점퍼 (SAFE_MID–P24_SAFE 합침)', 'expected_fail': 'S1', 'flagged': True, 'correct': True}
+mutation {'mutation': '팬 퓨즈 F5 를 안전 레일에', 'expected_fail': 'S3', 'flagged': True, 'correct': True}
+mutation {'mutation': 'E-stop 채널 교차 배선 (KT1.11 을 E1 에)', 'expected_fail': 'S5', 'flagged': True, 'correct': True}
+mutation {'mutation': 'K1 미러접점 점퍼 (RESET_NC1–RESET_NC2 합침)', 'expected_fail': 'S6', 'flagged': True, 'correct': True}
+mutation {'mutation': '정상 회로 (대조군: 검출되면 안 됨)', 'expected_fail': '없음', 'flagged': False, 'correct': True}
+돌연변이 시험: 올바른 판정 6/6 (결함 5개 + 대조군 1개)

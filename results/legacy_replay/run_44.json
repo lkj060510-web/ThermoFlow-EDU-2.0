@@ -1,0 +1,8 @@
+{
+  "count": 44,
+  "matched": 44,
+  "source_sha256": "f2d4d236944cb97ecd7983cb1432db37805641ca99bb0431ba68d0e6ec75e4ff",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "opencv": "5.1.0"
+}

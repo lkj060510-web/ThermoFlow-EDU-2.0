@@ -70,6 +70,11 @@ class CellGeometry:
             return a / self.pitch_mm ** 2
         return a / (self.pitch_mm ** 2 * math.sqrt(3) / 2)
 
+    def volume_fraction(self) -> float:
+        """간극 체적 중 범프가 차지하는 분율 (부분 높이 범프면 φ·h_b/h)."""
+        phi = self.solid_fraction()
+        return phi * (self.bump_h_um / self.gap_um) if self.bump_h_um is not None else phi
+
     def number_density(self) -> float:
         """범프 수밀도 [1/m^2]."""
         if self.array == "plain":
@@ -93,7 +98,8 @@ class CellGeometry:
     def label(self) -> str:
         if self.array == "plain":
             return f"G{int(self.gap_um)}-plain"
-        return f"G{int(self.gap_um)}-{self.array}-d{self.bump_d_mm:g}-p{self.pitch_mm:g}"
+        hb = f"-h{self.bump_h_um:g}" if self.bump_h_um is not None else ""
+        return f"G{int(self.gap_um)}-{self.array}-d{self.bump_d_mm:g}-p{self.pitch_mm:g}{hb}"
 
 def standard_cells() -> list[CellGeometry]:
     """F02: 3간극 × 3배열 = 9종 표준 셀."""
