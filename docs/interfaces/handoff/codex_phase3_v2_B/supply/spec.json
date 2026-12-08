@@ -1,0 +1,15 @@
+{
+  "syringe_id_mm": 4.7,
+  "lead_mm_per_rev": 2,
+  "microstep_travel_mm": 0.000625,
+  "nominal_motor_steps_per_rev_assumption": 200,
+  "microsteps_per_full_step": 16,
+  "stiffness_N_per_mm": 600,
+  "backlash_mm": 0.01,
+  "static_friction_base_N": 16,
+  "pressure_load_model_N_per_mm2": 0.02,
+  "static_minus_kinetic_N": 0.5,
+  "lead_efficiency_assumption": 0.3,
+  "torque_screen_Nm": 0.07860337268410976,
+  "provenance": "Retained Motion model with the integrated baseline settings; vendor torque-speed curve not identified or measured"
+}

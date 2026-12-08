@@ -1,0 +1,8 @@
+{
+  "electronics/guard_result.json": "22f4c324d1f7f5493daae958232955495f3641af3667177433bf067c1c551503",
+  "electronics/io_map_rev_f.json": "f913b8cb2b8324655b07c352e75fa45af2149c68e7a4b4ccb0fa0d2a8aa709dc",
+  "electronics/net_roles.json": "a871317cda98b624d58f99b2bb8f0607c1c9616aa64a4c8544b66d2403ab3ea2",
+  "geometry.json": "e5de0b5080e504ae688de8c61367eaa40ff0c500b5de077d26ad1876114c9675",
+  "supply/spec.json": "e743cef2cab465ba792d1c93edeb2df1be724bc0cb97ce32699a26d5ba41760e",
+  "vision/camera_and_markers.json": "3414f16002361541d0de8f615d338b85812d6471fc4de46630b227487fd5b74e"
+}

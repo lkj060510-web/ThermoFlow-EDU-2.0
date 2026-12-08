@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "assembly_part_ids": [
+    "base",
+    "post_0_0",
+    "post_0_330",
+    "top_side_0",
+    "post_400_0",
+    "post_400_330",
+    "top_side_400",
+    "top_beam_0",
+    "top_beam_330",
+    "top_beam_212",
+    "camera_drop",
+    "camera_arm",
+    "camera",
+    "lens",
+    "ring_light",
+    "ring_hanger_172",
+    "ring_hanger_224",
+    "guard_left",
+    "guard_right",
+    "guard_rear",
+    "guard_front_removable",
+    "drip_tray",
+    "thermal_isolator",
+    "heater",
+    "spreader",
+    "substrate",
+    "PT100_left",
+    "PT100_right",
+    "spacer",
+    "quartz",
+    "pad_L",
+    "clamp_L",
+    "clamp_support_L",
+    "clamp_tab_L",
+    "pad_R",
+    "clamp_R",
+    "clamp_support_R",
+    "clamp_tab_R",
+    "reservoir",
+    "vent_lip",
+    "nozzle",
+    "pump_mount",
+    "pump_upright",
+    "stepper",
+    "coupling",
+    "leadscrew",
+    "guide_87",
+    "guide_137",
+    "carriage",
+    "syringe_holder",
+    "syringe_barrel",
+    "plunger",
+    "fluid_route",
+    "MC2_shell",
+    "MC2_cover",
+    "MC2_estop_head",
+    "MC2_estop_block",
+    "MC2_DIN35",
+    "PNOZ_s4_750104",
+    "LC1D09BD_K1",
+    "LC1D09BD_K2",
+    "DDR15L5",
+    "Pico",
+    "DRV8825",
+    "RTD_boards",
+    "fuses_terminal_PWM",
+    "M16_gland_283",
+    "M16_gland_305",
+    "base_M4_252_181",
+    "base_M4_388_181",
+    "base_M4_252_315",
+    "base_M4_388_315",
+    "rail_M4_260",
+    "rail_M4_380",
+    "cover_tab_268_17",
+    "cover_M3_268_17",
+    "cover_tab_268_226",
+    "cover_M3_268_226",
+    "cover_tab_373_17",
+    "cover_M3_373_17",
+    "cover_tab_373_226",
+    "cover_M3_373_226",
+    "drip_hood_44",
+    "drip_hood_205",
+    "duct_232",
+    "duct_258",
+    "MC4_Delta_fan",
+    "MC4_exhaust_cassette",
+    "MC4_exhaust_guard",
+    "MC4_rear_gasket",
+    "MC4_filter",
+    "MC4_intake_screen",
+    "MC4_intake_hood",
+    "KSM_0608_06_87",
+    "KSM_0608_06_137",
+    "bump_0_0",
+    "bump_0_1",
+    "bump_0_2",
+    "bump_0_3",
+    "bump_0_4",
+    "bump_1_0",
+    "bump_1_1",
+    "bump_1_2",
+    "bump_1_3",
+    "bump_1_4",
+    "bump_2_0",
+    "bump_2_1",
+    "bump_2_2",
+    "bump_2_3",
+    "bump_2_4",
+    "bump_3_0",
+    "bump_3_1",
+    "bump_3_2",
+    "bump_3_3",
+    "bump_3_4",
+    "bump_4_0",
+    "bump_4_1",
+    "bump_4_2",
+    "bump_4_3",
+    "bump_4_4"
+  ],
+  "configurations": [
+    {
+      "config_id": "g100_plain",
+      "gap_um": 100,
+      "pattern": "plain",
+      "pitch_mm": null,
+      "bump_diameter_mm": null,
+      "bump_height_mm": null,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "4bd5af50f90d87d5bcf82756603a18decf6f302a632be7476871c4e62a851eff",
+      "cell_step": "cells/g100_plain.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip"
+      ],
+      "bumps_mm": []
+    },
+    {
+      "config_id": "g100_inline",
+      "gap_um": 100,
+      "pattern": "inline",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "4bd5af50f90d87d5bcf82756603a18decf6f302a632be7476871c4e62a851eff",
+      "cell_step": "cells/g100_inline.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          192.0,
+          165.5
+        ],
+        [
+          195.5,
+          165.5
+        ],
+        [
+          199.0,
+          165.5
+        ],
+        [
+          202.5,
+          165.5
+        ],
+        [
+          206.0,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          192.0,
+          172.5
+        ],
+        [
+          195.5,
+          172.5
+        ],
+        [
+          199.0,
+          172.5
+        ],
+        [
+          202.5,
+          172.5
+        ],
+        [
+          206.0,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "config_id": "g100_staggered",
+      "gap_um": 100,
+      "pattern": "staggered",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "4bd5af50f90d87d5bcf82756603a18decf6f302a632be7476871c4e62a851eff",
+      "cell_step": "cells/g100_staggered.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          193.75,
+          165.5
+        ],
+        [
+          197.25,
+          165.5
+        ],
+        [
+          200.75,
+          165.5
+        ],
+        [
+          204.25,
+          165.5
+        ],
+        [
+          207.75,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          193.75,
+          172.5
+        ],
+        [
+          197.25,
+          172.5
+        ],
+        [
+          200.75,
+          172.5
+        ],
+        [
+          204.25,
+          172.5
+        ],
+        [
+          207.75,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "config_id": "g200_plain",
+      "gap_um": 200,
+      "pattern": "plain",
+      "pitch_mm": null,
+      "bump_diameter_mm": null,
+      "bump_height_mm": null,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "833b4b939f9dc5568ad86fd56069f3e207c84a9ffd5101c3755d494052105c33",
+      "cell_step": "cells/g200_plain.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip"
+      ],
+      "bumps_mm": []
+    },
+    {
+      "config_id": "g200_inline",
+      "gap_um": 200,
+      "pattern": "inline",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "833b4b939f9dc5568ad86fd56069f3e207c84a9ffd5101c3755d494052105c33",
+      "cell_step": "cells/g200_inline.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          192.0,
+          165.5
+        ],
+        [
+          195.5,
+          165.5
+        ],
+        [
+          199.0,
+          165.5
+        ],
+        [
+          202.5,
+          165.5
+        ],
+        [
+          206.0,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          192.0,
+          172.5
+        ],
+        [
+          195.5,
+          172.5
+        ],
+        [
+          199.0,
+          172.5
+        ],
+        [
+          202.5,
+          172.5
+        ],
+        [
+          206.0,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "config_id": "g200_staggered",
+      "gap_um": 200,
+      "pattern": "staggered",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "833b4b939f9dc5568ad86fd56069f3e207c84a9ffd5101c3755d494052105c33",
+      "cell_step": "cells/g200_staggered.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          193.75,
+          165.5
+        ],
+        [
+          197.25,
+          165.5
+        ],
+        [
+          200.75,
+          165.5
+        ],
+        [
+          204.25,
+          165.5
+        ],
+        [
+          207.75,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          193.75,
+          172.5
+        ],
+        [
+          197.25,
+          172.5
+        ],
+        [
+          200.75,
+          172.5
+        ],
+        [
+          204.25,
+          172.5
+        ],
+        [
+          207.75,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "config_id": "g300_plain",
+      "gap_um": 300,
+      "pattern": "plain",
+      "pitch_mm": null,
+      "bump_diameter_mm": null,
+      "bump_height_mm": null,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "c17c95a7152270e71eee99dc712e55f879f7db121626b276e27fc8e2f3b480fc",
+      "cell_step": "cells/g300_plain.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip"
+      ],
+      "bumps_mm": []
+    },
+    {
+      "config_id": "g300_inline",
+      "gap_um": 300,
+      "pattern": "inline",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "c17c95a7152270e71eee99dc712e55f879f7db121626b276e27fc8e2f3b480fc",
+      "cell_step": "cells/g300_inline.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          192.0,
+          165.5
+        ],
+        [
+          195.5,
+          165.5
+        ],
+        [
+          199.0,
+          165.5
+        ],
+        [
+          202.5,
+          165.5
+        ],
+        [
+          206.0,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          192.0,
+          172.5
+        ],
+        [
+          195.5,
+          172.5
+        ],
+        [
+          199.0,
+          172.5
+        ],
+        [
+          202.5,
+          172.5
+        ],
+        [
+          206.0,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "config_id": "g300_staggered",
+      "gap_um": 300,
+      "pattern": "staggered",
+      "pitch_mm": 3.5,
+      "bump_diameter_mm": 1.3,
+      "bump_height_mm": 0.065,
+      "inlet_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "outlet_mm": [
+        200,
+        180,
+        22.0
+      ],
+      "roi_mm": [
+        190,
+        160,
+        210,
+        180
+      ],
+      "world_origin_mm": [
+        200,
+        160,
+        22.0
+      ],
+      "flow_axis": "+Y",
+      "source_sha256": "c17c95a7152270e71eee99dc712e55f879f7db121626b276e27fc8e2f3b480fc",
+      "cell_step": "cells/g300_staggered.step",
+      "part_ids": [
+        "substrate",
+        "spacer",
+        "quartz",
+        "reservoir",
+        "vent_lip",
+        "bump_0_0",
+        "bump_0_1",
+        "bump_0_2",
+        "bump_0_3",
+        "bump_0_4",
+        "bump_1_0",
+        "bump_1_1",
+        "bump_1_2",
+        "bump_1_3",
+        "bump_1_4",
+        "bump_2_0",
+        "bump_2_1",
+        "bump_2_2",
+        "bump_2_3",
+        "bump_2_4",
+        "bump_3_0",
+        "bump_3_1",
+        "bump_3_2",
+        "bump_3_3",
+        "bump_3_4",
+        "bump_4_0",
+        "bump_4_1",
+        "bump_4_2",
+        "bump_4_3",
+        "bump_4_4"
+      ],
+      "bumps_mm": [
+        [
+          192.0,
+          162.0
+        ],
+        [
+          195.5,
+          162.0
+        ],
+        [
+          199.0,
+          162.0
+        ],
+        [
+          202.5,
+          162.0
+        ],
+        [
+          206.0,
+          162.0
+        ],
+        [
+          193.75,
+          165.5
+        ],
+        [
+          197.25,
+          165.5
+        ],
+        [
+          200.75,
+          165.5
+        ],
+        [
+          204.25,
+          165.5
+        ],
+        [
+          207.75,
+          165.5
+        ],
+        [
+          192.0,
+          169.0
+        ],
+        [
+          195.5,
+          169.0
+        ],
+        [
+          199.0,
+          169.0
+        ],
+        [
+          202.5,
+          169.0
+        ],
+        [
+          206.0,
+          169.0
+        ],
+        [
+          193.75,
+          172.5
+        ],
+        [
+          197.25,
+          172.5
+        ],
+        [
+          200.75,
+          172.5
+        ],
+        [
+          204.25,
+          172.5
+        ],
+        [
+          207.75,
+          172.5
+        ],
+        [
+          192.0,
+          176.0
+        ],
+        [
+          195.5,
+          176.0
+        ],
+        [
+          199.0,
+          176.0
+        ],
+        [
+          202.5,
+          176.0
+        ],
+        [
+          206.0,
+          176.0
+        ]
+      ]
+    }
+  ],
+  "main_assembly": "ThermoFlow_EDU2_g200_inline.step",
+  "status": "MC4-based parametric array integration; module fabrication and service paths pending"
+}

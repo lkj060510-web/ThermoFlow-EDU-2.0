@@ -1,0 +1,1 @@
+Install baseline/requirements-core.txt. Run from the extracted directory: python baseline/replay.py baseline --representative (or omit --representative for all 44).
