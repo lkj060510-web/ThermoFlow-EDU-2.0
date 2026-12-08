@@ -1,0 +1,31 @@
+[    0.00s] # run_24cond_midterm_repro.log | python 3.13.18 | 2026-12-08 15:31:57
+[    0.58s] {'V_min_uL': 5, 'window_s': 300, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    0.78s] {'V_min_uL': 5, 'window_s': 600, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    1.04s] {'V_min_uL': 5, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    1.47s] {'V_min_uL': 5, 'window_s': 1200, 'completed': 22, 'incomplete': 2, 'incomplete_conds': '300/45/1/65;300/65/1/65'}
+[    1.59s] {'V_min_uL': 15, 'window_s': 300, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    1.79s] {'V_min_uL': 15, 'window_s': 600, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    2.06s] {'V_min_uL': 15, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    2.49s] {'V_min_uL': 15, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    2.62s] {'V_min_uL': 25, 'window_s': 300, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    2.82s] {'V_min_uL': 25, 'window_s': 600, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    3.14s] {'V_min_uL': 25, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    3.49s] {'V_min_uL': 25, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    3.65s] {'V_min_uL': 30, 'window_s': 300, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    3.89s] {'V_min_uL': 30, 'window_s': 600, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    4.21s] {'V_min_uL': 30, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    4.61s] {'V_min_uL': 30, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    4.78s] {'V_min_uL': 35, 'window_s': 300, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    5.07s] {'V_min_uL': 35, 'window_s': 600, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    5.43s] {'V_min_uL': 35, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    5.88s] {'V_min_uL': 35, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    6.08s] {'V_min_uL': 40, 'window_s': 300, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    6.37s] {'V_min_uL': 40, 'window_s': 600, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    6.78s] {'V_min_uL': 40, 'window_s': 900, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    7.27s] {'V_min_uL': 40, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    7.45s] {'V_min_uL': 45, 'window_s': 300, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    7.75s] {'V_min_uL': 45, 'window_s': 600, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    8.17s] {'V_min_uL': 45, 'window_s': 900, 'completed': 18, 'incomplete': 6, 'incomplete_conds': '100/45/1/65;100/65/1/65;200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    8.70s] {'V_min_uL': 45, 'window_s': 1200, 'completed': 20, 'incomplete': 4, 'incomplete_conds': '200/45/1/65;200/65/1/65;300/45/1/65;300/65/1/65'}
+[    8.71s] 18/6 를 주는 (V_min, window) 조합: [(35, 300), (40, 300), (40, 600), (45, 300), (45, 600), (45, 900)]
+[    8.91s] anchor (45 °C, 25 µL/min, 225 µL) 20 mm 도달: [(100, 25.9), (200, 13.36), (300, 9.18)] 중간고사: 100 25.02 / 200 12.54 / 300 8.36 s (프레임 확인 0.8 s 포함 여부 미보고)
