@@ -6,12 +6,22 @@ drawing TF2-P_quartz
 drawing TF2-P_substrate
 drawing TF2-P_spacer
 drawing TF2-P_spreader
+drawing TF2-P_heater
 drawing TF2-P_thermal_isolator
 drawing TF2-P_clamp_L
+drawing TF2-P_clamp_support_L
+drawing TF2-P_clamp_tab_L
+drawing TF2-P_pad_L
 drawing TF2-P_reservoir
+drawing TF2-P_vent_lip
 drawing TF2-P_carriage
 drawing TF2-P_syringe_holder
 drawing TF2-P_pump_upright
+drawing TF2-P_pump_mount
+drawing TF2-P_syringe_barrel
+drawing TF2-P_camera_arm
+drawing TF2-P_MC2_shell
+drawing TF2-P_drip_tray
 dxf quartz
 dxf substrate
 dxf spacer
@@ -29,4 +39,4 @@ dxf g200_staggered
 dxf g300_plain
 dxf g300_inline
 dxf g300_staggered
-도면 14장 + 통합 PDF, 9.3s
+도면 24장 + 통합 PDF, 14.4s
