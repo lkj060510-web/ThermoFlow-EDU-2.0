@@ -1,0 +1,7 @@
+{
+  "new_runs": 44,
+  "numeric_and_status_matches": 44,
+  "process_cases": 24,
+  "fault_cases": 20,
+  "timing_excluded": "vision_median_ms"
+}

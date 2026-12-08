@@ -16,7 +16,7 @@ class Fluid:
     name: str = "CUF 교육용 모사 수지 (glycerol-water class surrogate)"
     mu_ref: float = 0.0543        # Pa·s at T_ref (back-calculated from midterm report)
     T_ref_C: float = 45.0
-    B_K: float = 3728.0           # Arrhenius 계수 B = Ea/R [K]; μ(65)/μ(45) ≈ 0.50
+    B_K: float = 2811.0           # Arrhenius 계수 B = Ea/R [K]. ISSUE-02: 중간고사 보존 코드 재실행(Codex) 충전시간 25.02→14.84 s 에서 μ(65)/μ(45)=0.593 역산 (draft1 가정 3728 K, 비 0.50 폐기)
     gamma_ref: float = 0.030      # N/m at 25 °C
     dgamma_dT: float = -1.0e-4    # N/m/K
     theta_deg: float = 30.0       # 쿼츠/유리 위 정적 접촉각
