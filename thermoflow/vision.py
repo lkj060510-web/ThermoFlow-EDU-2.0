@@ -188,6 +188,36 @@ def detect_markers(gray, adaptive=False, clahe=False):
                 break
     return found
 
+def detect_markers_robust(gray):
+    """2.0: ID 판독 실패(흐림 등) 시, '흰 패드 위 어두운 정사각 블롭'을 찾아 영상 사분면으로 ID 를 부여."""
+    found = detect_markers(gray, adaptive=True, clahe=True)
+    if len(found) == 4:
+        return found
+    H, W = gray.shape
+    _, bw = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    nl, lab, st, cen = cv2.connectedComponentsWithStats(bw, connectivity=8)
+    quad_of = lambda c: (0 if c[0] < W / 2 else 1, 0 if c[1] < H / 2 else 1)
+    qid = {(0, 0): 0, (1, 0): 1, (1, 1): 2, (0, 1): 3}
+    best = {}
+    for l in range(1, nl):
+        a = st[l, cv2.CC_STAT_AREA]; w = st[l, cv2.CC_STAT_WIDTH]; h = st[l, cv2.CC_STAT_HEIGHT]
+        if not (150 < a < 3000) or not (0.7 < w / max(h, 1) < 1.4) or a / (w * h) < 0.6:
+            continue
+        x0, y0 = st[l, cv2.CC_STAT_LEFT], st[l, cv2.CC_STAT_TOP]
+        pad = gray[max(0, y0 - 6):y0 + h + 6, max(0, x0 - 6):x0 + w + 6]
+        inner = gray[y0:y0 + h, x0:x0 + w]
+        if pad.size == 0 or np.percentile(pad, 90) - inner.mean() < 60:
+            continue
+        mid = qid[quad_of(cen[l])]
+        # 사분면 모서리에 가장 가까운 후보
+        corner = ((0 if mid in (0, 3) else W), (0 if mid in (0, 1) else H))
+        d = np.hypot(cen[l][0] - corner[0], cen[l][1] - corner[1])
+        if mid not in found and (mid not in best or d < best[mid][0]):
+            best[mid] = (d, cen[l].astype(np.float32))
+    for k, (_, c) in best.items():
+        found[k] = c
+    return found
+
 def rect_homography(found, cam: Camera):
     """마커 중심(왜곡 제거 좌표) ↔ 정합영상 좌표 → 호모그래피."""
     ids = sorted(found)
@@ -256,7 +286,7 @@ class TrackerV2:
         return cv2.Laplacian(g, cv2.CV_64F).var()
     def step(self, img, t):
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        found = detect_markers(gray, adaptive=True, clahe=True)
+        found = detect_markers_robust(gray)
         reg_conf = 0.0; state = "OK"
         if len(found) >= 4:
             H, err = rect_homography(found, self.cam)

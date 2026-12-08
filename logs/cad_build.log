@@ -1,4 +1,4 @@
-assembly + parts exported 43 1.6s
+assembly + parts exported 43 1.8s
 9 cells exported
 interference: bbox-overlap pairs 100 volume overlaps 2 unintended 0
 maint {'path': '셀(쿼츠 상판) 수직 인출', 'part': 'quartz_top', 'direction': '(0, 0, 1)', 'distance_mm': 40, 'collisions': '없음', 'result': 'PASS'}
@@ -7,4 +7,4 @@ maint {'path': '팬 카세트 후면(+Y) 인출', 'part': 'fan_cassette_60mm', '
 maint {'path': '시린지 상부(+Z) 교체 (U-슬롯)', 'part': 'syringe_barrel', 'direction': '(0, 0, 1)', 'distance_mm': 80, 'collisions': '없음', 'result': 'PASS'}
 maint {'path': '카메라 상부(+Z) 탈거', 'part': 'camera_body', 'direction': '(0, 0, 1)', 'distance_mm': 60, 'collisions': '없음', 'result': 'PASS'}
 BOM rows 44
-drawings done 7.1s
+drawings done 8.5s

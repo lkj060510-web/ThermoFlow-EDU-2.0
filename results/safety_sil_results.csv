@@ -1,0 +1,55 @@
+﻿scenario,desc,logic,expected_root,cut_delay_s,cut_ok,no_output_during_fault,no_auto_restart,diagnosed_root,diagnosis_ok,PASS,PASS_with_diag
+F01,E-stop 운전 중,1.0,ESTOP,0.0,True,True,True,None,,True,True
+F01,E-stop 운전 중,2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+F02,E-stop 해제 전 리셋 시도,1.0,ESTOP,0.0,True,True,True,None,,True,True
+F02,E-stop 해제 전 리셋 시도,2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+F03,E-stop 중 리셋 버튼 유지(고착),1.0,ESTOP,0.0,True,True,True,None,,True,True
+F03,E-stop 중 리셋 버튼 유지(고착),2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+F04,과열 셀 80 °C,1.0,OVERTEMP,0.0,True,True,True,None,,True,True
+F04,과열 셀 80 °C,2.0,OVERTEMP,0.0,True,True,True,OVERTEMP,True,True,True
+F05,히터 과열 115 °C,1.0,OVERTEMP,0.0,True,True,True,None,,True,True
+F05,히터 과열 115 °C,2.0,OVERTEMP,0.0,True,True,True,OVERTEMP,True,True,True
+F06,과열 중 리셋 유지,1.0,OVERTEMP,0.0,True,True,True,None,,True,True
+F06,과열 중 리셋 유지,2.0,OVERTEMP,0.0,True,True,True,OVERTEMP,True,True,True
+F07,커버 열림 (인터록),1.0,INTERLOCK,,False,False,False,,,False,False
+F07,커버 열림 (인터록),2.0,INTERLOCK,0.0,True,True,True,INTERLOCK,True,True,True
+F08,영상 추적 실패 0.5 s,1.0,VISION,0.0,True,True,True,None,,True,True
+F08,영상 추적 실패 0.5 s,2.0,VISION,0.0,True,True,True,VISION,True,True,True
+F09,영상 추적 순간 실패 0.1 s (허용),1.0,,,True,True,True,,,True,True
+F09,영상 추적 순간 실패 0.1 s (허용),2.0,,,True,True,True,,True,True,True
+F10,"공급 부족 (저장부 0, 정체 6 s)",1.0,SUPPLY,,False,False,False,,,False,False
+F10,"공급 부족 (저장부 0, 정체 6 s)",2.0,SUPPLY,0.0,True,True,True,SUPPLY,True,True,True
+F11,온도센서 단선,1.0,SENSOR,,False,False,False,,,False,False
+F11,온도센서 단선,2.0,SENSOR,0.0,True,True,True,SENSOR,True,True,True
+F12,팬 정지,1.0,COOLING,,False,False,False,,,False,False
+F12,팬 정지,2.0,COOLING,0.0,True,True,True,COOLING,True,True,True
+F13,제어함 과온 55 °C,1.0,COOLING,,False,False,False,,,False,False
+F13,제어함 과온 55 °C,2.0,COOLING,0.0,True,True,True,COOLING,True,True,True
+F14,모터 탈조 (오차 120 step),1.0,MOTOR,,False,False,False,,,False,False
+F14,모터 탈조 (오차 120 step),2.0,MOTOR,0.0,True,True,True,MOTOR,True,True,True
+F15,통신 두절 1 s,1.0,COMM,,False,False,False,,,False,False
+F15,통신 두절 1 s,2.0,COMM,0.0,True,True,True,COMM,True,True,True
+F16,정전 후 복전 (자동 재기동 금지),1.0,POWER,,True,True,True,,,True,True
+F16,정전 후 복전 (자동 재기동 금지),2.0,POWER,,True,True,True,,True,True,True
+F17,정전 중 리셋 버튼 유지,1.0,POWER,,True,True,False,,,False,False
+F17,정전 중 리셋 버튼 유지,2.0,POWER,,True,True,True,RESET_STUCK,True,True,True
+F18,고장 해소 후 리셋만 (START 없음),1.0,ESTOP,0.0,True,True,True,None,,True,True
+F18,고장 해소 후 리셋만 (START 없음),2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+F19,접점 용착 (EDM) 후 리셋,1.0,ESTOP,0.0,True,True,True,None,,True,True
+F19,접점 용착 (EDM) 후 리셋,2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+F20,과열 재발 (해소 후 재과열),1.0,OVERTEMP,0.0,True,True,True,None,,True,True
+F20,과열 재발 (해소 후 재과열),2.0,OVERTEMP,0.0,True,True,True,OVERTEMP,True,True,True
+C01,냉각 이상 → 과열 (복합),1.0,COOLING,0.0,True,True,True,None,,True,True
+C01,냉각 이상 → 과열 (복합),2.0,COOLING,0.0,True,True,True,COOLING,True,True,True
+C02,센서 단락 → 허위 과열 (복합),1.0,SENSOR,0.0,True,True,True,None,,True,True
+C02,센서 단락 → 허위 과열 (복합),2.0,SENSOR,0.0,True,True,True,SENSOR,True,True,True
+C03,통신 두절 + 영상 상실,1.0,COMM,0.0,True,True,True,None,,True,True
+C03,통신 두절 + 영상 상실,2.0,COMM,0.0,True,True,True,COMM,True,True,True
+C04,모터 탈조 + 공급 부족,1.0,MOTOR,,False,False,False,,,False,False
+C04,모터 탈조 + 공급 부족,2.0,MOTOR,0.0,True,True,True,MOTOR,True,True,True
+C05,E-stop + 커버 열림 동시,1.0,ESTOP,0.0,True,True,True,None,,True,True
+C05,E-stop + 커버 열림 동시,2.0,ESTOP,0.0,True,True,True,ESTOP,True,True,True
+C06,과열 중 정전 → 복전,1.0,OVERTEMP,0.0,True,True,True,None,,True,True
+C06,과열 중 정전 → 복전,2.0,OVERTEMP,0.0,True,True,True,OVERTEMP,True,True,True
+C07,리셋 버튼 고착 상태에서 START,1.0,RESET_STUCK,,False,False,False,,,False,False
+C07,리셋 버튼 고착 상태에서 START,2.0,RESET_STUCK,0.0,True,True,True,RESET_STUCK,True,True,True

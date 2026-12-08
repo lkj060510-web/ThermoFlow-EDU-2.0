@@ -22,6 +22,7 @@ FAULTS = {
     "VISION": ("영상 추적 실패 (신뢰도 저하 > 0.2 s)", 7),
     "SUPPLY": ("공급 부족 (저장부 고갈 + 선단 정체)", 8),
     "EDM": ("출력 접점 용착 (EDM 불일치)", 9),
+    "RESET_STUCK": ("리셋 입력 고착 (> 5 s 연속)", 10),
 }
 
 @dataclass
@@ -58,6 +59,9 @@ class SafetyV2:
     _t_state: float = 0.0
     _stable_since: float | None = None
     diagnose_enabled: bool = True
+    detect_reset_stuck: bool = True
+    _reset_on_for: float = 0.0
+    _t_prev: float = 0.0
 
     def detect(self, u: Inputs):
         f = []
@@ -71,6 +75,7 @@ class SafetyV2:
         if self.state == "DISPENSING" and u.vision_lost_for > 0.2: f.append("VISION")
         if self.state == "DISPENSING" and u.reservoir_uL < 2.0 and u.front_stalled_for > 5.0: f.append("SUPPLY")
         if not u.edm_ok and self.state in ("IDLE", "SELF_TEST", "FAULT"): f.append("EDM")
+        if self.detect_reset_stuck and self._reset_on_for > 5.0: f.append("RESET_STUCK")
         return f
 
     def diagnose(self, faults):
@@ -103,6 +108,8 @@ class SafetyV2:
                 self._go(t, "POWER_ON", "power loss")
             self.latched = []
             return self.outputs()
+        self._reset_on_for = self._reset_on_for + (t - self._t_prev) if u.reset else 0.0
+        self._t_prev = t
         faults = self.detect(u)
         rising_reset = u.reset and not self._reset_prev
         rising_start = u.start and not self._start_prev
@@ -140,41 +147,23 @@ class SafetyV2:
         elif st == "FAULT":
             if not u.reset:
                 self._reset_released_after_fault = True
-            cleared = not faults and u.edm_ok
+            cleared = not [f for f in faults if f != "RESET_STUCK"] and u.edm_ok
             if cleared and rising_reset and self._reset_released_after_fault:
                 self.latched = []
                 self._go(t, "IDLE", "monitored reset (release→rising edge) — 새 START 필요")
         return self.outputs()
 
-@dataclass
-class SafetyV1:
-    """중간고사 1.0 동작 재현: 감시 항목 4종(E-stop, 과열, 영상, 커버), 리셋 레벨 입력 시 즉시 이전 상태로 복귀."""
-    name: str = "1.0 logic"
-    state: str = "IDLE"
-    prev_run: str = "IDLE"
-    log: list = field(default_factory=list)
+class SafetyV1(SafetyV2):
+    """중간고사 1.0 (Rev D) 감독 로직 재현: E-stop·과열·영상상실·EDM 감시, 감시형 리셋(해제→상승에지),
+    복귀 후 별도 START, 전원 복귀 후 자동 재기동 금지 — 중간고사에서 이미 구현된 기능은 그대로 둔다.
+    2.0 에서 추가된 것: 커버 인터록, 센서 이상, 냉각 이상, 모터 탈조, 통신 두절, 공급 부족 보호정지,
+    리셋 고착 감지, 복합 고장 원인 진단."""
+    def __init__(self):
+        super().__init__(name="1.0 Rev D logic", diagnose_enabled=False, detect_reset_stuck=False)
     def detect(self, u: Inputs):
         f = []
         if u.estop: f.append("ESTOP")
-        if u.T_cell > 75: f.append("OVERTEMP")
+        if u.T_cell > 75 or u.T_heater > 110: f.append("OVERTEMP")
         if self.state == "DISPENSING" and u.vision_lost_for > 0.2: f.append("VISION")
-        if u.lid_open and self.state != "IDLE": f.append("INTERLOCK")
+        if not u.edm_ok and self.state in ("IDLE", "SELF_TEST", "FAULT"): f.append("EDM")
         return f
-    def outputs(self):
-        heater = self.state in ("PREHEAT", "STABLE", "PRIMING", "DISPENSING")
-        return dict(heater_enable=heater, motor_enable=self.state in ("PRIMING", "DISPENSING"), power_relay=self.state != "FAULT")
-    def step(self, t, u: Inputs):
-        if not u.power_ok:
-            return dict(heater_enable=False, motor_enable=False, power_relay=False)   # 전원 복귀 시 이전 상태 유지 → 자동 재기동
-        f = self.detect(u)
-        if f and self.state != "FAULT":
-            self.prev_run = self.state; self.log.append((t, self.state, "FAULT", f)); self.state = "FAULT"
-        elif self.state == "FAULT" and u.reset and not u.estop:
-            self.log.append((t, "FAULT", self.prev_run, "reset level")); self.state = self.prev_run
-        elif self.state == "IDLE" and u.start:
-            self.state = "PREHEAT"
-        elif self.state == "PREHEAT" and abs(u.T_cell - u.T_set) < 0.3:
-            self.state = "DISPENSING"
-        elif self.state == "DISPENSING" and u.fill_done:
-            self.state = "DONE"
-        return self.outputs()

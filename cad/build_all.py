@@ -142,6 +142,15 @@ P("BOM rows", len(bom))
 
 # ---------------------------------------------------------- 도면 (SVG 은선 투영 → PDF) + DXF
 def svg_of(shape, d, w=900, h=600, hidden=True):
+    # getSVG 는 화면 수직축이 뒤집혀 나오므로, 측면/등각 투영은 XY 평면 대칭 후 투영하여 Z 를 위로 맞춘다
+    O = cq.Vector(0, 0, 0)
+    if tuple(d) == (0, -1, 0):        # 정면도: X 수평, Z 수직 (Rx −90° 후 상면 투영)
+        shape = shape.rotate(O, cq.Vector(1, 0, 0), -90); d = (0, 0, 1)
+    elif tuple(d) == (1, 0, 0):       # 우측면도: Y 수평, Z 수직
+        shape = shape.rotate(O, cq.Vector(0, 0, 1), -90).rotate(O, cq.Vector(1, 0, 0), -90); d = (0, 0, 1)
+    elif abs(d[2]) < 0.99 * (d[0] ** 2 + d[1] ** 2 + d[2] ** 2) ** 0.5:
+        # 등각도: (+X, −Y, +Z) 방향에서 본 정투영 — 회전만 사용(대칭 금지: 거울상 방지)
+        shape = shape.rotate(O, cq.Vector(0, 0, 1), 45).rotate(O, cq.Vector(1, 0, 0), -54.7356); d = (0, 0, 1)
     return exporters.getSVG(shape, opts=dict(width=w, height=h, marginLeft=30, marginTop=30, projectionDir=d,
                                              showAxes=False, showHidden=hidden, strokeWidth=0.4, hiddenColor=(150, 150, 150)))
 def sheet(title, views, fname, notes=""):
@@ -171,7 +180,7 @@ sheet("TF2-A00 전체 조립도 (General assembly)", [("정면도 (Front, -Y)", 
       ("등각도 (Iso)", svg_of(full, (1, -1, 0.8), hidden=False))], "TF2-A00_general_assembly",
       f"외형 {PARAMS['frame_W']:.0f}×{PARAMS['frame_D']:.0f}×{PARAMS['frame_H']:.0f} mm, 부품 {len(names)}종")
 # 분해 조립도: 셀 모듈 적층을 Z 방향으로 분해
-stack = ["stage", "mica_insulator", "heater_pad", "al_spreader", "glass_bottom", "spacer_L", "spacer_R", "bump_array", "quartz_top", "clamp_front", "clamp_back"]
+stack = ["stage", "cassette_tray", "mica_insulator", "heater_pad", "al_spreader", "glass_bottom", "spacer_L", "spacer_R", "bump_array", "quartz_top", "clamp_front", "clamp_back"]
 expl = []
 for i, k in enumerate(stack):
     expl.append(solids[k].moved(cq.Location(cq.Vector(0, 0, i * 12.0))))
