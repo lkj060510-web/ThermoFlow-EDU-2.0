@@ -1,0 +1,17 @@
+PASS | python-numpy-scipy | 2.5.3 1.18.1
+PASS | cadquery | STEP export 2.8.0
+PASS | gmsh | 3D mesh 4.15.2
+PASS | calculix | 
+PASS | ngspice | ngspice-42
+PASS | kicad-cli | 7.0.11 (sch export netlist 사용, ERC 명령은 8.0 부터라 없음)
+PASS | opencv | 5.1.0
+PASS | matplotlib | 3.11.2
+PASS | node | v22.23.5
+PASS | three.js | 0.170.0
+PASS | esbuild | 0.28.2
+PASS | chrome(WebGL swiftshader) | Google Chrome for Testing 158.0.8127.88 
+PASS | ffmpeg | ffmpeg version 6.1.1-3ubuntu5
+PASS | espeak-ng | eSpeak NG text-to-speech: 1.51  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data
+PASS | git | git version 2.43.0
+PASS | ezdxf | 1.4.5
+FAIL | freecad | 미설치 — CadQuery(OCP) 로 대체
