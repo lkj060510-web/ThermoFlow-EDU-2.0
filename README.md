@@ -24,7 +24,7 @@ cad/          CadQuery 매개변수 CAD, STEP/GLB 출력 (cad/out)
 drawings/     조립도·부품도 PDF/SVG/DXF, 범프 패턴 DXF, BOM, 회로도·배선도
 kicad/        KiCad 7 회로도 생성기, 넷리스트 점검
 spice/        ngspice 안전 회로 Rev D / Rev E2
-fea/          Gmsh + CalculiX 셀 열-구조 해석 (fea/runs: .inp/.frd/.dat)
+fea/          Gmsh + CalculiX 셀 열-구조 해석 (fea/runs: .inp/.dat, 대용량 .frd 는 ZIP 에서 제외·재실행으로 생성)
 simulator/    three.js 웹 시뮬레이터 소스(src)와 단일 HTML(dist)
 tests/        pytest, JS↔Python 일치 시험, 브라우저 스모크 시험
 results/      모든 결과 CSV/JSON (`_r1` = 수정 전 첫 시도 기록)

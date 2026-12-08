@@ -1,0 +1,14 @@
+1f6b090 2026-12-08 13:52:32 +0000 Claude
+    Demo video (espeak-ng TTS), technical report DOCX/PDF, presentation, student manual, README
+4d4b203 2026-12-08 13:34:32 +0000 Claude
+    Integrated 24-condition results; fix 3D explode axis; screencast recorder
+9d75499 2026-12-08 13:21:44 +0000 Claude
+    Add integrated 24-condition process test and pytest suite
+3278584 2026-12-08 13:14:59 +0000 Claude
+    KiCad Rev E2.0 schematic + netlist ERC, SPICE Rev D/E2, wiring diagram, web 3D simulator, JS/Python parity test
+168b457 2026-12-08 12:56:38 +0000 Claude
+    Safety SIL: Rev D baseline vs 2.0 supervisor, 20 legacy + 7 composite faults; vision robust markers
+7522b47 2026-12-08 12:53:35 +0000 Claude
+    CAD r2: parametric assembly, interference 28→0, maintenance paths 2/5→5/5, BOM, drawings
+a3a0ba6 2026-12-08 12:46:01 +0000 Claude
+    Phase 0-3: physics (1D/2D Hele-Shaw), thermal & supply control models, vision tracker v1/v2
