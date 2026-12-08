@@ -1,0 +1,7 @@
+﻿ambient_C,load_W,fan_case,flow_L_s,exhaust_codex_C,exhaust_energy_balance_C,diff_C,max_codex_C
+35.0,17.0,clean,6.87,37.53,37.12,-0.41,40.48
+35.0,17.0,loaded,5.24,38.26,37.78,-0.48,42.14
+35.0,17.0,restrictive,3.97,39.2,38.67,-0.54,44.37
+35.0,22.0,clean,6.87,38.11,37.74,-0.37,41.07
+35.0,22.0,loaded,5.24,39.0,38.6,-0.41,42.91
+35.0,22.0,restrictive,3.97,40.16,39.74,-0.42,45.36

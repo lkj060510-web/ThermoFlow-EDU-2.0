@@ -14,6 +14,6 @@ for i, p in enumerate(imgs):
     ax.set_title(os.path.basename(p), fontsize=8)
 ax = fig.add_axes([0.62, 0.06, 0.37, 0.84]); ax.set_facecolor("#111"); ax.set_xticks([]); ax.set_yticks([])
 ax.text(0.01, 0.99, "$ " + os.path.basename(log) + "\n" + "\n".join(t[:110] for t in txt), va="top", ha="left", color="#d8f5d0",
-        family="NanumGothicCoding", fontsize=(9.5 if len(txt) <= 20 else 6.6), transform=ax.transAxes)
+        family=["NanumGothicCoding", "DejaVu Sans Mono"], fontsize=(9.5 if len(txt) <= 20 else 6.6), transform=ax.transAxes)
 fig.suptitle(title + f"   (캡처 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} UTC, 헤드리스 실행)", fontsize=12)
 fig.savefig(out, dpi=110); print("saved", out)
