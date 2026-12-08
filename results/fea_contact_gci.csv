@@ -1,0 +1,9 @@
+﻿mode,quantity,coarse_1mm,medium_0_667mm,fine_0_444mm,order_p,richardson,GCI_fine_pct,note
+contact,dgap_center_um,0.47201,0.47191,0.47185,1.26,0.47176,0.024,단조 수렴
+contact,dgap_roi_max_um,0.47678,0.47674,0.47671,0.71,0.47662,0.024,단조 수렴
+contact,vm_max_quartz_MPa,0.0903,0.0911,0.0921,,,,발산 (격자를 줄일수록 커짐: 접합 모서리 응력 특이점)
+contact,vm_max_PET_MPa,0.0904,0.0919,0.0932,0.35,0.10165,11.333,단조 수렴
+bonded,dgap_center_um,0.25858,0.21306,0.20786,5.35,0.20719,0.403,단조 수렴
+bonded,dgap_roi_max_um,0.91206,0.87535,0.86878,4.24,0.86735,0.206,단조 수렴
+bonded,vm_max_quartz_MPa,6.8237,7.843,9.1167,,,,발산 (격자를 줄일수록 커짐: 접합 모서리 응력 특이점)
+bonded,vm_max_PET_MPa,16.4283,16.7406,17.279,,,,발산 (격자를 줄일수록 커짐: 접합 모서리 응력 특이점)

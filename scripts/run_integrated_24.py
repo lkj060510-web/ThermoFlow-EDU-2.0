@@ -59,7 +59,7 @@ for gap, T, Q, V0 in itertools.product((100, 200, 300), (45, 65), (1, 25), (65, 
     rows.append(dict(case=case, mode="A 1.0 보존값", gap_um=gap, T_C=T, Q=Q, V0=V0, done=r["retained_done"] == "True",
                      t_fill_s=round(float(r["retained_fill_s"]), 2) if r["retained_fill_s"] else None, t_preheat_s=float(r["retained_settled_s"]),
                      first_delivery_s=None, void_pct=None, source="보존 코드 재실행"))
-    for mode, cell, ver, fb, ctrl in (("B 1.0 설계@2.0 모델", CellGeometry(gap_um=float(gap)), "1.0", False, "1.0"),
+    for mode, cell, ver, fb, ctrl in (("B 1.0 설계@2.0 모델", CellGeometry(gap_um=float(gap), array="plain"), "1.0", False, "1.0"),
                                       ("C0 2.0 피드백 없음", CAD[(float(gap), "inline")], "2.0", False, "2.0"),
                                       ("C 2.0", CAD[(float(gap), "inline")], "2.0", True, "2.0")):
         sup = CoupledSupply(ver, Q, fb)

@@ -1,12 +1,13 @@
 // ThermoFlow-EDU 2.0 — 브라우저용 물리 엔진 (Python thermoflow 패키지의 JS 포팅)
 // 동일 식·동일 파라미터 사용. tests/test_js_parity.py 가 Python 결과와 비교 검증한다.
-export const FLUID = { muRef: 0.0543, TrefC: 45.0, B: 3728.0, gamma0: 0.030, dgdT: -1e-4, thetaDeg: 30.0 };
+export const FLUID = { muRef: 0.0543, TrefC: 45.0, B: 2811.0, gamma0: 0.030, dgdT: -1e-4, thetaDeg: 30.0 };
 export const viscosity = (T) => FLUID.muRef * Math.exp(FLUID.B * (1 / (T + 273.15) - 1 / (FLUID.TrefC + 273.15)));
 export const surfTension = (T) => FLUID.gamma0 + FLUID.dgdT * (T - 25.0);
 
 // ---------------------------------------------------------------- 셀 기하
 export function bumpCenters(g) {
   if (g.array === 'plain') return [];
+  if (g.centers) return g.centers;          // Codex CAD 범프 좌표 (솔버 좌표: x = Y_cad − 160, y = X_cad − 190)
   const p = g.pitch, pts = [], dxRow = g.array === 'inline' ? p : p * Math.sqrt(3) / 2;
   let x = g.margin + p / 2, row = 0;
   while (x <= g.L - g.margin - g.d / 2 + 1e-9) {
@@ -49,7 +50,12 @@ function gaussField(nx, ny, sigma, corr, seed) {
 export class HS2D {
   constructor(g, { dx = 0.4, thetaSigma = 6, seed = 1, Vmin = 5 } = {}) {
     this.g = g; this.dx = dx; const R = rasterSolid(g, dx); Object.assign(this, R);
-    this.h = g.gap * 1e-6; this.dxm = dx * 1e-3; this.cellV = this.dxm * this.dxm * this.h;
+    this.h = g.gap * 1e-6; this.dxm = dx * 1e-3;
+    // 부분 높이 범프 (Codex CAD 65 µm): 막힌 기둥이 아니라 국부 간극 h − h_b 로 흐른다 (hs2d.py 와 같음)
+    this.hmap = new Float64Array(this.nx * this.ny).fill(this.h);
+    if (g.hb != null) { if (g.hb >= g.gap) throw new Error('bump height must be smaller than gap');
+      for (let k = 0; k < this.s.length; k++) if (this.s[k]) { this.hmap[k] = this.h - g.hb * 1e-6; this.s[k] = 0; } }
+    this.cellV = this.hmap.map((hh) => this.dxm * this.dxm * hh);
     this.f = new Float64Array(this.nx * this.ny); this.void = new Uint8Array(this.nx * this.ny);
     const th = gaussField(this.nx, this.ny, thetaSigma, 0.6 / dx, seed); this.cos = th.map((t) => Math.cos(t * Math.PI / 180));
     this.nOpen = 0; for (const v of this.s) if (!v) this.nOpen++;
@@ -58,8 +64,9 @@ export class HS2D {
   }
   // 한 스텝 진행 (최대 dtMax). T: 온도, V: 저장부 µL, Qsup: 공급 µL/min → {dt, Qcell}
   step(T, V, Qsup, dtMax) {
-    const { nx, ny, s, f } = this, N = nx * ny, mu = viscosity(T), gam = surfTension(T), h = this.h;
-    const G = h ** 3 / (12 * mu);
+    const { nx, ny, s, f, hmap } = this, N = nx * ny, mu = viscosity(T), gam = surfTension(T);
+    const gc = hmap.map((hh) => hh ** 3 / (12 * mu));
+    const Gf = (a, b) => 2 * gc[a] * gc[b] / (gc[a] + gc[b]);   // 면 컨덕턴스 (조화평균)
     const F = new Uint8Array(N), front = new Uint8Array(N);
     for (let k = 0; k < N; k++) F[k] = !s[k] && f[k] >= 1 - 1e-12 ? 1 : 0;
     let anyFront = false;
@@ -68,7 +75,7 @@ export class HS2D {
       if (i === 0 || (i > 0 && F[k - 1]) || (i < nx - 1 && F[k + 1]) || (j > 0 && F[k - nx]) || (j < ny - 1 && F[k + nx])) { front[k] = 1; anyFront = true; }
     }
     if (!anyFront) { this.done = true; return { dt: 0, Qcell: 0 }; }
-    const Pc = (k) => 2 * gam * this.cos[k] / h;
+    const Pc = (k) => 2 * gam * this.cos[k] / hmap[k];
     // 압력: 충전 셀 Laplace — 대각 우세 CG (Jacobi 전처리)
     const idx = new Int32Array(N).fill(-1), list = []; for (let k = 0; k < N; k++) if (F[k]) { idx[k] = list.length; list.push(k); }
     const n = list.length, diag = new Float64Array(n), rhs = new Float64Array(n);
@@ -76,11 +83,11 @@ export class HS2D {
     const nbs = list.map(nb);
     for (let a = 0; a < n; a++) {
       const k = list[a];
-      for (const m of nbs[a]) { if (F[m]) diag[a] += G; else if (front[m]) { diag[a] += G; rhs[a] += G * -Pc(m); } }
-      if (k % nx === 0) diag[a] += 2 * G; // 입구 p=0
+      for (const m of nbs[a]) { const G = Gf(k, m); if (F[m]) diag[a] += G; else if (front[m]) { diag[a] += G; rhs[a] += G * -Pc(m); } }
+      if (k % nx === 0) diag[a] += 2 * gc[k]; // 입구 p=0
     }
     const x = new Float64Array(n); for (let a = 0; a < n; a++) x[a] = this.p[list[a]];
-    const Ax = (v, out) => { for (let a = 0; a < n; a++) { let sum = diag[a] * v[a]; for (const m of nbs[a]) if (F[m]) sum -= G * v[idx[m]]; out[a] = sum; } };
+    const Ax = (v, out) => { for (let a = 0; a < n; a++) { let sum = diag[a] * v[a]; for (const m of nbs[a]) if (F[m]) sum -= Gf(list[a], m) * v[idx[m]]; out[a] = sum; } };
     if (n) {
       const r = new Float64Array(n), z = new Float64Array(n), q = new Float64Array(n), Ap = new Float64Array(n);
       Ax(x, Ap); for (let a = 0; a < n; a++) r[a] = rhs[a] - Ap[a];
@@ -102,22 +109,22 @@ export class HS2D {
     const qf = new Float64Array(N); let Qin = 0;
     for (let k = 0; k < N; k++) if (front[k]) {
       const pf = -Pc(k);
-      for (const m of nb(k)) if (F[m]) qf[k] += G * (this.p[m] - pf);
-      if (k % nx === 0) { const qd = 2 * G * (0 - pf); qf[k] += qd; Qin += qd; }
+      for (const m of nb(k)) if (F[m]) qf[k] += Gf(k, m) * (this.p[m] - pf);
+      if (k % nx === 0) { const qd = 2 * gc[k] * (0 - pf); qf[k] += qd; Qin += qd; }
     }
-    for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * G * (0 - this.p[k]); }
+    for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * gc[k] * (0 - this.p[k]); }
     let QinU = Qin * 1e9 * 60, scale = 1;
     this.starved = V <= this.Vmin && QinU > Qsup;
     if (this.starved && QinU > 0) scale = Qsup / QinU;
     let rmax = 0, dtFill = Infinity;
     for (let k = 0; k < N; k++) if (front[k]) {
-      const rate = qf[k] * scale / this.cellV; rmax = Math.max(rmax, Math.abs(rate));
+      const rate = qf[k] * scale / this.cellV[k]; rmax = Math.max(rmax, Math.abs(rate));
       const tf = rate > 0 ? (1 - f[k]) / rate : rate < 0 ? f[k] / -rate : Infinity;
       if (tf > 1e-12) dtFill = Math.min(dtFill, tf);
     }
     let dt = Math.min(rmax > 0 ? 0.35 / rmax : 1, Math.max(dtFill, 1e-6) * 1.0001, dtMax);
     if (this.starved && Qsup <= 0) dt = dtMax;
-    for (let k = 0; k < N; k++) if (front[k]) f[k] = Math.min(1, Math.max(0, f[k] + qf[k] * scale / this.cellV * dt));
+    for (let k = 0; k < N; k++) if (front[k]) f[k] = Math.min(1, Math.max(0, f[k] + qf[k] * scale / this.cellV[k] * dt));
     this.t += dt; this.steps++; this.Qin = QinU * scale;
     if (this.steps - this.lastVoid >= 5) { this.lastVoid = this.steps; this.detectVoids(); }
     return { dt, Qcell: QinU * scale };
@@ -218,4 +225,53 @@ export class Supervisor {
       if (cleared && rr && this.releasedAfterFault) { this.latched = []; this.root = null; this.stableSince = null; this.go(t, 'IDLE', '감시형 리셋 — 새 START 필요'); } }
     return this.out(); }
   out() { return { heater: ['PREHEAT', 'STABLE', 'PRIMING', 'DISPENSING'].includes(this.state), motor: ['PRIMING', 'DISPENSING'].includes(this.state) }; }
+}
+
+// ---------------------------------------------------------------- 최종 모델 (thermal_midterm.py / supply_midterm.py 포팅)
+// 중간고사 보존 2극 플랜트 (Codex plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
+export class MidtermPlant {
+  constructor(gainScale = 1) { this.gain = [3.4453215173724705, 0.31967339832868563]; this.tau = [225.9588885791766, 3597.8661175417687];
+    this.offset = 1.9473353906249997; this.Tamb = 25; this.gainScale = gainScale; this.x = [0, 0]; this.t = 0; this.lossGain = 1; }
+  get T() { return this.Tamb + this.offset * (1 - Math.exp(-this.t / 800)) + this.x[0] + this.x[1]; }
+  steadyPower(T) { return Math.max(0, (T - this.Tamb - this.offset) / (this.gain[0] + this.gain[1])); }
+  step(P, dt) { for (let i = 0; i < 2; i++) { const a = Math.exp(-dt / this.tau[i]); this.x[i] = a * this.x[i] + (1 - a) * this.gain[i] * this.gainScale * P * this.lossGain; } this.t += dt; }
+}
+export class LegacyPI { constructor() { this.Kp = 2.2; this.Ki = 0.018; this.name = '1.0 PI (중간고사 보존, 조건부 적분)'; this.reset(); }
+  reset() { this.I = 0; }
+  update(Ts, Tm, dt) { const e = Ts - Tm, trial = this.I + this.Ki * e * dt, pre = this.Kp * e + trial;
+    if ((pre >= 0 && pre <= 30) || (pre > 30 && e < 0) || (pre < 0 && e > 0)) this.I = trial; return Math.max(0, Math.min(30, this.Kp * e + this.I)); } }
+export class ModelFollowPI { constructor() { this.Kp = 8; this.Ki = 0.1; this.Kaw = 0.5; this.Pmax = 24; this.m = new MidtermPlant(); this.name = '2.0 모델추종 2-DOF PI + 모델역산 FF + back-calc AW'; this.reset(); }
+  reset() { this.I = 0; this.xh = [0, 0]; this.tk = 0; }
+  update(Ts, Tm, dt) { const m = this.m, g = m.gain, a = m.tau.map((t) => Math.exp(-dt / t));
+    const base = m.Tamb + m.offset * (1 - Math.exp(-this.tk / 800)), yM = base + this.xh[0] + this.xh[1];
+    const baseN = m.Tamb + m.offset * (1 - Math.exp(-(this.tk + dt) / 800)), free = baseN + a[0] * this.xh[0] + a[1] * this.xh[1];
+    const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
+    const e = yM - Tm, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
+    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
+// 보존 Motion (백래시·강성·정지/운동마찰·1/16 µstep). 1.0: 백래시 0.01, 프라이밍 max(Q,25). 2.0: 예압 0.005, 축력 기반 100 µL/min 프라이밍.
+export class Motion {
+  constructor(v2 = true) { this.v2 = v2; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
+    this.lash = v2 ? 0.005 : 0.01; this.k = 600; this.command = 0; this.phase = 0; this.speed = 0; this.spring = 0; this.volume = 0;
+    this.fs = 16 + 0.02 * this.A; this.fk = this.fs - 0.5; this.travelLimit = 1000 / this.A; this.priming = true; this.first = null; this.t = 0; this.stall = false; }
+  get force() { return this.k * this.spring; }
+  tick(q, dt) { const goal = Math.max(0, Math.min(q / (60 * this.A), this.vmax));
+    this.speed += Math.max(-this.accel * dt, Math.min(this.accel * dt, goal - this.speed)); this.phase += this.speed * dt / this.dx;
+    const pulses = Math.min(Math.floor(this.phase), Math.max(0, Math.floor((this.travelLimit - this.command) / this.dx)));
+    this.phase -= Math.floor(this.phase); const travel = pulses * this.dx; this.command += travel;
+    const lost = Math.min(this.lash, travel); this.lash -= lost; this.spring += travel - lost; let actual = 0;
+    if (this.k * this.spring >= this.fs) { const stroke = this.spring - this.fk / this.k; actual = stroke * this.A; this.spring -= stroke; this.volume += actual; }
+    return actual; }
+  // 명령 유량 Q µL/min 로 dt 진행 → 실토출 µL (dt 는 0.02 s 단위로 쪼개 적분)
+  run(Q, dt) { let v = 0, left = dt;
+    while (left > 1e-9) { const h = Math.min(0.02, left); let q = Q;
+      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25); if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
+      const a = this.stall ? 0 : this.tick(q, h); v += a; this.t += h; left -= h;
+      if (a > 0 && this.first === null) { this.first = this.t; this.priming = false; } }
+    return v; }
+}
+// Codex CAD 범프 좌표 (g*_inline / g*_staggered, 25개) → 솔버 좌표
+export function codexCenters(array) {
+  const out = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    const X = 192 + c * 3.5 + (array === 'staggered' && r % 2 ? 1.75 : 0), Y = 162 + r * 3.5; out.push([Y - 160, X - 190]); }
+  return out;
 }
