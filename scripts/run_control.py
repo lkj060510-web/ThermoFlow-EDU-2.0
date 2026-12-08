@@ -24,7 +24,7 @@ ctrls = [PIBaseline(I0=pl.steady_power(45)),
          PI2(use_ff=False, Kaw=0.0, ramp=1e9, b=1.0, Kp=2.0, Ki=0.02, name="PI (동일이득, AW·FF 없음)"),
          PI2(use_ff=False, name="2.0 PI+AW (FF 없음)"),
          PI2(),
-         PI2(R_hat_scale=0.8, name="2.0 PI+FF+AW (R̂ 20% 오차)")]
+         PI2(R_hat_scale=0.8, name="2.0 PI+FF+AW (R 추정치 20% 오차)")]
 rows = []; traces = {}
 for c in ctrls:
     o = simulate_temperature(c, pl, lambda t: 65.0, t_end=800, T0=45, disturbance=dist, seed=1)
@@ -95,7 +95,7 @@ hw_clog = replace(hw, R_out=hw.R_out * 3)
 r_cl = simulate_supply(hw_clog, SupplyCtrl(priming=True), 25.0, t_end=600, seed=4)
 p_nom = 25 / 60 / 1e9 * hw.R_out / 1e3
 det = np.flatnonzero(r_cl["p_kPa"] > 1.8 * p_nom)
-rows = [dict(item="토출량 추정 평균오차 (정상, Q̂=p/R̂)", value=round(est_err, 3), unit="% of 25 µL/min"),
+rows = [dict(item="토출량 추정 평균오차 (정상, Q̂=p/R 추정치)", value=round(est_err, 3), unit="% of 25 µL/min"),
         dict(item="정상 압력", value=round(p_nom, 3), unit="kPa"),
         dict(item="막힘(R×3) 감지 시각 (압력 > 1.8×정상)", value=round(float(r_cl["t"][det[0]]), 2) if det.size else None, unit="s (막힘 시작 0 s)")]
 write_csv("control_flow_estimation.csv", rows); L.p("estimation", rows)
