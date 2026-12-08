@@ -1,0 +1,10 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "supply_drive (Codex → Claude)",
+ "type": "object", "required": ["schema", "data_class", "syringe_ID_mm", "lead_mm", "steps_rev", "microstep"],
+ "properties": {
+  "schema": {"const": "thermoflow.supply_drive/1"},
+  "data_class": {"enum": ["measured", "fea", "synthetic", "theory", "assumed", "target"]}, "source": {"type": "string"},
+  "syringe_ID_mm": {"type": "number"}, "lead_mm": {"type": "number"}, "steps_rev": {"type": "integer"}, "microstep": {"type": "integer"},
+  "coupling_k_Nmm": {"type": "number"}, "backlash_mm": {"type": "number"}, "F_static_N": {"type": "number"}, "F_kinetic_N": {"type": "number"},
+  "motor": {"type": "object", "properties": {"model": {"type": "string"}, "holding_torque_Nm": {"type": "number"},
+            "torque_curve_csv": {"type": "string", "description": "columns rpm,torque_Nm"}}},
+  "outlet": {"type": "object", "properties": {"needle_ID_mm": {"type": "number"}, "needle_L_mm": {"type": "number"}, "into": {"const": "open_reservoir"}}}}}

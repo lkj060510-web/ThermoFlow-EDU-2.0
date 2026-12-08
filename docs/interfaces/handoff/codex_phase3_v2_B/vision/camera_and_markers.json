@@ -1,0 +1,106 @@
+{
+  "cad_envelopes": {
+    "camera": {
+      "center_mm": [
+        200.0,
+        170.0,
+        295.0
+      ],
+      "z_min_mm": 280.0,
+      "z_max_mm": 310.0
+    },
+    "lens": {
+      "center_mm": [
+        200.0,
+        170.0,
+        269.0
+      ],
+      "z_min_mm": 258.0,
+      "z_max_mm": 280.0
+    },
+    "ring_light": {
+      "center_mm": [
+        200.0,
+        170.0,
+        251.5
+      ],
+      "z_min_mm": 248.0,
+      "z_max_mm": 255.0
+    },
+    "quartz": {
+      "center_mm": [
+        200.0,
+        170.0,
+        24.2
+      ],
+      "z_min_mm": 22.2,
+      "z_max_mm": 26.2
+    }
+  },
+  "cad_optical_axis": [
+    0,
+    0,
+    -1
+  ],
+  "synthetic_intrinsics": {
+    "K": [
+      [
+        610.0,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        605.0,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dist": [
+      -0.15,
+      0.045,
+      0.001,
+      -0.0008,
+      0.0
+    ],
+    "rectified_mm_per_pixel": 0.06666666666666667,
+    "image_size": [
+      640,
+      480
+    ],
+    "type": "synthetic input truth"
+  },
+  "synthetic_pinhole_fov_deg_hv": [
+    55.362123136970524,
+    43.27588245885796
+  ],
+  "rectified_marker_center_px": {
+    "0": [
+      53.5,
+      53.5
+    ],
+    "1": [
+      465.5,
+      53.5
+    ],
+    "2": [
+      465.5,
+      465.5
+    ],
+    "3": [
+      53.5,
+      465.5
+    ]
+  },
+  "rectified_cell_roi_px": {
+    "left": 110,
+    "top": 110,
+    "right": 410,
+    "bottom": 410
+  },
+  "provenance": "STEP body envelopes; synthetic marker canvas; lens principal plane, physical field and installed markers uncalibrated"
+}

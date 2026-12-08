@@ -1,0 +1,20 @@
+{
+ "schema": "thermoflow.supply_drive/1",
+ "data_class": "assumed",
+ "source": "thermoflow/supply.py HW_V2 설계 가정",
+ "syringe_ID_mm": 4.7,
+ "lead_mm": 2.0,
+ "steps_rev": 200,
+ "microstep": 16,
+ "coupling_k_Nmm": 600.0,
+ "backlash_mm": 0.005,
+ "F_static_N": 24.5,
+ "F_kinetic_N": 24.0,
+ "motor": {
+  "model": "NEMA17 (중간고사 가정)",
+  "holding_torque_Nm": 0.4
+ },
+ "outlet": {
+  "into": "open_reservoir"
+ }
+}

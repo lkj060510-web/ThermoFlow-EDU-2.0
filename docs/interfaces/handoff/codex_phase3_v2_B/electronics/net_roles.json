@@ -1,0 +1,17 @@
+{
+  "E1": "E-stop channel 1 output before flow permissive",
+  "E2": "E-stop channel 2 output before temperature permissive",
+  "CH1_OK": "Flow permissive out to safety relay S12",
+  "CH2_OK": "Temperature permissive out to safety relay S22",
+  "RESET_NC1": "Reset request loop into K1 mirror contact",
+  "RESET_NC2": "Series feedback between K1 and K2 mirror contacts",
+  "START_FB": "Reset feedback loop into safety relay S34; this net is not an independent operational START input",
+  "P24_SAFE": "Switched load rail after the two series contactors",
+  "MOTOR_NEN": "Active-low DRV8825 enable",
+  "HEAT_PWM": "Heater MOSFET command",
+  "COOL_SDA": "Differential pressure sensor serial data",
+  "COOL_SCL": "Differential pressure sensor serial clock",
+  "FAN_TACH": "Cooling fan tachometer input",
+  "GUARD_SENSE": "Rev F GP9 monitoring input; 0 closed, 1 open/broken, stuck-low undetectable in this circuit; issue process inhibit",
+  "GUARD_LOOP": "Dry-contact field connection, prototype"
+}

@@ -1,0 +1,9 @@
+{
+  "closed_V": 0.300136357,
+  "open_V": 3.2996691206530997,
+  "reclosed_V": 0.300136357,
+  "low_screen_V": 0.6,
+  "high_screen_V": 2.7,
+  "scope": "ideal contact simulation; open wire same as open switch; ground short indistinguishable from closed",
+  "status": "PASS for modeled electrical levels and preserved Rev E net membership"
+}

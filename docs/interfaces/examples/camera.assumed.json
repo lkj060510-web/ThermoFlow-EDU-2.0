@@ -1,0 +1,38 @@
+{
+ "schema": "thermoflow.camera/1",
+ "data_class": "synthetic",
+ "camera_pos_cad_mm": [
+  0.0,
+  10.0,
+  60.0
+ ],
+ "tilt_deg": 6.0,
+ "sensor_px": [
+  640,
+  480
+ ],
+ "fps": 10,
+ "lighting": "합성 영상 모델 (thermoflow/vision.py)",
+ "markers_cad": [
+  {
+   "id": "M0",
+   "X_mm": -12.5,
+   "Y_mm": -2.5
+  },
+  {
+   "id": "M1",
+   "X_mm": -12.5,
+   "Y_mm": 22.5
+  },
+  {
+   "id": "M2",
+   "X_mm": 12.5,
+   "Y_mm": 22.5
+  },
+  {
+   "id": "M3",
+   "X_mm": 12.5,
+   "Y_mm": -2.5
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "thermoflow.thermal/1",
+ "data_class": "assumed",
+ "source": "유지 전력은 중간고사 보고 FEA 값(p10: 10.387/6.524 W), C·R 은 ISSUE-01 응답 보정 추정값",
+ "insulation": [
+  {
+   "mica_mm": 3.0,
+   "P_hold_45C_W": 5.198,
+   "P_hold_65C_W": 10.396,
+   "C_heater_JK": 74.34,
+   "C_cell_JK": 15.29,
+   "R_hc_KW": 0.075
+  },
+  {
+   "mica_mm": 6.0,
+   "P_hold_45C_W": 3.264,
+   "P_hold_65C_W": 6.528,
+   "C_heater_JK": 74.34,
+   "C_cell_JK": 15.29,
+   "R_hc_KW": 0.075
+  }
+ ],
+ "control_box": {
+  "T_amb_C": 35.0,
+  "P_dissipated_W": 22.0,
+  "T_box_max_C": 39.61,
+  "fan": "Delta AFB 60 mm (중간고사 MC4)"
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "baseline/ThermoFlow_EDU_Control_Drawing/02_Vision_Algorithm/vision.py": "a96f254a0711e34fab906e6faef124d039f62a39a9b26b6ad896ed974e2517ff",
+  "baseline/ThermoFlow_EDU_Control_Drawing/04_Control_Simulation/control.py": "98b619c956f76146d91b6b5496f127c0bee8990bd384048d0e0c652f715af57a",
+  "baseline/ThermoFlow_EDU_Control_Drawing/04_Control_Simulation/plant_fit.json": "d060f59e85ef89d27009f4e7640deca260501a5a52f01279f87a6671f69fda89",
+  "baseline/ThermoFlow_EDU_Control_Drawing/Final_Design_Validation/vision.py": "615e83f27e99cd19844105ef4da007d7237471d3feb674a77e8c0d9d05cf1fac",
+  "baseline/ThermoFlow_EDU_Control_Drawing/Revalidation/vision_recovery.py": "ff15e8b5eb1dddf2168aafee01fb39942b511a59163d0f6e972965127cc978dd",
+  "baseline/ThermoFlow_EDU_Control_Drawing/common.py": "b9f98f310109d7e90c64775ec35ed02e841c15d8a922cec5428062eb28f62353",
+  "baseline/ThermoFlow_EDU_MC4_Thermal_Resolution/Verification/thermal.py": "5cd00221f0b18d690bdda800bd00e08e1ecd44c8b38c3cdc250d6c1394dc1e48",
+  "baseline/ThermoFlow_EDU_Stage4_Enhanced/02_Flow_Model_Improvement/flow.py": "4457e82211ae3eec8cf4ed1f2b24ae82e99cfcdf8cb4f7071586d501e7ea6095",
+  "baseline/ThermoFlow_EDU_Stage4_Enhanced/03_Thermal_Interlock/monitor.py": "d0b37a8b6ab4061d9ce524a3b86c3924fce8d1907a78cb57779ab8d9981d069a",
+  "baseline/ThermoFlow_EDU_Stage4_Enhanced/05_Vision_Robustness/gate.py": "13e5884460204670a1186a8fdca7b11eb0db220265d90d9386c8376d42dbf287",
+  "baseline/ThermoFlow_EDU_Stage4_Enhanced/07_Integrated_Validation/engine.py": "6c2df58479c2c151a5ad14809a897c1c901bd6a01a14b1c6d7f9ccea89b2fac9",
+  "baseline/ThermoFlow_EDU_Stage4_Final_Enhancement/02_Vision_Improvement/vision_v2.py": "32f018b1e0bf6f618ba0cf31712c53eda96ac6ca02ce454baa82b13ef15f7f49",
+  "baseline/ThermoFlow_EDU_Stage4_Final_Enhancement/05_Fill_Completion_Logic/matrix.csv": "7dc6195e28ce8dd0b8bfb472cd5b14f34be700d2c0b26d3ce402a3ca84630ba4",
+  "baseline/ThermoFlow_EDU_Stage4_Final_Enhancement/05_Fill_Completion_Logic/regression.py": "f2d4d236944cb97ecd7983cb1432db37805641ca99bb0431ba68d0e6ec75e4ff",
+  "baseline/ThermoFlow_EDU_Stage4_Final_Enhancement/06_Integrated_Regression/faults.csv": "ef313ce1c6b3ee21900b26618953d7096c2448602ec23145144d1fc57cd842e8",
+  "baseline/ThermoFlow_EDU_Stage4_Final_Validation/02_Integrated_Simulation/run.py": "e91629ad9425ce20349e3c9d233805c1ef5548ad94c8ebc56e4b466e21d4fcbd",
+  "baseline/replay.py": "bc714b36395d6842673793c4887235a1f67e65565c8814a87c66c971d66849fd",
+  "baseline/requirements-core.txt": "cc320d0f32ccc2ca40a29ab504f32336f9c681a64a4939741b62eff537694d54",
+  "RUN.md": "29ada3d386bf28b8018d0e145c9188eec3d79f34927441a9da4915a3cf48be42"
+}
