@@ -1,0 +1,12 @@
+[    0.00s] # tune_pi2_midterm.log | python 3.13.18 | 2026-12-08 16:03:08
+[   22.81s] feasible 12 of 96
+[   22.81s] best {'Kp': 8, 'Ki': 0.08, 'ramp': 0.1, 'Kaw': 0.2, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1519, 'loss_max_dev_C': 0.4108, 'loss_recovery_s': 0, 'noise_ripple_C': 0.2124, 'rise63_s': 180}
+[   22.81s] {'Kp': 4, 'Ki': 0.05, 'ramp': 0.1, 'Kaw': 0.2, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1782, 'loss_max_dev_C': 0.7198, 'loss_recovery_s': 77, 'noise_ripple_C': 0.1251, 'rise63_s': 180}
+[   22.81s] {'Kp': 4, 'Ki': 0.05, 'ramp': 0.1, 'Kaw': 0.5, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1782, 'loss_max_dev_C': 0.7198, 'loss_recovery_s': 77, 'noise_ripple_C': 0.1251, 'rise63_s': 180}
+[   22.81s] {'Kp': 4, 'Ki': 0.08, 'ramp': 0.1, 'Kaw': 0.2, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1865, 'loss_max_dev_C': 0.6699, 'loss_recovery_s': 56, 'noise_ripple_C': 0.1286, 'rise63_s': 180}
+[   22.81s] {'Kp': 4, 'Ki': 0.08, 'ramp': 0.1, 'Kaw': 0.5, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1865, 'loss_max_dev_C': 0.6699, 'loss_recovery_s': 56, 'noise_ripple_C': 0.1286, 'rise63_s': 180}
+[   22.81s] {'Kp': 6, 'Ki': 0.05, 'ramp': 0.1, 'Kaw': 0.2, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.186, 'loss_max_dev_C': 0.5321, 'loss_recovery_s': 45, 'noise_ripple_C': 0.1708, 'rise63_s': 180}
+[   22.81s] {'Kp': 6, 'Ki': 0.05, 'ramp': 0.1, 'Kaw': 0.5, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.186, 'loss_max_dev_C': 0.5321, 'loss_recovery_s': 45, 'noise_ripple_C': 0.1708, 'rise63_s': 180}
+[   22.81s] {'Kp': 6, 'Ki': 0.08, 'ramp': 0.1, 'Kaw': 0.2, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1474, 'loss_max_dev_C': 0.5119, 'loss_recovery_s': 32, 'noise_ripple_C': 0.1736, 'rise63_s': 180}
+[   22.81s] {'Kp': 6, 'Ki': 0.08, 'ramp': 0.1, 'Kaw': 0.5, 'worst_settle_s': 196, 'nominal_settle_s': 195, 'worst_overshoot_C': 0.1474, 'loss_max_dev_C': 0.5119, 'loss_recovery_s': 32, 'noise_ripple_C': 0.1736, 'rise63_s': 180}
+[   42.45s] MFPI best {'Kp': 8, 'Ki': 0.1, 'P_ff_max': 24, 'worst_settle_s': 82, 'nominal_settle_s': 81, 'worst_overshoot_C': 0.1381, 'loss_max_dev_C': 0.4018, 'loss_recovery_s': 0, 'noise_ripple_C': 0.2143}
