@@ -63,11 +63,20 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
         _two_arg = len(inspect.signature(Q_supply_of_t).parameters) >= 2
     except (TypeError, ValueError):
         _two_arg = False
-    solid = geom.raster(dx_mm)
-    ny, nx = solid.shape
+    bump = geom.raster(dx_mm)
+    ny, nx = bump.shape
     h = geom.h
     dx = dx_mm * 1e-3
-    cellV = dx * dx * h                         # m^3
+    if getattr(geom, "bump_h_um", None) is not None:
+        # 부분 높이 범프 (Codex CAD: 65 µm): 범프 위는 막히지 않고 국부 간극 h − h_b 로 흐른다
+        if geom.bump_h_um >= geom.gap_um:
+            raise ValueError("bump height must be smaller than gap")
+        solid = np.zeros_like(bump)
+        hmap = np.where(bump, h - geom.bump_h_um * 1e-6, h)
+    else:
+        solid = bump                            # 관통 기둥 (상·하판 연결)
+        hmap = np.full(bump.shape, h)
+    cellV = dx * dx * hmap                      # m^3 (셀별)
     theta = _theta_field(solid.shape, fluid.theta_deg, theta_sigma_deg, theta_corr_mm / dx_mm, seed)
     cos_t = np.cos(np.radians(theta))
     f = np.zeros((ny, nx))
@@ -93,8 +102,9 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
         T = T_of_t(t)
         mu = fluid.viscosity(T)
         gam = fluid.surface_tension(T)
-        G = (h ** 3 / (12.0 * mu))              # 셀 간 컨덕턴스 [m^3/(Pa·s)] (정사각 셀: 면폭/거리 = 1)
-        Pc = 2.0 * gam * cos_t / h              # 국부 모세관압
+        g = hmap ** 3 / (12.0 * mu)             # 셀 컨덕턴스 [m^3/(Pa·s)] (정사각 셀: 면폭/거리 = 1)
+        gflat = g.ravel()
+        Pc = 2.0 * gam * cos_t / hmap           # 국부 모세관압 (평행판, 국부 간극)
         F = (f >= 1.0 - 1e-12) & open_
         # 선단 셀: 미충전 개방 셀 중 충전 셀과 이웃하거나 입구 첫 열
         nbF = np.zeros_like(F)
@@ -125,18 +135,20 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
                 jflat = jyc * nx + jxc
                 isF = inside & F.ravel()[jflat]
                 isFront = inside & front.ravel()[jflat]
+                gi, gj = gflat[fi], gflat[jflat]
+                Gij = 2 * gi * gj / (gi + gj)          # 조화평균 (면 컨덕턴스)
                 # 충전-충전
                 k = np.flatnonzero(isF)
-                rows.append(k); cols.append(idx.ravel()[jflat[k]]); vals.append(-G * np.ones(k.size))
-                diag[k] += G
+                rows.append(k); cols.append(idx.ravel()[jflat[k]]); vals.append(-Gij[k])
+                diag[k] += Gij[k]
                 # 충전-선단 (Dirichlet p = -Pc)
                 k = np.flatnonzero(isFront)
-                diag[k] += G
-                rhs[k] += G * pfix[jflat[k]]
-                # 입구 (x<0 면): 반셀 거리 → 2G, p_res = 0
+                diag[k] += Gij[k]
+                rhs[k] += Gij[k] * pfix[jflat[k]]
+                # 입구 (x<0 면): 반셀 거리 → 2g, p_res = 0
                 if dxn == -1:
                     k = np.flatnonzero(jx < 0)
-                    diag[k] += 2 * G
+                    diag[k] += 2 * gi[k]
             rows.append(np.arange(nF)); cols.append(np.arange(nF)); vals.append(diag)
             A = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(nF, nF))
             p = spla.spsolve(A.tocsc(), rhs)
@@ -148,19 +160,21 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
         for dy, dxn in ((0, 1), (0, -1), (1, 0), (-1, 0)):
             src = np.roll(F, (dy, dxn), axis=(0, 1))
             Psrc = np.roll(P2, (dy, dxn), axis=(0, 1))
+            gsrc = np.roll(g, (dy, dxn), axis=(0, 1))
+            Gp = 2 * g * gsrc / (g + gsrc)
             if dxn == 1: src[:, 0] = False
             if dxn == -1: src[:, -1] = False
             if dy == 1: src[0, :] = False
             if dy == -1: src[-1, :] = False
             m = front & src
-            q[m] += G * (Psrc[m] - Pf[m])
+            q[m] += Gp[m] * (Psrc[m] - Pf[m])
         # 입구에서 직접 들어오는 첫 열 선단 셀
         m = front & inlet_col
-        q_direct = 2 * G * (0.0 - Pf[m])
+        q_direct = 2 * g[m] * (0.0 - Pf[m])
         q[m] += q_direct
         # 역류(q<0, 선단 후퇴)도 허용해야 질량보존이 성립한다 (충전률은 0~1로 제한)
         # 입구 총유량 = 충전 셀의 입구 플럭스 + 첫열 선단 직접 유입
-        Q_in = (2 * G * (0.0 - P2[:, 0][F[:, 0]])).sum() + q_direct.sum()
+        Q_in = (2 * g[:, 0][F[:, 0]] * (0.0 - P2[:, 0][F[:, 0]])).sum() + q_direct.sum()
         Q_in_uLmin = Q_in * 1e9 * 60
         Q_sup = max(0.0, Q_supply_of_t(t, V) if _two_arg else Q_supply_of_t(t))
         starved = (V <= V_min_uL) and (Q_in_uLmin > Q_sup)

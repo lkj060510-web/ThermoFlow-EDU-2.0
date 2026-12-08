@@ -15,17 +15,20 @@ from .hs2d import simulate_hs2d
 from .flow1d import simulate_flow1d
 from .thermal import ThermalPlant
 
-def bump_candidates(gap_um=200.0, N_min=64, min_clear_mm=0.3):
+def bump_candidates(gap_um=100.0, N_min=25, min_clear_mm=0.3, heights=(25.0, 45.0, 65.0)):
+    """Codex MC4 파생 CAD 계열(부분 높이 범프)의 설계 공간. 기준 = d 1.3, p 3.5, h_b 65 µm, 25개.
+    제약: 범프 수 ≥ N_min (CAD 기준 배열과 같은 I/O 수), d < 0.95·p, 범프 간 간격 ≥ 0.3 mm, h_b < 간극."""
     out = []
     for arr in ("inline", "staggered"):
-        for d in (0.4, 0.6, 0.8, 1.0, 1.2):
-            for p in (1.2, 1.6, 2.0, 2.5, 3.0):
-                if d >= 0.95 * p or p - d < min_clear_mm:
-                    continue
-                g = CellGeometry(gap_um=gap_um, array=arr, bump_d_mm=d, pitch_mm=p)
-                if len(g.bump_centers()) < N_min:
-                    continue
-                out.append(g)
+        for d in (0.8, 1.0, 1.3, 1.6):
+            for p in (2.5, 3.0, 3.5, 4.0):
+                for hb in heights:
+                    if d >= 0.95 * p or p - d < min_clear_mm or hb >= gap_um:
+                        continue
+                    g = CellGeometry(gap_um=gap_um, array=arr, bump_d_mm=d, pitch_mm=p, bump_h_um=hb)
+                    if len(g.bump_centers()) < N_min:
+                        continue
+                    out.append(g)
     return out
 
 def evaluate_geometry(g: CellGeometry, T=45.0, dx_mm=0.4, seeds=(1,), theta_sigma=6.0):
@@ -34,7 +37,7 @@ def evaluate_geometry(g: CellGeometry, T=45.0, dx_mm=0.4, seeds=(1,), theta_sigm
         r = simulate_hs2d(g, T_of_t=lambda t: T, dx_mm=dx_mm, theta_sigma_deg=theta_sigma, seed=s)
         ts.append(r.t_complete if r.t_complete else np.nan)
         vs.append(r.void_ratio[-1]); sk.append(r.skew_mid_mm)
-    return dict(label=g.label(), array=g.array, gap_um=g.gap_um, d_mm=g.bump_d_mm, pitch_mm=g.pitch_mm,
+    return dict(label=g.label(), array=g.array, gap_um=g.gap_um, d_mm=g.bump_d_mm, pitch_mm=g.pitch_mm, h_b_um=g.bump_h_um,
                 n_bumps=len(g.bump_centers()), phi=round(g.solid_fraction(), 4),
                 t_fill_s=float(np.nanmean(ts)), void_pct=float(np.mean(vs) * 100), skew_mm=float(np.nanmean(sk)))
 
@@ -70,8 +73,18 @@ class Constraints:
     require_fill: bool = True
     forbid_starvation: bool = True   # 저장부 고갈(공급 제한) 상태 충전은 입구 기포 혼입 위험 → 품질 제약
 
+_PREHEAT_CACHE = {}
+def preheat_time_v2(T_target):
+    """중간고사 2극 플랜트 + 2.0 제어기(ModelFollowPI)로 25 °C 에서 출발해 ±0.5 °C 60 s 창에 들어가는 시각 (시뮬레이션)."""
+    if T_target not in _PREHEAT_CACHE:
+        from .thermal_midterm import ModelFollowPI, simulate_midterm, _sustained
+        o = simulate_midterm(ModelFollowPI(), "nominal", t_end=1500, schedule=lambda s: T_target)
+        i = _sustained(o["T"] - T_target, 0.5)
+        _PREHEAT_CACHE[T_target] = float(i) if i is not None else math.inf
+    return _PREHEAT_CACHE[T_target]
+
 def preheat_time(T_target, T_amb=25.0, P_max=30.0, plant=None):
-    """25 °C → 목표온도 ±0.3 °C 진입까지 근사 시간 (2-노드 플랜트, 최대출력 후 정착 30 s 가정)."""
+    """(draft1, 사용 중지) 25 °C → 목표온도 ±0.3 °C 진입까지 근사 시간 (2-노드 플랜트, 최대출력 후 정착 30 s 가정)."""
     pl = plant or ThermalPlant()
     if T_target <= T_amb + 0.3:
         return 0.0
@@ -93,12 +106,14 @@ def recommend(void_table: dict, constraints=Constraints(), temps=(35, 45, 55, 65
         key = (g, a)
         if key not in void_table:
             continue
-        void_pct, geom = void_table[key]
+        void_pct, geom, f_bump = void_table[key][:3] if len(void_table[key]) >= 3 else (*void_table[key], 1.0)
         geom = geom.with_(gap_um=float(g))
-        r = simulate_flow1d(geom, lambda t: T, lambda t: Q, V0, t_end=constraints.cycle_max_s, dt=0.02)
-        t_pre = preheat_time(T)
-        t_fill = r.t_fill if r.t_fill else math.inf
-        cell_vol = geom.L_mm * geom.W_mm * geom.gap_um * 1e-3 * (1 - geom.solid_fraction())
+        # 1D 공급·질량수지는 plain 평행판으로 계산하고, 범프 영향은 같은 간극의 2D 결과 비(t_bump/t_plain)로 보정
+        r = simulate_flow1d(geom.with_(array="plain", centers_override=None, bump_h_um=None), lambda t: T, lambda t: Q, V0,
+                            t_end=constraints.cycle_max_s, dt=0.02)
+        t_pre = preheat_time_v2(T)
+        t_fill = r.t_fill * f_bump if r.t_fill else math.inf
+        cell_vol = geom.L_mm * geom.W_mm * geom.gap_um * 1e-3 * (1 - geom.volume_fraction())
         resin_used = V0 + Q * (t_fill if math.isfinite(t_fill) else constraints.cycle_max_s) / 60
         reasons = []
         if T > constraints.T_max: reasons.append(f"온도 {T}°C > 상한 {constraints.T_max}")
@@ -117,7 +132,10 @@ def recommend(void_table: dict, constraints=Constraints(), temps=(35, 45, 55, 65
                          feasible=not reasons, reject_reasons="; ".join(reasons)))
     feas = [r for r in rows if r["feasible"]]
     if not feas:
-        return rows, None, "만족하는 조건 없음 — 제약 완화 필요"
+        from collections import Counter
+        top = Counter(x.split(" ")[0] for r in rows for x in r["reject_reasons"].split("; ") if x).most_common(3)
+        return rows, None, ("만족하는 조건 없음 (가능해 0개 / 후보 " + str(len(rows)) + "개). 가장 많이 걸린 제약: "
+                            + ", ".join(f"{k} {n}건" for k, n in top) + ". 제약을 완화하거나 셀 설계를 바꿔야 함")
     # 사이클 시간 → 결함률 → 수지 사용량 순 사전식 정렬
     feas.sort(key=lambda r: (round(r["cycle_s"] / 10), r["void_pct"], r["resin_uL"]))
     best = feas[0]

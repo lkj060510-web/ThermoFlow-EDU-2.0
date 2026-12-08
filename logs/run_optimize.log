@@ -1,17 +1,2 @@
-[    0.00s] # run_optimize.log | python 3.13.18 | 2026-12-08 13:11:18
-[    0.00s] candidates 26 reuse
-[    0.00s] BEST {'label': 'G200-staggered-d0.4-p1.6', 'array': 'staggered', 'gap_um': 200.0, 'd_mm': 0.4, 'pitch_mm': 1.6, 'n_bumps': 156, 'phi': 0.0567, 't_fill_s': 13.292648725477466, 'void_pct': 1.7893043827905106, 'skew_mm': 1.7999999999999998, 'pareto': True, 'score': 0.003}
-[   19.52s] gap table {'key': 'plain', 'label': 'G100-plain', 'array': 'plain', 'gap_um': 100.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 0, 'phi': 0.0, 't_fill_s': 25.825966504159517, 'void_pct': 1.5, 'skew_mm': 1.5999999999999996}
-[   34.78s] gap table {'key': 'baseline', 'label': 'G100-inline-d0.8-p2', 'array': 'inline', 'gap_um': 100.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 90, 'phi': 0.1257, 't_fill_s': 27.961164485658767, 'void_pct': 2.564655172413793, 'skew_mm': 1.7999999999999998}
-[   54.52s] gap table {'key': 'best', 'label': 'G100-staggered-d0.4-p1.6', 'array': 'staggered', 'gap_um': 100.0, 'd_mm': 0.4, 'pitch_mm': 1.6, 'n_bumps': 156, 'phi': 0.0567, 't_fill_s': 26.585297407061002, 'void_pct': 1.7893043827905106, 'skew_mm': 1.7999999999999998}
-[   74.18s] gap table {'key': 'plain', 'label': 'G200-plain', 'array': 'plain', 'gap_um': 200.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 0, 'phi': 0.0, 't_fill_s': 12.912983289176509, 'void_pct': 1.5, 'skew_mm': 1.5999999999999996}
-[   90.34s] gap table {'key': 'baseline', 'label': 'G200-inline-d0.8-p2', 'array': 'inline', 'gap_um': 200.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 90, 'phi': 0.1257, 't_fill_s': 13.980582298519174, 'void_pct': 2.564655172413793, 'skew_mm': 1.7999999999999998}
-[  109.19s] gap table {'key': 'best', 'label': 'G200-staggered-d0.4-p1.6', 'array': 'staggered', 'gap_um': 200.0, 'd_mm': 0.4, 'pitch_mm': 1.6, 'n_bumps': 156, 'phi': 0.0567, 't_fill_s': 13.292648725477466, 'void_pct': 1.7893043827905106, 'skew_mm': 1.7999999999999998}
-[  128.15s] gap table {'key': 'plain', 'label': 'G300-plain', 'array': 'plain', 'gap_um': 300.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 0, 'phi': 0.0, 't_fill_s': 8.60865556914952, 'void_pct': 1.5, 'skew_mm': 1.5999999999999996}
-[  143.55s] gap table {'key': 'baseline', 'label': 'G300-inline-d0.8-p2', 'array': 'inline', 'gap_um': 300.0, 'd_mm': 0.8, 'pitch_mm': 2.0, 'n_bumps': 90, 'phi': 0.1257, 't_fill_s': 9.321198999381068, 'void_pct': 2.586206896551724, 'skew_mm': 1.5999999999999996}
-[  164.14s] gap table {'key': 'best', 'label': 'G300-staggered-d0.4-p1.6', 'array': 'staggered', 'gap_um': 300.0, 'd_mm': 0.4, 'pitch_mm': 1.6, 'n_bumps': 156, 'phi': 0.0567, 't_fill_s': 8.861765855032882, 'void_pct': 1.7893043827905106, 'skew_mm': 1.7999999999999998}
-[  167.18s] recommend feasible 282 / 360
-[  167.18s] BEST {'T_C': 35, 'gap_um': 300, 'Q_uLmin': 1, 'V0_uL': 120, 'array': 'best', 'void_pct': 1.789, 't_preheat_s': 56.1, 't_fill_s': 10.12, 'cycle_s': 66.3, 'resin_uL': 120.2, 'starved': False, 'feasible': True, 'reject_reasons': ''}
-[  167.18s] 제약(보이드 ≤ 3.0%, T ≤ 65.0°C, 수지 ≤ 260.0 µL)을 만족하는 282개 조건 중 사이클 시간(예열 56.1 s + 충전 10.12 s)이 최소이며, 같은 시간대에서는 보이드 1.789% 로 가장 낮다. 저장량 120 µL 은 셀 체적보다 커서 공급 부족 없이 모세관력만으로 충전된다.
-[  168.86s] strict: None 만족하는 조건 없음 — 제약 완화 필요
-[  168.86s] done
+[    0.00s] # run_optimize.log | python 3.13.18 | 2026-12-08 16:10:28
+[    0.01s] candidates 72 
