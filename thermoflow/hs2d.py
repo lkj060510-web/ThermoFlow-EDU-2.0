@@ -57,7 +57,7 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
                   V0_uL: float = 1e9, fluid: Fluid = DEFAULT_FLUID, dx_mm: float = 0.2,
                   theta_sigma_deg: float = 4.0, theta_corr_mm: float = 0.6, seed: int = 1,
                   V_min_uL: float = 5.0, t_end: float = 3600.0, df_max: float = 0.35,
-                  snapshot_every_s: float | None = None, max_steps: int = 200000) -> HS2DResult:
+                  snapshot_every_s: float | None = None, max_steps: int = 200000, stop_on_starve: bool = True) -> HS2DResult:
     import inspect
     try:
         _two_arg = len(inspect.signature(Q_supply_of_t).parameters) >= 2
@@ -229,7 +229,8 @@ def simulate_hs2d(geom: CellGeometry, T_of_t=lambda t: 45.0, Q_supply_of_t=lambd
             snaps.append((t, f.astype(np.float16), void.copy()))
             next_snap += snapshot_every_s
         # 진행 불가 (공급 0 상태로 정체) 감지
-        if Q_sup <= 0 and starved:
+        # stop_on_starve=False: 공급계가 아직 첫 토출 전(스프링 압축 중)이라 일시적으로 0 인 경우를 위해 계속 진행
+        if stop_on_starve and Q_sup <= 0 and starved:
             reason = "supply_starved_stop"
             break
     if snapshot_every_s:
