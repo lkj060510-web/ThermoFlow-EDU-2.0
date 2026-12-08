@@ -1,0 +1,17 @@
+﻿split,cond,v1_output_pct,v1_MAE_mm,v1_wrong_gt1mm,v2_output_pct,v2_MAE_mm,v2_wrong_gt1mm
+tune,blur,0.0,nan,0.0,0.0,nan,0.0
+tune,dim,50.6,0.2976,0.0,2.4,0.0,0.0
+tune,low_contrast,0.0,nan,0.0,2.4,0.0,0.0
+tune,nominal,50.6,0.2961,0.0,75.9,0.1951,1.5
+tune,persistent_occlusion,30.15,0.2886,0.0,39.75,0.013,0.0
+tune,reflection,36.1,0.1824,0.0,15.85,10.2916,1.0
+tune,severe_blur,0.0,nan,0.0,0.0,nan,0.0
+tune,transient_occlusion,44.55,0.2998,0.0,75.9,0.1951,1.5
+valid,blur,0.0,nan,0.0,0.0,nan,0.0
+valid,dim,54.7667,0.2533,0.0,4.0,0.0,0.0
+valid,low_contrast,0.0,nan,0.0,4.0,0.0,0.0
+valid,nominal,55.5667,0.2619,0.0,76.9667,0.1223,0.0
+valid,persistent_occlusion,31.0,0.2649,0.0,42.8333,0.0298,0.0
+valid,reflection,40.4667,0.184,0.0,9.5333,12.5944,1.6667
+valid,severe_blur,0.0,nan,0.0,0.0,nan,0.0
+valid,transient_occlusion,48.4,0.2674,0.0,76.2,0.1226,0.0
