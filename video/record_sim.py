@@ -27,7 +27,7 @@ async def main():
         await pg.goto(HTML); await pg.wait_for_timeout(3000); mark("loaded")
         # 1) 3D 조립체: 분해 슬라이더, X-ray
         await pg.wait_for_timeout(1500)
-        P0, T0 = (-380, -520, 430), (200, 170, 110); P1, T1 = (150, -150, 170), (150, 150, 135)
+        P0, T0 = (-380, -520, 430), (200, 170, 110); P1, T1 = (110, 30, 150), (200, 170, 25)   # MC4v2 셀 중심 (200,170)
         for k in range(31):   # 셀 쪽으로 확대
             a = k / 30; P = [p0 + (p1 - p0) * a for p0, p1 in zip(P0, P1)]; T = [t0_ + (t1 - t0_) * a for t0_, t1 in zip(T0, T1)]
             await pg.evaluate(f"TF.view({P},{T})"); await pg.wait_for_timeout(60)
@@ -42,7 +42,7 @@ async def main():
         mark("explode_done")
         await pg.click("#xray"); await pg.wait_for_timeout(2500); await pg.click("#xray"); mark("xray_done")
         # 2) 2.0 정상 운전: 200 µm staggered, 45 °C
-        await pg.select_option("#ver", "2"); await pg.select_option("#arr", "staggered")
+        await pg.select_option("#ver", "2"); await pg.select_option("#arr", "inline")
         await pg.fill("#tset", "45"); await pg.fill("#q", "25"); await pg.fill("#v0", "225")
         await pg.click("#btnApply"); await pg.select_option("#speed", "20"); await pg.wait_for_timeout(500)
         await pg.click("#btnStart"); mark("run_start")
@@ -59,6 +59,12 @@ async def main():
         await pg.dispatch_event("#btnReset", "pointerdown"); await pg.wait_for_timeout(400); await pg.dispatch_event("#btnReset", "pointerup")
         mark("reset"); await pg.wait_for_timeout(3000)
         mark("state_after_reset:" + await pg.evaluate("TF.S.sup.state"))
+        # 3b) 커버 인터록: 운전 중 커버 열기 → FAULT → 닫기 → 감시형 리셋
+        await pg.click("#btnStart"); await pg.wait_for_timeout(2500); await pg.click("#btnLid"); mark("lid_open"); await pg.wait_for_timeout(3000)
+        mark("lid_state:" + await pg.evaluate("TF.S.sup.state"))
+        await pg.click("#btnLid"); await pg.wait_for_timeout(1500)
+        await pg.dispatch_event("#btnReset", "pointerdown"); await pg.wait_for_timeout(400); await pg.dispatch_event("#btnReset", "pointerup"); await pg.wait_for_timeout(2000)
+        mark("lid_reset:" + await pg.evaluate("TF.S.sup.state"))
         # 4) 학생 실험 A: 예측 입력 → 실행
         await pg.evaluate("document.getElementById('tabs').scrollIntoView()")
         n = await pg.evaluate("document.querySelectorAll('[id^=pred]').length")
