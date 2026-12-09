@@ -4,11 +4,19 @@
 
 ThermoFlow-EDU 2.0은 반도체 패키징의 모세관 언더필 공정을 학생이 직접 예측하고 확인하는 교육용 장비이다. 중간고사에서 설계한 선행 장비(ThermoFlow-EDU 1.0)를 바탕으로 온도 제어, 정밀 공급, 영상 처리, 고장 처리, 사용자 화면을 개선하였다. 장비의 CAD·도면·회로와 물리 모델·3D 시뮬레이터가 같은 설계 데이터를 공유하는 **디지털 트윈** 방식으로 개발하였으며, 성능은 이 디지털 트윈에서 검증하였다.
 
-| 산출물 | 내용 | 실행 |
-|---|---|---|
-| 교육용 하드웨어 장비 | CAD 부품 120개, 도면 24장, BOM, 제어·안전 회로 | `cad/`, `drawings/`, `electronics/` |
-| 통합 3D 시뮬레이터 | 3D 장비, 실시간 운전, 고장 주입, 학생 실험, 공정 추천 | [실행 방법](#5-실행-방법) |
-| 온라인 공정 실습 홈페이지 | 공정 조건 입력 → 충전 결과 확인 → 조건 비교 | [실행 방법](#5-실행-방법) |
+## 자료 바로가기
+
+| 찾는 자료 | 바로 열기 |
+| --- | --- |
+| **3D 시뮬레이터** | [브라우저에서 실행](https://claude.ai/artifact/PoarW4fjXHxJCZ9HLp4HND) · [실행 방법](#5-실행-방법) |
+| **온라인 공정 실습** | [실습실 열기](https://claude.ai/artifact/Xvbr2jUyMfFSHAhWeqhQHg#lab) · [학생용 실습 매뉴얼](docs/manual/ThermoFlow2_Laboratory_Manual.pdf) |
+| **기술 보고서·발표·영상** | [기술 보고서](docs/report/ThermoFlow2_Technical_Report.pdf) · [발표자료 폴더](presentation/) · [시연 영상 폴더](video/) |
+| **장비 CAD·STEP** | [CAD 생성 코드](cad/assembly/) · [조립체·부품·셀 STEP](cad/assembly/out/) |
+| **조립도·제작 도면·BOM** | [기계 설계 도면집](docs/books/ThermoFlow2_Mechanical_Drawing_Book.pdf) · [도면 및 부품 목록](drawings/) |
+| **전자회로·배선·SPICE** | [전자회로 설계집](docs/books/ThermoFlow2_Electrical_Design_Book.pdf) · [Rev G KiCad 프로젝트](electronics/kicad/ThermoFlow2_RevG/) · [SPICE 파일](electronics/spice/) |
+| **제어·유동·영상처리 소스** | [Python 모델과 제어 코드](src/thermoflow/) · [브라우저 시뮬레이터 소스](simulator/src/) |
+| **해석·검증 자료** | [공학해석 입력과 소스](analysis/) · [자동 시험 코드](tests/) · [결과 CSV·그래프·로그](validation/) |
+| **개발 이력과 문제 해결** | [개발 이력 PDF](docs/development/ThermoFlow2_Development_History.pdf) · [문제 해결 기록](#4-문제-해결-기록-troubleshooting-log) |
 
 ---
 
