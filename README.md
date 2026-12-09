@@ -16,7 +16,7 @@ ThermoFlow-EDU 2.0은 반도체 패키징의 모세관 언더필 공정을 학�
 |---|---|
 | 통합 3D 시뮬레이터 (온라인, 설치 불필요) | <https://claude.ai/artifact/PoarW4fjXHxJCZ9HLp4HND> |
 | 온라인 공정 실습 홈페이지 | <https://claude.ai/artifact/Xvbr2jUyMfFSHAhWeqhQHg> |
-| 최종 시연 영상·실행 패키지 다운로드 | [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest) |
+| 시뮬레이터 실행 패키지 다운로드 | [`simulator/dist/ThermoFlow2_Simulator_Package.zip`](simulator/dist/ThermoFlow2_Simulator_Package.zip) |
 | 최종 기술 보고서 | [`docs/report/ThermoFlow2_Technical_Report.pdf`](docs/report/ThermoFlow2_Technical_Report.pdf) |
 | 학생용 실습 매뉴얼 (최종본) | [`docs/manual/ThermoFlow2_Laboratory_Manual_Final.pdf`](docs/manual/ThermoFlow2_Laboratory_Manual_Final.pdf) |
 | 하드웨어 및 전자회로 상세설계 (합본) | [`docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf`](docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf) |
@@ -189,7 +189,7 @@ pip install -r requirements.txt
 python simulator/server.py        # http://127.0.0.1:8765 접속
 ```
 
-실행 패키지는 [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest)의 `ThermoFlow2_Simulator_Package.zip`을 내려받아 압축을 푼 뒤(또는 저장소의 `simulator/dist/ThermoFlow2_Simulator_Package/`) `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
+실행 패키지는 [`simulator/dist/ThermoFlow2_Simulator_Package.zip`](simulator/dist/ThermoFlow2_Simulator_Package.zip)을 내려받아(파일 화면의 Download 버튼) 압축을 푼 뒤(또는 저장소의 `simulator/dist/ThermoFlow2_Simulator_Package/`) `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
 
 ![통합 3D 시뮬레이터](docs/manual/img/ui_annotated.png)
 
@@ -275,6 +275,7 @@ legacy/               선행 장비 재현에 사용한 보존 코드
 ### 다운로드
 
 - 저장소 전체: 상단 **Code → Download ZIP** 또는 `git clone https://github.com/lkj060510-web/ThermoFlow-EDU-2.0.git`
-- 최종 시연 영상, 자막, 시뮬레이터 실행 패키지: [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest)
+- 최종 시연 영상: [`video/ThermoFlow2_Demo_Final.mp4`](video/ThermoFlow2_Demo_Final.mp4) (파일 화면의 Download 버튼), 자막 [`video/ThermoFlow2_Demo_Final.srt`](video/ThermoFlow2_Demo_Final.srt)
+- 시뮬레이터 실행 패키지: [`simulator/dist/ThermoFlow2_Simulator_Package.zip`](simulator/dist/ThermoFlow2_Simulator_Package.zip)
 
 모든 성능 결과는 디지털 트윈(시뮬레이션)에서 얻은 것이며, 실물 장비는 제작하지 않았다.
