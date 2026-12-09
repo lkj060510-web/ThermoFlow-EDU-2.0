@@ -62,3 +62,10 @@ html = html.replace("<script>/*APP*/</script>", "<script>" + open(out_js, encodi
 dst = os.path.join(SIM, "dist", "ThermoFlow2_Simulator.html")
 open(dst, "w", encoding="utf-8").write(html)
 print("built", dst, round(len(html) / 1e6, 2), "MB")
+# 웹 홈페이지판 (셀 충전 지도를 중심에): 같은 앱·데이터, 배치만 다름 → docs/simulator/index.html
+web = open(os.path.join(HERE, "index_web.html"), encoding="utf-8").read().replace("/*CSS*/", open(os.path.join(HERE, "style.css"), encoding="utf-8").read())
+web = web.replace("/*WEBCSS*/", open(os.path.join(HERE, "web.css"), encoding="utf-8").read())
+web = web.replace("<script>/*DATA*/</script>", "<script>window.TF_DATA=" + json.dumps(data, ensure_ascii=False) + "</script>")
+web = web.replace("<script>/*APP*/</script>", "<script>" + open(out_js, encoding="utf-8").read().replace("</script", "<\\/script") + "</script>")
+for d in (os.path.join(SIM, "dist", "ThermoFlow2_Simulator_Web.html"), os.path.join(ROOT, "docs", "simulator", "index.html")):
+    os.makedirs(os.path.dirname(d), exist_ok=True); open(d, "w", encoding="utf-8").write(web); print("built", d)

@@ -232,7 +232,7 @@ function drawCell() {
   const sc = W / 20; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2;
   if (S.xmeas !== null && S.xmeas !== undefined && S.dispStart !== null) { ctx.beginPath(); ctx.moveTo(S.xmeas * sc, 0); ctx.lineTo(S.xmeas * sc, W); ctx.stroke(); }
   if (S.pred && S.dispStart !== null) { ctx.setLineDash([5, 4]); ctx.strokeStyle = '#ffffff'; const xp = S.pred(S.t - S.dispStart) * sc; ctx.beginPath(); ctx.moveTo(xp, 0); ctx.lineTo(xp, W); ctx.stroke(); ctx.setLineDash([]); }
-  ctx.fillStyle = '#fff'; ctx.font = '11px sans-serif'; ctx.fillText('입구(저장부) →', 4, 12); ctx.fillText('출구(공기 배출)', W - 88, 12);
+  ctx.fillStyle = '#fff'; const fz = Math.max(11, Math.round(W / 29)); ctx.font = `${fz}px sans-serif`; ctx.fillText('입구(저장부) →', 4, fz + 1); ctx.textAlign = 'right'; ctx.fillText('출구(공기 배출)', W - 4, fz + 1); ctx.textAlign = 'left';
   const st = S.flow.stats(), va = voidStats(), unf = Math.max(0, 100 - st.fill * 100 - st.voidPct);
   const pass = S.fillDone ? (st.voidPct <= 3 ? '<span class="ok">합격 (보이드 ≤ 3 %)</span>' : '<span class="bad">불합격 (보이드 > 3 %)</span>') : '판정 대기';
   $('vision').innerHTML = [['영상 상태', `<b>${S.visionState || '-'}</b>`], ['충전 / 미충전 / 보이드', `${fmt(st.fill * 100, 1)} / ${fmt(unf, 1)} / ${fmt(st.voidPct, 2)} %`],
@@ -274,6 +274,14 @@ function readout() {
     ['저장부', `${fmt(S.V, 1)} µL`, S.V < 10 && S.dispStart !== null ? 'y' : ''], ['토출', `${fmt(S.Qsup, 1)} µL/min`, ''], ['사이클', cyc == null ? '—' : `${fmt(cyc, 1)} s`, ''],
     ['고장', S.sup.latched.length ? FAULTS[S.sup.root || S.sup.latched[0]] : '없음', S.sup.latched.length ? 'r' : 'g']];
   $('kpi').innerHTML = K.map(([a, b, c]) => `<div class="k ${c}"><span>${a}</span><b>${b}</b></div>`).join('');
+  if ($('bigFill')) {   // 웹 홈페이지판: 셀 충전률을 크게
+    const PH = { POWER_ON: '전원 인가', SELF_TEST: '자가진단', IDLE: '대기 · START 를 누르세요', PREHEAT: '예열 중', STABLE: '온도 안정', PRIMING: '프라이밍 (첫 토출 전)', DISPENSING: '충전 중', DONE: '충전 완료', FAULT: '고장 정지' };
+    const fp = st.fill * 100; $('bigFill').textContent = `${fmt(fp, 1)} %`; $('bigBar').style.width = `${Math.min(100, fp)}%`;
+    $('bigPhase').textContent = PH[S.sup.state] || S.sup.state;
+    $('bigMeta').textContent = S.dispStart != null ? `충전 시작 후 ${fmt(S.t - S.dispStart, 1)} s · 전체 t = ${fmt(S.t, 1)} s` : `t = ${fmt(S.t, 1)} s · 셀 ${fmt(p.Ts, 1)} / ${S.c.Tset} °C`;
+    $('bigStats').innerHTML = [['선단 위치', `${fmt(st.xeq, 1)} / 20 mm`], ['보이드', `${fmt(st.voidPct, 2)} %`], ['저장부', `${fmt(S.V, 0)} µL`], ['충전 시간', S.tFill ? `${fmt(S.tFill, 1)} s` : '—']]
+      .map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
+  }
 }
 
 // ======================================================== 실습 안내 (실습 모드)
@@ -464,6 +472,7 @@ function loop(now) {
   update3D(); drawCell(); readout(); charts.forEach((c) => c.draw(S.hist));
   requestAnimationFrame(loop);
 }
+if ($('bigStart')) $('bigStart').onclick = () => $('btnStart').click();
 window.TF = { parts: () => parts3D, get S() { return S; }, newSim, tick, runCase, EXPS, recommendJS, selectPart, setMode, thermalRun, supplyRun,
   view: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); }, advance: (sec) => { for (let k = 0; k < sec / 0.05; k++) tick(0.05); } };
 addEventListener('DOMContentLoaded', () => {
