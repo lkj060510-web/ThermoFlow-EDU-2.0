@@ -10,6 +10,19 @@ ThermoFlow-EDU 2.0은 반도체 패키징의 모세관 언더필 공정을 학�
 | 통합 3D 시뮬레이터 | 3D 장비, 실시간 운전, 고장 주입, 학생 실험, 공정 추천 | [실행 방법](#5-실행-방법) |
 | 온라인 공정 실습 홈페이지 | 공정 조건 입력 → 충전 결과 확인 → 조건 비교 | [실행 방법](#5-실행-방법) |
 
+### 바로가기
+
+| 항목 | 링크 |
+|---|---|
+| 통합 3D 시뮬레이터 (온라인, 설치 불필요) | <https://claude.ai/artifact/PoarW4fjXHxJCZ9HLp4HND> |
+| 온라인 공정 실습 홈페이지 | <https://claude.ai/artifact/Xvbr2jUyMfFSHAhWeqhQHg> |
+| 최종 시연 영상·실행 패키지 다운로드 | [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest) |
+| 최종 기술 보고서 | [`docs/report/ThermoFlow2_Technical_Report.pdf`](docs/report/ThermoFlow2_Technical_Report.pdf) |
+| 학생용 실습 매뉴얼 (최종본) | [`docs/manual/ThermoFlow2_Laboratory_Manual_Final.pdf`](docs/manual/ThermoFlow2_Laboratory_Manual_Final.pdf) |
+| 하드웨어 및 전자회로 상세설계 (합본) | [`docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf`](docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf) |
+| 발표 자료 | [`presentation/final45/ThermoFlow2_Final_Presentation.pptx`](presentation/final45/ThermoFlow2_Final_Presentation.pptx) |
+| 최종 시연 영상 (음성 없이 한국어 자막) | [`video/ThermoFlow2_Demo_Final.mp4`](video/ThermoFlow2_Demo_Final.mp4), 자막 [`.srt`](video/ThermoFlow2_Demo_Final.srt) |
+
 ---
 
 ## 1. 장비 개요 (기능과 목적)
@@ -176,14 +189,14 @@ pip install -r requirements.txt
 python simulator/server.py        # http://127.0.0.1:8765 접속
 ```
 
-배포 ZIP에서는 `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
+실행 패키지는 [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest)의 `ThermoFlow2_Simulator_Package.zip`을 내려받아 압축을 푼 뒤(또는 저장소의 `simulator/dist/ThermoFlow2_Simulator_Package/`) `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
 
 ![통합 3D 시뮬레이터](docs/manual/img/ui_annotated.png)
 
 ### 5.2 온라인 공정 실습 홈페이지
 
 - 온라인: <https://claude.ai/artifact/Xvbr2jUyMfFSHAhWeqhQHg>
-- 로컬 실행 (저장소의 `docs/` 폴더, PR #27에 포함):
+- 로컬 실행 (저장소의 `docs/` 폴더. 홈페이지 소스는 `docs/index.html`, `docs/process-lab/`, `simulator/process_lab/`):
 
 ```bash
 python -m http.server 8000 --directory docs
@@ -235,5 +248,33 @@ legacy/               선행 장비 재현에 사용한 보존 코드
 |---|---|
 | 최종 기술 보고서 | `docs/report/ThermoFlow2_Technical_Report.pdf` |
 | 설계서 7권 (기계 도면집, 전기, 해석, 제어, 영상, 최적화, 검증) | `docs/books/` |
-| 학생 실습 매뉴얼 | `docs/manual/ThermoFlow2_Laboratory_Manual.pdf` |
+| 학생 실습 매뉴얼 (최종본, 12쪽) | `docs/manual/ThermoFlow2_Laboratory_Manual_Final.pdf` (생성 스크립트 `docs/manual/build/`) |
+| 학생 실습 매뉴얼 (이전판) | `docs/manual/ThermoFlow2_Laboratory_Manual.pdf` |
+| 하드웨어 및 전자회로 상세설계 합본 (CAD·도면·BOM·회로도·SPICE) | `docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf` (생성 스크립트 `docs/books/build/`) |
 | 개발 기록 | `docs/development/` |
+
+## 8. 자료 위치 한눈에
+
+| 자료 | 위치 |
+|---|---|
+| CAD 원본 (CadQuery), STEP 120개, 셀 모델 | `cad/assembly/`, `cad/assembly/out/parts/`, `cad/assembly/out/cells/` |
+| 도면 (PDF·SVG·DXF)과 BOM | `drawings/` (`TF2_BOM.csv`) |
+| KiCad 회로도·넷리스트 (최종 Rev G) | `electronics/kicad/ThermoFlow2_RevG/` |
+| SPICE 안전 회로 해석 | `electronics/spice/` (결과 `validation/results/spice_safety_*`) |
+| 열·구조 해석 (CalculiX) | `analysis/` |
+| 물리 모델 소스 | `src/thermoflow/` |
+| 3D 시뮬레이터 소스·빌드·실행 패키지 | `simulator/src/`, `simulator/dist/`, `simulator/package/` |
+| 온라인 홈페이지 소스 | `docs/index.html`, `docs/process-lab/`, `simulator/process_lab/` |
+| 자동 시험 | `tests/` (`pytest`) |
+| 검증 결과·그래프·로그 | `validation/results/`, `validation/figures/`, `validation/logs/` |
+| 개발 기록 (이슈별 결과, 단계별 기록) | `docs/development/` (`ThermoFlow2_Development_History.pdf`) |
+| 문제 해결 기록 | 이 문서 4장, GitHub Issues·Pull Requests |
+| 발표 자료와 생성 스크립트 | `presentation/final45/` |
+| 시연 영상과 제작 스크립트 | `video/` |
+
+### 다운로드
+
+- 저장소 전체: 상단 **Code → Download ZIP** 또는 `git clone https://github.com/lkj060510-web/ThermoFlow-EDU-2.0.git`
+- 최종 시연 영상, 자막, 시뮬레이터 실행 패키지: [Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest)
+
+모든 성능 결과는 디지털 트윈(시뮬레이션)에서 얻은 것이며, 실물 장비는 제작하지 않았다.
