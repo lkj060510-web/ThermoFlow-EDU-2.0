@@ -3,7 +3,7 @@
 실행:  python server.py [--port 8765] [--no-browser]   → http://127.0.0.1:8765/
   GET /                : 시뮬레이터 HTML
   GET /api/ping        : 연결 확인 (Python·numpy 버전)
-  GET /api/hs2d?...    : Python 2D Hele-Shaw 솔버(0.2 mm 격자)로 현재 조건 정밀 계산
+  GET /api/hs2d?...    : Python 2D Hele-Shaw 솔버(0.25 mm 격자)로 현재 조건 정밀 계산
 로컬(127.0.0.1)에서만 열린다. 저장소 구조(simulator/server.py)와 배포 구조(09_Simulator/Application/server.py) 모두에서 동작한다."""
 import json, os, sys, time, argparse, threading, webbrowser
 from dataclasses import replace
@@ -39,8 +39,8 @@ def solve(q):
     elif cell in ("inline", "staggered") and (gap, arr) in CAD: g = CAD[(gap, arr)]; src = "CAD 범프 좌표 (Ø1.3, 65 µm 부분 높이)"
     else: g = CellGeometry(gap_um=gap, array=arr, bump_d_mm=d, pitch_mm=p, bump_h_um=hb); src = f"파라메트릭 (Ø{d} p{p}, {hb:g} µm 부분 높이)"
     t0 = time.time()
-    r = simulate_hs2d(g, T_of_t=lambda t: T, Q_supply_of_t=lambda t: Q, V0_uL=V0, fluid=fluid, dx_mm=0.2, theta_sigma_deg=6.0, seed=7, t_end=600)
-    return 200, dict(solver="thermoflow.hs2d (Python, 0.2 mm 격자)", geometry=src, label=g.label(), bumps=int(len(g.bump_centers())),
+    r = simulate_hs2d(g, T_of_t=lambda t: T, Q_supply_of_t=lambda t: Q, V0_uL=V0, fluid=fluid, dx_mm=0.25, theta_sigma_deg=6.0, seed=7, t_end=600)
+    return 200, dict(solver="thermoflow.hs2d (Python, 0.25 mm 격자)", geometry=src, label=g.label(), bumps=int(len(g.bump_centers())),
                      viscosity_mPas=round(fluid.viscosity(T) * 1000, 2), t_complete_s=None if r.t_complete is None else round(r.t_complete, 3),
                      void_pct=round(float(r.void_ratio[-1]) * 100, 3), fill_pct=round(float(r.fill_ratio[-1]) * 100, 2),
                      solver_mass_error=float(r.mass_error_max), wall_s=round(time.time() - t0, 2), note="시뮬레이션 결과")

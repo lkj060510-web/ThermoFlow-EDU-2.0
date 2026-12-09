@@ -30,6 +30,6 @@ SHTR hd 0 gate 0 SWN
 .tran 1m 20 uic
 .control
 run
-wrdata /home/user/tfedu/spice/out_revD.txt V(BUS) V(q) V(CH1) V(edm) V(arm)
+wrdata out_revD.txt V(BUS) V(q) V(CH1) V(edm) V(arm)
 .endc
 .end

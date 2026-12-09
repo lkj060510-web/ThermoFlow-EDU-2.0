@@ -412,12 +412,12 @@ function renderRec() {
 
 // ======================================================== Python 정밀 계산 / 모델 설명
 function renderPy() {
-  $('tab-py').innerHTML = `<p><b>정밀 모드</b>는 <code>Start_Precision_Mode.bat</code> (또는 <code>python Application/server.py</code>) 로 실행했을 때 동작합니다. 이 경우 아래 버튼이 로컬 Python 솔버(<code>thermoflow.hs2d</code>, 0.2 mm 격자)를 직접 호출해 현재 조건을 다시 계산합니다. HTML 만 열었을 때는 브라우저 내 JS 솔버(0.4 mm 격자)만 사용합니다.</p>
+  $('tab-py').innerHTML = `<p><b>정밀 모드</b>는 <code>Start_Precision_Mode.bat</code> (또는 <code>python Application/server.py</code>) 로 실행했을 때 동작합니다. 이 경우 아래 버튼이 로컬 Python 솔버(<code>thermoflow.hs2d</code>, 0.25 mm 격자)를 직접 호출해 현재 조건을 다시 계산합니다. HTML 만 열었을 때는 브라우저 내 JS 솔버(0.4 mm 격자)만 사용합니다.</p>
   <p>연결 상태: <b id="pyStat">확인 중…</b></p><button id="pyRun">현재 조건을 Python 솔버로 정밀 계산</button><pre id="pyOut" class="small"></pre>`;
   if (location.protocol === 'file:') { $('pyStat').innerHTML = '<span class="warn">단독 HTML 모드 (정밀 계산 비활성) — Start_Precision_Mode.bat 으로 실행하면 연결됩니다</span>'; $('pyRun').disabled = true; return; }
   fetch('/api/ping').then((r) => r.json()).then((j) => { $('pyStat').innerHTML = `<span class="ok">정밀 모드 연결됨 (Python ${j.python}, numpy ${j.numpy})</span>`; window.TF.py = true; })
     .catch(() => { $('pyStat').innerHTML = '<span class="warn">단독 HTML 모드 (정밀 계산 비활성)</span>'; });
-  $('pyRun').onclick = async () => { const c = cond(), g = geomOf(c); $('pyOut').textContent = '요청 중… (수 초–수십 초)';
+  $('pyRun').onclick = async () => { const c = cond(), g = geomOf(c); $('pyOut').textContent = '계산 중… (셀 종류에 따라 수십 초–수 분)';
     try { const r = await fetch(`/api/hs2d?gap=${c.gap}&array=${g.array}&cell=${c.cell}&d=${g.d}&p=${g.pitch}&hb=${g.hb ?? ''}&T=${c.Tset}&Q=${c.Q}&V0=${c.V0}&mu45=${c.mu45}&B=${c.B}&theta=${c.theta}`);
       const j = await r.json(); window.TF.pyResult = j; const js = runCase({ g, T: c.Tset, Q: c.Q, V0: c.V0 });
       $('pyOut').textContent = JSON.stringify(j, null, 2) + `\n\n브라우저 JS (0.4 mm): 충전 ${js.t.toFixed(2)} s, 보이드 ${js.void.toFixed(2)} %`; }

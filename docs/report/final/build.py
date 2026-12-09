@@ -138,7 +138,7 @@ def norm(s):
 def find_pages(pdf, hs, start):
     texts = [norm(subprocess.run(["pdftotext", "-f", str(i), "-l", str(i), pdf, "-"], capture_output=True, text=True).stdout)
              for i in range(1, len(PdfReader(pdf).pages) + 1)]
-    start = next(i for i, t in enumerate(texts) if "ExecutiveSummary·요약" in t and "Overview" in t)
+    start = next(i for i, t in enumerate(texts) if "ExecutiveSummary·요약" in t and "Overview" in t and "Contents" not in t and "목차" not in t)
     pages, cur = [], start
     for lv, t in hs:
         key = norm(t)[:22]

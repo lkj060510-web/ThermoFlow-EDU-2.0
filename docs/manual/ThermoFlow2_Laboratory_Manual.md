@@ -42,7 +42,7 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 | 방법 | 하는 일 |
 |---|---|
 | 기본 | 09_Executable_Simulator/ThermoFlow2_Simulator.html 을 더블클릭 (Chrome, Edge 권장). 또는 Start_Simulator.bat |
-| 정밀 모드 | Start_Precision_Mode.bat 을 실행하면 Python 서버가 켜지고 브라우저가 열린다. "Python 정밀 계산" 탭에서 0.2 mm 격자 계산을 쓸 수 있다 (Python 3.10 이상 필요) |
+| 정밀 모드 | Start_Precision_Mode.bat 을 실행하면 Python 서버가 켜지고 브라우저가 열린다. "Python 정밀 계산" 탭에서 0.25 mm 격자 계산을 쓸 수 있다(수십 초–수 분 소요) (Python 3.10 이상 필요) |
 
 : 실행 방법
 

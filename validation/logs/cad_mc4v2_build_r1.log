@@ -26,12 +26,12 @@ cell {'config_id': 'g300_staggered', 'gap_um': 300, 'pattern': 'staggered', 'n_b
 정비 동선 {'path': '흡기 필터 전면(-Y) 인출', 'direction': '(0, -1, 0)', 'distance_mm': 30, 'collisions': '없음', 'result': 'PASS'}
 정비 동선 {'path': '카메라 상부(+Z) 탈거 — 상부 빔 아래 공간', 'direction': '(0, 0, 1)', 'distance_mm': 6, 'collisions': '없음', 'result': 'PASS'}
 BOM 행 120 가공 83 구매 37
-render iso /home/user/tfedu/cad/mc4v2/render/assembly_iso.png
-render front /home/user/tfedu/cad/mc4v2/render/assembly_front.png
-render top /home/user/tfedu/cad/mc4v2/render/assembly_top.png
-render cell_zoom /home/user/tfedu/cad/mc4v2/render/detail_cell_zoom.png
-render supply /home/user/tfedu/cad/mc4v2/render/detail_supply.png
-render control_open /home/user/tfedu/cad/mc4v2/render/detail_control_open.png
-render optics /home/user/tfedu/cad/mc4v2/render/detail_optics.png
-render cell_exploded /home/user/tfedu/cad/mc4v2/render/cell_cell_exploded.png
+render iso cad/mc4v2/render/assembly_iso.png
+render front cad/mc4v2/render/assembly_front.png
+render top cad/mc4v2/render/assembly_top.png
+render cell_zoom cad/mc4v2/render/detail_cell_zoom.png
+render supply cad/mc4v2/render/detail_supply.png
+render control_open cad/mc4v2/render/detail_control_open.png
+render optics cad/mc4v2/render/detail_optics.png
+render cell_exploded cad/mc4v2/render/cell_cell_exploded.png
 done 14.2s

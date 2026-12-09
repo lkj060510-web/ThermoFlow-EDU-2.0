@@ -51,10 +51,11 @@ def void():
 
 def mu():
     r = rd("mu_calibration.csv"); cal = [x for x in r if x["step"] == "calibration"]; pr = [x for x in r if x["step"] == "prediction"]
-    t = tbl(["단계", "조건", "셀", "온도 [°C]", "추정 k / 실제 충전 [s]", "보정 전 오차", "보정 후 오차", "비고"],
+    t = tbl(["단계", "영상 조건", "셀", "온도 [°C]", "추정 k (보정) / 실제 충전 시간 [s] (예측)", "보정 전 오차", "보정 후 오차", "비고"],
             [["보정", COND.get(x["cond"], x["cond"]), x["cell"], f(x["T_C"], 0), f(x["k_hat"], 3) + f" (실제 {x['k_true']})" if x["k_hat"] else "—", "", "", x["note"] or f"오차 {f(x['k_err_pct'])} %"] for x in cal]
-            + [["예측", "정상", x["cell"], f(x["T_C"], 0), f(x["t_true_s"]), f"{f(x['err_uncal_pct'])} %", f"{f(x['err_cal_pct'])} %", ""] for x in pr])
-    eu = [abs(float(x["err_uncal_pct"])) for x in pr]; ec = [abs(float(x["err_cal_pct"])) for x in pr]
+            + [["예측 (보정 조건)" if x["split"] == "cal" else "예측 (검증)", "정상", x["cell"], f(x["T_C"], 0), f(x["t_true_s"]), f"{f(x['err_uncal_pct'])} %", f"{f(x['err_cal_pct'])} %", ""] for x in pr])
+    pv = [x for x in pr if x["split"] != "cal"]
+    eu = [abs(float(x["err_uncal_pct"])) for x in pv]; ec = [abs(float(x["err_cal_pct"])) for x in pv]
     kh = [x for x in cal if x["k_hat"]][0]
     text = (f"정상 영상 하나로 추정한 k 는 {f(kh['k_hat'], 3)} 으로 실제 값 {kh['k_true']} 과 {abs(float(kh['k_err_pct'])):.1f} % 차이다. 이를 보정에 쓰지 않은 세 조건에 적용하자 충전 시간 예측 오차가 "
             f"{min(eu):.1f}–{max(eu):.1f} % 에서 {min(ec):.1f}–{max(ec):.1f} % 로 줄었다. 반사광 영상은 2–8 mm 구간 선단 출력이 부족해 보정을 보류했다. 품질이 낮은 영상으로 모델을 바꾸지 않도록 한 것이다.")

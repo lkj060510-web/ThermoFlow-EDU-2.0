@@ -32,6 +32,6 @@ cell {'cell': 'G300-inline-d0.8-p2', 'gap_um': 300.0, 'array': 'inline', 'T_C': 
 cell {'cell': 'G300-inline-d0.8-p2', 'gap_um': 300.0, 'array': 'inline', 'T_C': 65.0, 'n_bumps': 90, 'phi': 0.1257, 't_complete_2D_s': np.float64(5.796), 't_1D_homog_s': 4.901, 't_midterm_model_s': 8.36, 'void_pct': np.float64(6.729), 'skew_mid_mm': np.float64(2.25), 'mass_err': np.float64(8.83553460797616e-14), 'wall_s': 27.5}
 cell {'cell': 'G300-staggered-d0.8-p2', 'gap_um': 300.0, 'array': 'staggered', 'T_C': 45.0, 'n_bumps': 95, 'phi': 0.1451, 't_complete_2D_s': np.float64(11.111), 't_1D_homog_s': 9.099, 't_midterm_model_s': 8.36, 'void_pct': np.float64(4.589), 'skew_mid_mm': np.float64(2.75), 'mass_err': np.float64(1.8446983371479587e-13), 'wall_s': 33.4}
 cell {'cell': 'G300-staggered-d0.8-p2', 'gap_um': 300.0, 'array': 'staggered', 'T_C': 65.0, 'n_bumps': 95, 'phi': 0.1451, 't_complete_2D_s': np.float64(5.983), 't_1D_homog_s': 4.9, 't_midterm_model_s': 8.36, 'void_pct': np.float64(4.554), 'skew_mid_mm': np.float64(2.75), 'mass_err': np.float64(8.480199123284517e-14), 'wall_s': 33.3}
-/home/user/tfedu/scripts/run_flow.py:83: UserWarning: Glyph 181 (\N{MICRO SIGN}) missing from font(s) NanumGothic.
+scripts/run_flow.py:83: UserWarning: Glyph 181 (\N{MICRO SIGN}) missing from font(s) NanumGothic.
   fig.tight_layout(); fig.savefig(os.path.join(FIG, "flow_front_200um.png")); plt.close(fig)
 done

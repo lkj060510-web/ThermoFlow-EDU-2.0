@@ -35,6 +35,6 @@ RDIS BUS 0 470
 .tran 1m 20 uic
 .control
 run
-wrdata /home/user/tfedu/spice/out_revE2.txt V(BUS) V(q) V(CH1) V(edm) V(arm)
+wrdata out_revE2.txt V(BUS) V(q) V(CH1) V(edm) V(arm)
 .endc
 .end

@@ -135,7 +135,9 @@ def table(path, cols, cap, where=None, nd=3):
     rows = rd(path)
     if where: rows = [r for r in rows if where(r)]
     md = ["| " + " | ".join(h for _, h in cols) + " |", "|" + "---|" * len(cols)]
-    md += ["| " + " | ".join(fnum(r.get(c, ""), nd) for c, _ in cols) + " |" for r in rows]
+    TEXT = {"version", "controller", "supply_hw", "geometry", "rev", "split", "label", "case", "mode", "cell", "array", "study", "cond", "method", "quantity", "note",
+            "tag", "condition", "kind", "fan_case", "step", "config", "best_label", "completed", "new_detected", "composite_detected", "composite_root_ok"}
+    md += ["| " + " | ".join((r.get(c, "") or "—") if c in TEXT else fnum(r.get(c, ""), nd) for c, _ in cols) + " |" for r in rows]
     return md + ["", f": {cap}", ""]
 
 
@@ -157,7 +159,7 @@ def analysis_book():
           "수지 점도는 온도의 지수함수(Arrhenius 형), 표면장력은 온도의 일차식으로 둔 가정값이다. 접촉각 θ 와 함께 모세관 압력 2γcosθ/h 를 만든다.", ""]
     md += table(V + "fluid_viscosity.csv", [("T_C", "온도 [°C]"), ("mu_Pas", "점도 μ [Pa·s]"), ("gamma_Nm", "표면장력 γ [N/m]")], "수지 물성 (가정값)", nd=4)
     md += ["# 3. Capillary Flow · 모세관 유동", "", "## 3.1 Model", "",
-           "간극 h 의 평판 사이 흐름을 Hele-Shaw 근사(깊이 평균 속도 u = −h²/12μ ∇p)로 풀고, 유체 영역은 셀별 충전률 f 로 추적한다. 범프는 유동이 통과하지 못하는 셀로, 선단의 모세관 압력은 경계 조건으로 둔다. 공급부(개방 저장부)와 결합해 저장 유량이 부족하면 선단 진행이 공급량으로 제한된다.", "",
+           "간극 h 의 평판 사이 흐름을 Hele-Shaw 근사(깊이 평균 속도 u = −h²/12μ ∇p)로 풀고, 유체 영역은 셀별 충전률 f 로 추적한다. 부분 높이 범프 위는 국부 간극 h − h_b 로 흐르게 하고 셀 사이 컨덕턴스는 조화평균으로 잇는다. 선단의 모세관 압력 −2γcosθ/h 를 경계 조건으로 두고, 접촉각에는 공간 분산(σ 6°)을 준다. 출구와 끊긴 미충전 영역은 보이드로 판정한다. 공급부(개방 저장부)와 결합해 저장 유량이 부족하면 선단 진행이 공급량으로 제한된다.", "",
            "## 3.2 Verification", ""]
     md += table(V + "flow_model_verification.csv", [("study", "검증 항목"), ("cell", "셀"), ("df_max", "Δf 상한"), ("dx_mm", "격자 [mm]"), ("t_fill_s", "충전 시간 [s]"),
                                                      ("t_analytic_s", "해석해 [s]"), ("rel_diff", "상대 차이"), ("solver_mass_err", "질량 오차"), ("coupled_volume_err_pct", "결합 체적 오차 [%]")], "유동 해석기 검증")
@@ -241,10 +243,10 @@ def validation_report():
     md += ["![온도 제어](validation/figures/control_midterm_temperature.png){width=86%}", "", "# 5. Precision Dispensing · 정밀 공급 (V02)", ""]
     md += table(V + "control_midterm_supply.csv", [("version", "버전"), ("q_uL_min", "유량 [µL/min]"), ("first_delivery_s", "첫 토출 [s]"), ("max_60s_err_pct", "60 s 최대 오차 [%]"), ("over_delivery_uL", "과토출 [µL]"), ("over_delivery_pct", "과토출 [%]")], "정밀 공급 결과")
     md += ["![정밀 공급](validation/figures/control_midterm_supply.png){width=86%}", "", "# 6. Flow Model · 유동 모델 (V03–V04)", ""]
-    md += table(V + "flow_model_verification.csv", [("study", "항목"), ("cell", "셀"), ("dx_mm", "격자 [mm]"), ("t_fill_s", "충전 [s]"), ("t_analytic_s", "해석해 [s]"), ("rel_diff", "상대 차이"), ("coupled_volume_err_pct", "결합 체적 오차 [%]")], "유동 해석기 검증")
+    md += table(V + "flow_model_verification.csv", [("study", "항목"), ("cell", "셀"), ("df_max", "Δf 상한"), ("dx_mm", "격자 [mm]"), ("t_fill_s", "충전 [s]"), ("t_analytic_s", "해석해 [s]"), ("rel_diff", "상대 차이"), ("coupled_volume_err_pct", "결합 체적 오차 [%]")], "유동 해석기 검증")
     md += table(V + "flow_9cells.csv", [("cell", "셀"), ("T_C", "온도 [°C]"), ("t_complete_2D_s", "2D 충전 [s]"), ("t_1D_homog_s", "1D [s]"), ("void_pct", "보이드 [%]")], "표준 셀 9종")
     md += ["# 7. Vision · 영상 (V05–V07)", ""]
-    md += table(V + "vision2_tracking_summary.csv", [("split", "구분"), ("cond", "조건"), ("v1_output_pct", "1.0 출력 [%]"), ("v1_MAE_mm", "1.0 MAE [mm]"), ("v2_output_pct", "2.0 출력 [%]"), ("v2_MAE_mm", "2.0 MAE [mm]"), ("v2_wrong_gt1mm", "2.0 오출력")], "선단 추적 (조정용 tune / 시험용 test 분리)")
+    md += table(V + "vision2_tracking_summary.csv", [("split", "구분"), ("cond", "조건"), ("v1_output_pct", "1.0 출력 [%]"), ("v1_MAE_mm", "1.0 MAE [mm]"), ("v2_output_pct", "2.0 출력 [%]"), ("v2_MAE_mm", "2.0 MAE [mm]"), ("v2_wrong_gt1mm", "2.0 오출력")], "선단 추적 (조정용 tune / 처음 쓰는 검증용 valid_new 분리)")
     md += table(V + "vision2_void_summary.csv", [("split", "구분"), ("method", "방법"), ("frames", "프레임"), ("pixel_precision", "화소 정밀도"), ("pixel_recall", "화소 재현율"), ("pixel_F1", "F1"), ("obj_precision", "객체 정밀도"), ("obj_recall", "객체 재현율")], "보이드 검출")
     md += table(V + "mu_calibration.csv", [("step", "단계"), ("cond", "조건"), ("cell", "셀"), ("T_C", "온도 [°C]"), ("k_hat", "보정 계수"), ("err_uncal_pct", "보정 전 오차 [%]"), ("err_cal_pct", "보정 후 오차 [%]"), ("note", "비고")], "점도 보정")
     md += ["# 8. Safety · 고장 주입 (V08)", ""]

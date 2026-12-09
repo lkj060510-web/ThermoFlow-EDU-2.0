@@ -1,6 +1,6 @@
 (export (version "E")
   (design
-    (source "/home/user/tfedu/electronics/kicad/ThermoFlow2_RevG/ThermoFlow2_RevG.kicad_sch")
+    (source "ThermoFlow2_RevG.kicad_sch")
     (date "Tue Dec  8 21:04:37 2026")
     (tool "Eeschema 7.0.11+dfsg-1build4")
     (sheet (number "1") (name "/") (tstamps "/")

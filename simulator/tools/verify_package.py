@@ -115,7 +115,7 @@ async def precision_mode(p):
         b = await p.chromium.launch(executable_path=CHROME, args=ARGS); pg = await b.new_page(viewport={"width": 1680, "height": 1050})
         await pg.goto("http://127.0.0.1:8766/"); await pg.wait_for_timeout(4000); await pg.click("button[data-tab=py]"); await pg.wait_for_timeout(800)
         stat = await pg.inner_text("#pyStat"); await pg.evaluate("setTimeout(()=>document.getElementById('pyRun').click(),0)")
-        for _ in range(180):
+        for _ in range(480):
             if await pg.evaluate("!!TF.pyResult"): break
             await pg.wait_for_timeout(1000)
         r = await pg.evaluate("TF.pyResult"); await pg.evaluate("document.querySelector('#tabs').scrollIntoView()"); await pg.wait_for_timeout(300)

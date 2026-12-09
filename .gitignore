@@ -14,3 +14,5 @@ analysis/thermal/runs/*.inp
 analysis/thermal/runs/*.dat
 analysis/thermal/runs/*.12d
 simulator/dist/
+docs/report/final/report_final.html
+docs/report/final/report_final.md

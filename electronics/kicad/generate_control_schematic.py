@@ -100,3 +100,5 @@ for cmd in (["kicad-cli", "sch", "export", "netlist", "--format", "kicadsexpr", 
             ["kicad-cli", "sch", "export", "pdf", "-o", os.path.join(D, NAME + "_schematic.pdf"), SCH],
             ["kicad-cli", "sch", "export", "svg", "-o", D, SCH]):
     r = subprocess.run(cmd, capture_output=True, text=True); print("$", " ".join(cmd[:4]), "->", r.returncode, (r.stdout + r.stderr).strip()[:300])
+_net = os.path.join(D, NAME + ".net")   # 넷리스트의 원본 경로를 상대 경로로 (배포 파일에 절대 경로를 남기지 않음)
+if os.path.exists(_net): open(_net, "w").write(open(_net).read().replace(SCH, os.path.basename(SCH)))

@@ -49,14 +49,14 @@ def netlist(rev):
     if e2:
         s += ["RDIS BUS 0 470"]
     s += [".tran 1m 20 uic", ".control", "run",
-          f"wrdata {HERE}/out_rev{rev}.txt V(BUS) V(q) V(CH1) V(edm) V(arm)", ".endc", ".end"]
+          f"wrdata out_rev{rev}.txt V(BUS) V(q) V(CH1) V(edm) V(arm)", ".endc", ".end"]
     return "\n".join(s) + "\n"
 
 rows = []
 for rev in ("D", "E2"):
     path = os.path.join(HERE, f"safety_rev{rev}.cir")
     open(path, "w").write(netlist(rev))
-    p = subprocess.run(["ngspice", "-b", path], capture_output=True, text=True)
+    p = subprocess.run(["ngspice", "-b", os.path.basename(path)], capture_output=True, text=True, cwd=HERE)   # 출력 파일을 상대 경로로 쓴다
     open(os.path.join(HERE, f"safety_rev{rev}.log"), "w").write(p.stdout + p.stderr)
     d = np.loadtxt(os.path.join(HERE, f"out_rev{rev}.txt"))
     t, vbus, q = d[:, 0], d[:, 1], d[:, 3]

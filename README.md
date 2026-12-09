@@ -38,7 +38,7 @@ ThermoFlow-EDU 2.0 은 Capillary Underfill(CUF) 공정을 학생이 직접 예�
 # 가상 실험실만: 설치 없이 HTML 을 연다
 open simulator/dist/ThermoFlow2_Simulator.html          # Windows: 더블클릭
 
-# Python 정밀 계산 모드 (0.2 mm 격자)
+# Python 정밀 계산 모드 (0.25 mm 격자)
 pip install -r requirements.txt
 python simulator/server.py                               # http://127.0.0.1:8765
 

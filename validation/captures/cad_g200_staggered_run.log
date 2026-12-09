@@ -1,12 +1,12 @@
 [CadQuery 2.8.0] config=g200_staggered gap=200 um pattern=staggered bumps=25
-STEP saved: /home/user/tfedu/cad/cell_render/g200_staggered.step (184606 bytes)
+STEP saved: cad/cell_render/g200_staggered.step (184606 bytes)
   substrate  solids=1 bbox X[-15.00,15.00] Y[-5.00,25.00] Z[-2.000,0.000] vol=1800.000 mm3
   spacer_L   solids=1 bbox X[-13.00,-10.00] Y[-5.00,25.00] Z[0.000,0.200] vol=18.000 mm3
   spacer_R   solids=1 bbox X[10.00,13.00] Y[-5.00,25.00] Z[0.000,0.200] vol=18.000 mm3
   quartz     solids=1 bbox X[-13.00,13.00] Y[-3.00,23.00] Z[0.200,4.200] vol=2704.000 mm3
   bumps      solids=25 bbox X[-8.65,8.40] Y[1.35,16.65] Z[0.000,0.065] vol=2.157 mm3
-render saved: /home/user/tfedu/cad/cell_render/g200_staggered_assembled.png
-render saved: /home/user/tfedu/cad/cell_render/g200_staggered_top_bumps.png
-render saved: /home/user/tfedu/cad/cell_render/g200_staggered_closeup_bumps.png
-render saved: /home/user/tfedu/cad/cell_render/g200_staggered_exploded.png
+render saved: cad/cell_render/g200_staggered_assembled.png
+render saved: cad/cell_render/g200_staggered_top_bumps.png
+render saved: cad/cell_render/g200_staggered_closeup_bumps.png
+render saved: cad/cell_render/g200_staggered_exploded.png
 elapsed 10.6 s

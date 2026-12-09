@@ -70,9 +70,11 @@ def main():
          ["src/thermoflow/optimize.py", "src/thermoflow/hs2d.py", "validation/scripts/bump_optimization_and_recommendation.py", "validation/scripts/optimization_verification.py"],
          ["opt_bump_array.csv", "opt_bump_best.json", "opt_reverification.csv", "recommend_result.json", "recommend_independent_check.csv"])]:
         d = D(n); cp(R("docs", "books", doc), d)
-        for f in code: cp(R(f), os.path.join(d, "code_snapshot"))
-        for f in res: cp(R("validation", "results", f), os.path.join(d, "results"))
-        readme(d, n, [f"- {doc}: 알고리즘 설명과 결과 요약", "- code_snapshot/: 제출 시점 코드 사본 (원본·이력은 GitHub 저장소)", "- results/: 결과 요약 파일 (전체 원시 데이터는 10_Validation)"])
+        for f in code:
+            if f.startswith("src/"): cp(R(f), os.path.join(d, "code_snapshot"))   # 검증 스크립트·결과는 10_Validation에 한 번만 둔다
+        readme(d, n, [f"- {doc}: 알고리즘 설명과 결과 요약", "- code_snapshot/: 핵심 알고리즘 모듈 사본 (원본·이력은 GitHub 저장소)",
+                      "- 검증 스크립트: 10_Validation/Test_Code/validation_scripts/ (" + ", ".join(os.path.basename(f) for f in code if not f.startswith("src/")) + ")",
+                      "- 결과 파일: 10_Validation/Summary_Data·Raw_Data/ (" + ", ".join(res) + ")"])
     # 09 시뮬레이터
     d = D("09_Executable_Simulator"); shutil.copytree(PKG, d, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     # 10 검증
