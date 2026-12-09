@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThermoFlow 공정 조건 실습실</title>
+<meta name="claude:search" content="ThermoFlow-EDU 2.0 capillary underfill 공정 조건 실습 페이지. Gap, bump array, temperature, supply rate, reservoir volume 을 바꿔 2D Hele-Shaw 충전 모델을 브라우저에서 직접 실행하고, 충전 선단 지도·fill time·void·preheat 그래프를 본다. 보고서와 같은 navy·teal 표와 KPI 카드 스타일의 가상 실험 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+<style>
+/* VOICE work: 기술 보고서의 연장, 차분하고 정확하게
+   IDEA ThermoFlow-EDU 2.0 최종 기술 보고서의 지면을 그대로 운전 화면으로 옮긴 실험 노트
+   PICTURE 20 × 20 mm 관찰 셀을 위에서 본 충전 지도 (수지 선단, bump, void) 가 실시간으로 채워짐
+   COLOUR 흰 바탕, navy #1f3a5f 제목·표머리, teal #1f7a7a 수지·강조, orange #d9822b void·한계, blue/purple 보조
+   TYPE Nanum Gothic (보고서 NanumBarunGothic 대체) + Nanum Gothic Coding 숫자
+   LAYOUT 넓은 화면: 조건 패널 | 충전 지도 | KPI 열, 아래 그래프 3개, 실험·기록, 모델·검증. 폰: 제목, 지도, 조건, KPI */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e151d);--ink:light-dark(#1b1f24,#e4ebf2);--mut:light-dark(#44505c,#9fb0c0);
+--navy:light-dark(#1f3a5f,#a9c8ea);--navyf:light-dark(#1f3a5f,#22405f);--teal:light-dark(#1f7a7a,#48b3ad);--blue:light-dark(#2c5d8f,#6c9fd6);
+--pur:light-dark(#6b4f8a,#a88cc9);--org:light-dark(#d9822b,#e8994a);--rule:light-dark(#d6dde4,#2a3846);--zeb:light-dark(#f4f7fa,#131e29);
+--pan:light-dark(#fbfcfd,#121c26);--note:light-dark(#eef6f5,#10242a);--lim:light-dark(#fdf3ec,#2a1d12);--glass:light-dark(#e9eff4,#1a2632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Nanum Gothic','NanumBarunGothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all}
+.num,.k b,td.n,input[type=number]{font-family:'Nanum Gothic Coding','Nanum Gothic',monospace;font-variant-numeric:tabular-nums}
+.bandtop{height:9px;background:linear-gradient(90deg,#1f3a5f,#1f7a7a)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+header.wrap{padding-top:22px;padding-bottom:6px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;border-bottom:2.2pt solid var(--navy)}
+h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--navy);font-weight:800;text-wrap:balance}
+h1 small{display:block;font-size:16px;letter-spacing:0;color:var(--teal);font-weight:700;margin-top:6px}
+.sim{font-size:14px;color:var(--mut);max-width:30em;margin:0 0 4px}
+h2{font-size:21px;color:var(--navy);margin:34px 0 12px;padding-left:9px;border-left:4px solid var(--teal);line-height:1.3}
+h3{font-size:16px;margin:16px 0 6px;color:var(--ink)}
+h3::before{content:"■ ";color:var(--teal);font-size:11px}
+p{margin:0 0 .6em}
+.main{display:grid;gap:18px;margin-top:18px;grid-template-columns:300px minmax(0,1fr) 250px;grid-template-areas:"ctl map kpi"}
+.ctl{grid-area:ctl}.mapbox{grid-area:map}.kpis{grid-area:kpi}
+@media(max-width:1080px){.main{grid-template-columns:290px minmax(0,1fr);grid-template-areas:"ctl map" "kpi kpi"}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.main{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "ctl" "kpi"}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{border:1px solid var(--rule);background:var(--pan);padding:14px}
+.ctl label.f{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:12px 0 5px}
+.ctl label.f:first-child{margin-top:0}
+.ctl label.f span{float:right;font-weight:400;color:var(--ink);font-family:'Nanum Gothic Coding',monospace}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--navy)}
+.seg button{font:inherit;font-size:14px;min-height:40px;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;padding:4px 2px}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--navyf);color:#fff;font-weight:700}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.seg.arr button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:12.5px}
+.seg.arr svg{width:30px;height:22px}
+input[type=range]{width:100%;accent-color:#1f7a7a;height:28px;margin:0}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.btn.pri{background:#1f7a7a;border-color:#1f7a7a;color:#fff;width:100%;margin-top:14px;font-size:17px}
+.btn.pri.stop{background:#d9822b;border-color:#d9822b}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.45}
+.mapbox{display:flex;flex-direction:column;gap:8px}
+.mapfig{position:relative;aspect-ratio:1/1;max-height:620px;width:100%;margin:0 auto}
+.mapfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;color:var(--mut)}
+.maphead b{color:var(--ink)}
+.prog{height:6px;background:var(--glass)}
+.prog i{display:block;height:100%;width:0;background:#1f7a7a;transition:width .15s}
+.replay{display:flex;gap:10px;align-items:center}
+.replay .btn{min-height:36px;padding:4px 12px;font-size:14px;white-space:nowrap;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:4px;border:1px solid var(--rule)}
+.kpis{display:grid;gap:8px;align-content:start}
+.k{border:1px solid var(--rule);border-top:3px solid var(--teal);background:var(--pan);padding:8px 10px}
+.k p{margin:0;font-size:13px;color:var(--mut);line-height:1.35}
+.k b{display:block;font-size:clamp(20px,2.3vw,25px);color:var(--navy);line-height:1.2;margin:2px 0;white-space:nowrap}
+.k b small{font-size:13px;color:var(--mut);font-weight:400;margin-left:3px}
+.k.warn{border-top-color:var(--org)}
+.k.cyc{border-top-color:var(--blue)}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart h3{margin-top:0}
+.fig{position:relative;height:240px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:12.5px;fill:var(--mut);font-family:'Nanum Gothic',sans-serif}
+.fig .lb{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:13.5px;color:var(--mut);margin:6px 0 0;line-height:1.5}
+.cap b{color:var(--teal)}
+.exps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.exp{border:1px solid var(--rule);background:var(--pan);padding:12px;display:flex;flex-direction:column;gap:6px}
+.exp b{color:var(--navy)}
+.exp p{font-size:14px;color:var(--mut);margin:0;flex:1;line-height:1.5}
+.exp .btn{min-height:40px;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:4px 0 10px}
+caption{caption-side:top;text-align:left;font-size:14px;color:var(--mut);padding-bottom:6px}
+caption b{color:var(--teal)}
+thead tr{background:var(--navyf)}
+th{color:#fff;text-align:left;padding:7px 8px;font-weight:700;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--zeb)}
+tbody tr:last-child td{border-bottom:2px solid var(--navy)}
+#hist{min-width:860px}
+#par{min-width:640px}
+tbody tr.sel{outline:2px solid var(--teal);outline-offset:-2px}
+td .x{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;min-height:32px}
+.bars{display:grid;gap:6px;margin:8px 0 4px}
+.bar{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:13.5px}
+.bar .t{display:flex;height:18px;background:var(--glass)}
+.bar .t i{display:block;height:100%}
+.bar .v{text-align:right;font-family:'Nanum Gothic Coding',monospace;white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+.note{background:var(--note);border-left:3px solid var(--teal);padding:9px 12px;margin:8px 0 12px;font-size:15px}
+.limit{background:var(--lim);border-left:3px solid var(--org);padding:9px 12px;margin:8px 0 12px;font-size:15px}
+.note p:last-child,.limit p:last-child{margin:0}
+.eq{font-family:'Nanum Gothic Coding',monospace;font-size:14.5px;background:var(--zeb);border-left:3px solid var(--navy);padding:8px 12px;margin:6px 0 10px;overflow-x:auto;white-space:pre}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.tools .btn{min-height:38px;font-size:14px}
+footer{margin-top:40px;border-top:2.2pt solid var(--navy);padding:14px 0 30px;font-size:13.5px;color:var(--mut)}
+code{font-family:'Nanum Gothic Coding',monospace;font-size:.92em;background:var(--zeb);padding:0 3px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="bandtop"></div>
+<header class="wrap">
+  <h1>공정 조건 실습실<small>ThermoFlow-EDU 2.0 · Capillary underfill 2D Hele-Shaw 모델 직접 실행</small></h1>
+  <p class="sim">조건을 정하고 실행하면 저장소의 유동·예열·공급 모델이 이 브라우저 안에서 계산됩니다. 화면의 모든 수치는 시뮬레이션값입니다.</p>
+</header>
+
+<main class="wrap">
+<section class="main">
+  <div class="ctl panel" id="ctl">
+    <label class="f">Gap (상·하판 간극)</label>
+    <div class="seg" id="gapSeg"><button data-v="100">100 µm</button><button data-v="200">200 µm</button><button data-v="300">300 µm</button></div>
+    <label class="f">Bump array</label>
+    <div class="seg arr" id="cellSeg"></div>
+    <label class="f" for="T">Temperature (셀 설정 온도) <span id="Tv"></span></label>
+    <input type="range" id="T" min="25" max="65" step="5">
+    <label class="f" for="Q">Supply rate (시린지 명령 유량) <span id="Qv"></span></label>
+    <input type="range" id="Q" min="0" max="8" step="1">
+    <label class="f" for="V0">Reservoir 초기 저장량 <span id="V0v"></span></label>
+    <input type="range" id="V0" min="40" max="300" step="5">
+    <label class="f">제어·공급 로직</label>
+    <div class="seg" id="logicSeg"><button data-v="1.0">1.0 선행 장비</button><button data-v="2.0">2.0 최종</button></div>
+    <label class="f">계산 격자</label>
+    <div class="seg" id="dxSeg"><button data-v="0.4">0.4 mm 표준</button><button data-v="0.8">0.8 mm 빠름</button></div>
+    <p class="hint" id="dxHint"></p>
+    <button class="btn pri" id="run">실행</button>
+    <p class="hint" id="cellV"></p>
+  </div>
+
+  <div class="mapbox">
+    <div class="maphead"><span id="mapCond"></span><span>t = <b class="num" id="mapT">0.0</b> s · fill <b class="num" id="mapF">0.0</b> %</span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="mapfig"><canvas id="map"></canvas></div>
+    <div class="replay"><button class="btn" id="play" disabled>다시 보기</button><input type="range" id="scrub" min="0" max="0" value="0" disabled aria-label="시간 이동"></div>
+    <div class="legend"><span><i style="background:#1f7a7a"></i>수지 (fill = 1)</span><span><i style="background:#8cc5c2"></i>선단 셀 (0 &lt; fill &lt; 1)</span><span><i style="background:#d9822b"></i>Void (vent 와 끊긴 미충전 영역)</span><span><i style="background:transparent;border:1.5px solid #2c5d8f;border-radius:50%"></i>Bump</span></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<h2>실행 결과 그래프</h2>
+<div class="charts">
+  <div class="chart"><h3>선단 위치 x(t)</h3><div class="fig"><svg id="cFront"></svg></div><p class="cap"><b>실선</b> 등가 선단 위치 (충전 면적 ÷ 폭), <b>음영</b> 선단 최소–최대, <b>점선</b> Washburn 1D 예측 (bump 없음, 공급 충분).</p></div>
+  <div class="chart"><h3>Reservoir 저장량 V(t)</h3><div class="fig"><svg id="cRes"></svg></div><p class="cap">점선은 V<sub>min</sub> = 60 µL. 이 아래에서는 셀 유입이 공급 유량에 묶입니다 (supply-limited).</p></div>
+  <div class="chart"><h3>Preheat 셀 온도 T(t)</h3><div class="fig"><svg id="cPre"></svg></div><p class="cap">2극 플랜트 + 선택한 제어기. 음영은 설정값 ±0.5 °C, 이 범위를 60 s 유지하기 시작한 시각이 정착 시간입니다.</p></div>
+</div>
+
+<h2>실험 묶음 실행</h2>
+<p>보고서와 실습 매뉴얼의 학생 실험을 한 번에 돌립니다. 한 조건은 표준 격자에서 약 5–10 s 걸리고, 결과는 아래 기록 표에 쌓입니다.</p>
+<div class="exps" id="exps"></div>
+
+<h2>실행 기록과 비교</h2>
+<div class="tools"><button class="btn" id="copyCsv">CSV 복사</button><button class="btn" id="clear">기록 지우기</button><span class="hint" id="copyMsg"></span></div>
+<div class="bars" id="bars"></div>
+<p class="cap"><b style="color:var(--blue)">파랑</b> preheat 정착, <b>teal</b> 충전 완료 (영상 8 프레임 확인 0.8 s 포함). 막대 합계가 사이클 시간입니다. 행을 누르면 그 실행을 지도에 다시 띄웁니다.</p>
+<div class="scroll"><table id="hist"><thead><tr><th>#</th><th>Gap</th><th>Array</th><th class="n">T °C</th><th class="n">Q µL/min</th><th class="n">V₀ µL</th><th>로직</th><th class="n">Fill time s</th><th class="n">Void %</th><th class="n">Preheat s</th><th class="n">Cycle s</th><th class="n">첫 토출 s</th><th class="n">공급 제한 s</th><th></th></tr></thead><tbody></tbody></table></div>
+
+<h2>모델과 검증</h2>
+<div class="two">
+<div>
+<h3>이 페이지가 푸는 식</h3>
+<p>관찰 셀은 20 × 20 mm, 입구는 왼쪽 가장자리 (개방 reservoir), vent 는 오른쪽입니다. 간극 h 사이의 유동은 Hele-Shaw 근사로 풀고, 부분 높이 bump (CAD 65 µm, optimized 25 µm) 위에서는 국부 간극 h − h<sub>b</sub> 로 흐릅니다.</p>
+<div class="eq">q = −(h³ / 12μ) ∇p        ∇·q = 0   (충전 영역)
+p_front = −P_c,  P_c = 2γ cos θ / h
+μ(T) = μ_ref · exp[B (1/T − 1/T_ref)]
+γ(T) = γ₀ + (dγ/dT)(T − 25 °C)</div>
+<div class="scroll"><table><caption><b>표 1.</b> 유체·셀 파라미터 (<code>src/thermoflow/materials.py</code>)</caption><thead><tr><th>항목</th><th class="n">값</th></tr></thead><tbody id="ptab"></tbody></table></div>
+<p>선단은 pseudo-VOF 로 셀마다 fill 0–1 을 적분하고, vent 와 끊긴 미충전 영역을 void 로 고정합니다. 접촉각에는 표준편차 6° 의 공간 상관 잡음 (seed 3) 을 넣어 선단 불균일과 void 를 만듭니다. 공급은 백래시·강성·정지/운동 마찰·1/16 microstep 을 넣은 시린지 모델이 reservoir 를 채우고, 2.0 로직은 reservoir 가 85 µL 아래로 내려가면 명령 유량을 올립니다 (상한 100 µL/min). 예열은 선행 장비에서 맞춘 2극 플랜트에 1.0 PI 또는 2.0 모델추종 PI 를 붙여 1 s 간격으로 계산합니다.</p>
+<div class="note"><p>코드는 <code>simulator/src/physics.js</code> (Python <code>thermoflow</code> 패키지의 JS 포팅, <code>tests/test_js_parity.py</code>) 를 그대로 쓰고, 연결 방식은 <code>validation/scripts/integrated_24_conditions.py</code> 의 B·C 모드를 따릅니다. 압력 방정식만 CG 반복 대신 skyline Cholesky 직접 해법으로 풀어 한 조건 계산을 약 26 s 에서 6 s 로 줄였고, 같은 조건에서 CG 결과와 fill time·void 가 소수 넷째 자리까지 같습니다.</p></div>
+</div>
+<div>
+<h3>Python 통합 시험과 비교</h3>
+<p>저장소의 중간고사 24조건 (gap 3 × 45/65 °C × 1/25 µL/min × reservoir 65/225 µL) 을 이 페이지 엔진으로 다시 계산해 <code>validation/results/integrated_24.csv</code> 와 맞춰 본 결과입니다.</p>
+<div id="parSum"></div>
+<details><summary>48개 조건 전체 보기</summary><div class="scroll"><table id="par"><thead><tr><th>조건</th><th>모드</th><th class="n">Fill s (Py)</th><th class="n">Fill s (이 페이지)</th><th class="n">차이</th><th class="n">Void % (Py)</th><th class="n">Void % (이 페이지)</th><th class="n">Preheat s</th></tr></thead><tbody></tbody></table></div></details>
+<div class="limit"><p>두 엔진의 차이는 접촉각 잡음 난수 (numpy 대 mulberry32) 와 공급–유동 결합 시점에서 생깁니다. 이 모델은 교육용 확대 셀 (bump 지름 0.8–1.3 mm) 을 다루며 실제 flip-chip 범프 규모나 실측으로 보정된 값이 아닙니다. 실물 제작·측정은 하지 않았습니다.</p></div>
+</div>
+</div>
+</main>
+<footer class="wrap">ThermoFlow-EDU 2.0 · 첨단패키징 기말 대체 과제 · 모델 코드: <code>src/thermoflow</code>, <code>simulator/src/physics.js</code>, 이 페이지: <code>simulator/process_lab</code></footer>
+
+<script id="engine">
+// ThermoFlow-EDU 2.0 — 브라우저용 물리 엔진 (Python thermoflow 패키지의 JS 포팅)
+// 동일 식·동일 파라미터 사용. tests/test_js_parity.py 가 Python 결과와 비교 검증한다.
+const FLUID = { muRef: 0.0543, TrefC: 45.0, B: 2811.0, gamma0: 0.030, dgdT: -1e-4, thetaDeg: 30.0 };
+const viscosity = (T) => FLUID.muRef * Math.exp(FLUID.B * (1 / (T + 273.15) - 1 / (FLUID.TrefC + 273.15)));
+const surfTension = (T) => FLUID.gamma0 + FLUID.dgdT * (T - 25.0);
+
+// ---------------------------------------------------------------- 셀 기하
+function bumpCenters(g) {
+  if (g.array === 'plain') return [];
+  if (g.centers) return g.centers;          // 설계 입력 CAD 범프 좌표 (솔버 좌표: x = Y_cad − 160, y = X_cad − 190)
+  const p = g.pitch, pts = [], dxRow = g.array === 'inline' ? p : p * Math.sqrt(3) / 2;
+  let x = g.margin + p / 2, row = 0;
+  while (x <= g.L - g.margin - g.d / 2 + 1e-9) {
+    const off = g.array === 'staggered' && row % 2 ? p / 2 : 0;
+    let y = p / 2 + off;
+    while (y <= g.W - g.d / 2 - 1e-9) { if (y >= g.d / 2) pts.push([x, y]); y += p; }
+    x += dxRow; row++;
+  }
+  return pts;
+}
+function rasterSolid(g, dx) {
+  const nx = Math.round(g.L / dx), ny = Math.round(g.W / dx), s = new Uint8Array(nx * ny), r2 = (g.d / 2) ** 2;
+  for (const [cx, cy] of bumpCenters(g))
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = (i + 0.5) * dx, y = (j + 0.5) * dx;
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r2) s[j * nx + i] = 1;
+    }
+  return { s, nx, ny };
+}
+
+// 결정론적 난수 (mulberry32) + 가우시안
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gaussField(nx, ny, sigma, corr, seed) {
+  const r = rng(seed), f = new Float64Array(nx * ny);
+  for (let k = 0; k < f.length; k++) { const u = 1 - r(), v = r(); f[k] = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  if (corr > 0) { // 분리형 박스-가우시안 평활 (3회 박스 ≈ 가우시안)
+    const rad = Math.max(1, Math.round(corr));
+    for (let pass = 0; pass < 3; pass++) {
+      const t = new Float64Array(f.length);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0; for (let k = -rad; k <= rad; k++) s += f[j * nx + ((i + k + nx) % nx)]; t[j * nx + i] = s / (2 * rad + 1); }
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let s = 0; for (let k = -rad; k <= rad; k++) s += t[((j + k + ny) % ny) * nx + i]; f[j * nx + i] = s / (2 * rad + 1); }
+    }
+    let m = 0, v = 0; for (const x of f) m += x; m /= f.length; for (const x of f) v += (x - m) ** 2; v = Math.sqrt(v / f.length) || 1;
+    for (let k = 0; k < f.length; k++) f[k] = (f[k] - m) / v;
+  }
+  return f.map((x) => Math.min(80, Math.max(5, FLUID.thetaDeg + sigma * x)));
+}
+
+// ---------------------------------------------------------------- 2D Hele-Shaw 충전 솔버 (pseudo-VOF, CG 압력해)
+class HS2D {
+  constructor(g, { dx = 0.4, thetaSigma = 6, seed = 1, Vmin = 5 } = {}) {
+    this.g = g; this.dx = dx; const R = rasterSolid(g, dx); Object.assign(this, R);
+    this.h = g.gap * 1e-6; this.dxm = dx * 1e-3;
+    // 부분 높이 범프 (설계 입력 CAD 65 µm): 막힌 기둥이 아니라 국부 간극 h − h_b 로 흐른다 (hs2d.py 와 같음)
+    this.hmap = new Float64Array(this.nx * this.ny).fill(this.h);
+    if (g.hb != null) { if (g.hb >= g.gap) throw new Error('bump height must be smaller than gap');
+      for (let k = 0; k < this.s.length; k++) if (this.s[k]) { this.hmap[k] = this.h - g.hb * 1e-6; this.s[k] = 0; } }
+    this.cellV = this.hmap.map((hh) => this.dxm * this.dxm * hh);
+    this.f = new Float64Array(this.nx * this.ny); this.void = new Uint8Array(this.nx * this.ny);
+    const th = gaussField(this.nx, this.ny, thetaSigma, 0.6 / dx, seed); this.cos = th.map((t) => Math.cos(t * Math.PI / 180));
+    this.nOpen = 0; for (const v of this.s) if (!v) this.nOpen++;
+    this.t = 0; this.Vmin = Vmin; this.done = false; this.steps = 0; this.lastVoid = 0; this.starved = false; this.Qin = 0;
+    this.p = new Float64Array(this.nx * this.ny);
+  }
+  // 한 스텝 진행 (최대 dtMax). T: 온도, V: 저장부 µL, Qsup: 공급 µL/min → {dt, Qcell}
+  step(T, V, Qsup, dtMax) {
+    const { nx, ny, s, f, hmap } = this, N = nx * ny, mu = viscosity(T), gam = surfTension(T);
+    const gc = hmap.map((hh) => hh ** 3 / (12 * mu));
+    const Gf = (a, b) => 2 * gc[a] * gc[b] / (gc[a] + gc[b]);   // 면 컨덕턴스 (조화평균)
+    const F = new Uint8Array(N), front = new Uint8Array(N);
+    for (let k = 0; k < N; k++) F[k] = !s[k] && f[k] >= 1 - 1e-12 ? 1 : 0;
+    let anyFront = false;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = j * nx + i; if (s[k] || F[k] || this.void[k]) continue;
+      if (i === 0 || (i > 0 && F[k - 1]) || (i < nx - 1 && F[k + 1]) || (j > 0 && F[k - nx]) || (j < ny - 1 && F[k + nx])) { front[k] = 1; anyFront = true; }
+    }
+    if (!anyFront) { this.done = true; return { dt: 0, Qcell: 0 }; }
+    const Pc = (k) => 2 * gam * this.cos[k] / hmap[k];
+    // 빈 선단 셀(f=0)에서 역류가 계산되면 그 셀을 이번 스텝 비투과로 두고 다시 푼다 (hs2d.py pin_empty_front 와 같음 → 체적 보존)
+    const fe = front.slice(); let qf, Qin;
+    for (let pin = 0; pin < 6; pin++) {
+      // 압력: 충전 셀 Laplace — 대각 우세 CG (Jacobi 전처리)
+      const idx = new Int32Array(N).fill(-1), list = []; for (let k = 0; k < N; k++) if (F[k]) { idx[k] = list.length; list.push(k); }
+      const n = list.length, diag = new Float64Array(n), rhs = new Float64Array(n);
+      const nb = (k) => { const i = k % nx, j = (k / nx) | 0, o = []; if (i < nx - 1) o.push(k + 1); if (i > 0) o.push(k - 1); if (j < ny - 1) o.push(k + nx); if (j > 0) o.push(k - nx); return o; };
+      const nbs = list.map(nb);
+      for (let a = 0; a < n; a++) {
+        const k = list[a];
+        for (const m of nbs[a]) { const G = Gf(k, m); if (F[m]) diag[a] += G; else if (fe[m]) { diag[a] += G; rhs[a] += G * -Pc(m); } }
+        if (k % nx === 0) diag[a] += 2 * gc[k]; // 입구 p=0
+      }
+      const x = new Float64Array(n); for (let a = 0; a < n; a++) x[a] = this.p[list[a]];
+      // 행렬을 CSR 로 미리 만들어 CG 반복에서 컨덕턴스를 다시 계산하지 않는다
+      const rp = new Int32Array(n + 1), ci = [], cv = [];
+      for (let a = 0; a < n; a++) { for (const m of nbs[a]) if (F[m]) { ci.push(idx[m]); cv.push(Gf(list[a], m)); } rp[a + 1] = ci.length; }
+      const CI = Int32Array.from(ci), CV = Float64Array.from(cv);
+      const Ax = (v, out) => { for (let a = 0; a < n; a++) { let sum = diag[a] * v[a]; for (let e = rp[a]; e < rp[a + 1]; e++) sum -= CV[e] * v[CI[e]]; out[a] = sum; } };
+      if (n) {
+        const r = new Float64Array(n), z = new Float64Array(n), q = new Float64Array(n), Ap = new Float64Array(n);
+        Ax(x, Ap); for (let a = 0; a < n; a++) r[a] = rhs[a] - Ap[a];
+        for (let a = 0; a < n; a++) z[a] = r[a] / diag[a]; q.set(z);
+        let rz = 0; for (let a = 0; a < n; a++) rz += r[a] * z[a];
+        const bn = Math.sqrt(rhs.reduce((u, v) => u + v * v, 0)) || 1;
+        for (let it = 0; it < 4 * n + 50; it++) {
+          Ax(q, Ap); let qAq = 0; for (let a = 0; a < n; a++) qAq += q[a] * Ap[a];
+          const al = rz / qAq; let rn = 0;
+          for (let a = 0; a < n; a++) { x[a] += al * q[a]; r[a] -= al * Ap[a]; rn += r[a] * r[a]; }
+          if (Math.sqrt(rn) / bn < 1e-10) break;
+          for (let a = 0; a < n; a++) z[a] = r[a] / diag[a];
+          let rz2 = 0; for (let a = 0; a < n; a++) rz2 += r[a] * z[a];
+          const be = rz2 / rz; rz = rz2; for (let a = 0; a < n; a++) q[a] = z[a] + be * q[a];
+        }
+        for (let a = 0; a < n; a++) this.p[list[a]] = x[a];
+      }
+      // 선단 유량
+      qf = new Float64Array(N); Qin = 0;
+      for (let k = 0; k < N; k++) if (fe[k]) {
+        const pf = -Pc(k);
+        for (const m of nb(k)) if (F[m]) qf[k] += Gf(k, m) * (this.p[m] - pf);
+        if (k % nx === 0) { const qd = 2 * gc[k] * (0 - pf); qf[k] += qd; Qin += qd; }
+      }
+      for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * gc[k] * (0 - this.p[k]); }
+      let bad = false; for (let k = 0; k < N; k++) if (fe[k] && f[k] <= 1e-9 && qf[k] < 0) { fe[k] = 0; bad = true; }
+      if (!bad) break;
+    }
+    let QinU = Qin * 1e9 * 60, scale = 1;
+    this.starved = V <= this.Vmin && QinU > Qsup;
+    if (this.starved && QinU > 0) scale = Qsup / QinU;
+    let rmax = 0, dtFill = Infinity;
+    for (let k = 0; k < N; k++) if (front[k]) {
+      const rate = qf[k] * scale / this.cellV[k]; rmax = Math.max(rmax, Math.abs(rate));
+      const tf = rate > 0 ? (1 - f[k]) / rate : rate < 0 ? f[k] / -rate : Infinity;
+      if (tf > 1e-12) dtFill = Math.min(dtFill, tf);
+    }
+    let dt = Math.min(rmax > 0 ? 0.35 / rmax : 1, Math.max(dtFill, 1e-6) * 1.0001, dtMax);
+    if (this.starved && Qsup <= 0) dt = dtMax;
+    for (let k = 0; k < N; k++) if (front[k]) f[k] = Math.min(1, Math.max(0, f[k] + qf[k] * scale / this.cellV[k] * dt));
+    this.t += dt; this.steps++; this.Qin = QinU * scale;
+    if (this.steps - this.lastVoid >= 5) { this.lastVoid = this.steps; this.detectVoids(); }
+    return { dt, Qcell: QinU * scale };
+  }
+  detectVoids() { // 출구(x=L)와 단절된 미충전 영역 → 보이드
+    const { nx, ny, s, f } = this, N = nx * ny, lab = new Int32Array(N).fill(0); let L = 0; const comps = [];
+    for (let k0 = 0; k0 < N; k0++) {
+      if (s[k0] || f[k0] >= 1 - 1e-12 || this.void[k0] || lab[k0]) continue;
+      L++; const st = [k0]; lab[k0] = L; let vent = false; const mem = [];
+      while (st.length) { const k = st.pop(); mem.push(k); const i = k % nx, j = (k / nx) | 0; if (i === nx - 1) vent = true;
+        for (const m of [i < nx - 1 ? k + 1 : -1, i > 0 ? k - 1 : -1, j < ny - 1 ? k + nx : -1, j > 0 ? k - nx : -1])
+          if (m >= 0 && !lab[m] && !s[m] && f[m] < 1 - 1e-12 && !this.void[m]) { lab[m] = L; st.push(m); } }
+      comps.push({ vent, mem });
+    }
+    if (comps.length > 1) for (const c of comps) if (!c.vent) for (const k of c.mem) this.void[k] = 1;
+  }
+  stats() {
+    const { nx, ny, s, f } = this; let fa = 0, va = 0, xmax = 0, xmin = 1e9;
+    for (let k = 0; k < f.length; k++) if (!s[k]) { fa += f[k]; if (this.void[k]) va++; }
+    for (let j = 0; j < ny; j++) { let last = 0; for (let i = 0; i < nx; i++) if (f[j * nx + i] >= 0.5) last = i + 1; xmax = Math.max(xmax, last * this.dx); xmin = Math.min(xmin, last * this.dx); }
+    const openPerCol = this.nOpen / nx;
+    return { xeq: fa / openPerCol * this.dx, fill: fa / this.nOpen, voidPct: va / this.nOpen * 100, xmin, xmax };
+  }
+}
+
+// ---------------------------------------------------------------- 안전 감독기 (상태기계 + 래치 + 감시형 리셋, 2.0 / 최종 개선 제어회로)
+const FAULTS = { ESTOP: '비상정지', INTERLOCK: '커버 열림', OVERTEMP: '과열', SENSOR: '온도센서 이상', COOLING: '냉각 이상', MOTOR: '모터 탈조', COMM: '통신 두절', VISION: '영상 추적 실패', SUPPLY: '공급 부족', EDM: '접점 용착', RESET_STUCK: '리셋 고착', GUARD: '가드 채널 불일치' };
+const PRIO = Object.keys(FAULTS);
+class Supervisor {
+  constructor(v2 = true) { this.v2 = v2; this.state = 'POWER_ON'; this.tState = 0; this.latched = []; this.root = null; this.log = []; this.resetPrev = false; this.startPrev = false; this.releasedAfterFault = true; this.resetOn = 0; this.stableSince = null; }
+  detect(u) { const f = [], st = this.state, run = ['PREHEAT', 'STABLE', 'PRIMING', 'DISPENSING'].includes(st);
+    if (u.estop) f.push('ESTOP'); if (u.Tcell > 75 || u.Theater > 110) f.push('OVERTEMP');
+    if (st === 'DISPENSING' && u.visionLost > 0.2) f.push('VISION');
+    if (!u.edmOk && ['IDLE', 'SELF_TEST', 'FAULT'].includes(st)) f.push('EDM');
+    if (this.v2) { if (u.lid && run) f.push('INTERLOCK'); if (!u.sensorOk) f.push('SENSOR'); if (u.fanRpm < 500 || u.boxT > 50) f.push('COOLING');
+      if (Math.abs(u.motorErr) > 40) f.push('MOTOR'); if (u.heartbeat > 0.5) f.push('COMM');
+      if (st === 'DISPENSING' && u.reservoir < 2 && u.stalled > 5) f.push('SUPPLY'); if (this.resetOn > 5) f.push('RESET_STUCK'); if ((u.guardMismatch || 0) > 0.1) f.push('GUARD'); }
+    return f; }
+  diagnose(f) { const s = new Set(f); if (!f.length) return null;
+    if (s.has('COOLING') && s.has('OVERTEMP')) return 'COOLING'; if (s.has('SENSOR') && s.has('OVERTEMP')) return 'SENSOR';
+    if (s.has('COMM') && s.has('VISION')) return 'COMM'; if (s.has('MOTOR') && s.has('SUPPLY')) return 'MOTOR';
+    return f.slice().sort((a, b) => PRIO.indexOf(a) - PRIO.indexOf(b))[0]; }
+  go(t, s, why) { this.log.push({ t: +t.toFixed(2), from: this.state, to: s, why }); this.state = s; this.tState = t; }
+  step(t, dt, u) {
+    if (!u.power) { if (this.state !== 'POWER_ON') this.go(t, 'POWER_ON', '전원 상실'); this.latched = []; return this.out(); }
+    this.resetOn = u.reset ? this.resetOn + dt : 0;
+    const faults = this.detect(u), rr = u.reset && !this.resetPrev, rs = u.start && !this.startPrev; this.resetPrev = u.reset; this.startPrev = u.start;
+    if (faults.length && this.state !== 'FAULT') { this.latched = faults; this.root = this.v2 ? this.diagnose(faults) : null; this.releasedAfterFault = !u.reset;
+      this.go(t, 'FAULT', `고장: ${faults.map((k) => FAULTS[k]).join(', ')}` + (this.root ? ` / 1차 원인: ${FAULTS[this.root]}` : '')); return this.out(); }
+    const st = this.state;
+    if (st === 'POWER_ON') this.go(t, 'SELF_TEST', '전원 인가 — 자동 재기동 금지');
+    else if (st === 'SELF_TEST') { if (t - this.tState >= 0.5 && u.edmOk && u.sensorOk) this.go(t, 'IDLE', '자가진단 통과'); }
+    else if (st === 'IDLE') { if (rs && !u.lid) this.go(t, 'PREHEAT', 'START'); }
+    else if (st === 'PREHEAT') { if (Math.abs(u.Tcell - u.Tset) < 0.3) { this.stableSince ??= t; if (t - this.stableSince > 10) this.go(t, 'STABLE', '±0.3 °C 10 s 유지'); } else this.stableSince = null; }
+    else if (st === 'STABLE') this.go(t, 'PRIMING', '프라이밍 시작');
+    else if (st === 'PRIMING') { if (u.primed) this.go(t, 'DISPENSING', '첫 토출 감지 → 공급 시작'); }
+    else if (st === 'DISPENSING') { if (u.fillDone) this.go(t, 'DONE', '충전 완료'); }
+    else if (st === 'FAULT') { if (!u.reset) this.releasedAfterFault = true;
+      const cleared = !faults.filter((k) => k !== 'RESET_STUCK').length && u.edmOk;
+      if (cleared && rr && this.releasedAfterFault) { this.latched = []; this.root = null; this.stableSince = null; this.go(t, 'IDLE', '감시형 리셋 — 새 START 필요'); } }
+    return this.out(); }
+  out() { return { heater: ['PREHEAT', 'STABLE', 'PRIMING', 'DISPENSING'].includes(this.state), motor: ['PRIMING', 'DISPENSING'].includes(this.state) }; }
+}
+
+// ---------------------------------------------------------------- 최종 모델 (thermal_midterm.py / supply_midterm.py 포팅)
+// 선행 장비 2극 플랜트 (설계 입력 plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
+class MidtermPlant {
+  constructor(gainScale = 1) { this.gain = [3.4453215173724705, 0.31967339832868563]; this.tau = [225.9588885791766, 3597.8661175417687];
+    this.offset = 1.9473353906249997; this.Tamb = 25; this.gainScale = gainScale; this.x = [0, 0]; this.t = 0; this.lossGain = 1; }
+  get T() { return this.Tamb + this.offset * (1 - Math.exp(-this.t / 800)) + this.x[0] + this.x[1]; }
+  steadyPower(T) { return Math.max(0, (T - this.Tamb - this.offset) / (this.gain[0] + this.gain[1])); }
+  get Tc() { return this.T; } get Ts() { return this.T; } get Th() { return this.T + 0.9 * (this.Plast || 0); }   // 2극 모델은 셀 온도 하나만 준다 (히터 온도는 표시용 근사)
+  step(P, dt) { this.Plast = P; for (let i = 0; i < 2; i++) { const a = Math.exp(-dt / this.tau[i]); this.x[i] = a * this.x[i] + (1 - a) * this.gain[i] * this.gainScale * P * this.lossGain; } this.t += dt; }
+}
+class LegacyPI { constructor() { this.Kp = 2.2; this.Ki = 0.018; this.name = '1.0 PI (선행 장비, 조건부 적분)'; this.reset(); }
+  reset() { this.I = 0; }
+  update(Ts, Tm, dt) { const e = Ts - Tm, trial = this.I + this.Ki * e * dt, pre = this.Kp * e + trial;
+    if ((pre >= 0 && pre <= 30) || (pre > 30 && e < 0) || (pre < 0 && e > 0)) this.I = trial; return Math.max(0, Math.min(30, this.Kp * e + this.I)); } }
+class ModelFollowPI { constructor() { this.Kp = 8; this.Ki = 0.1; this.Kaw = 0.5; this.Pmax = 24; this.m = new MidtermPlant(); this.name = '2.0 모델추종 2-DOF PI + 모델역산 FF + back-calc AW'; this.reset(); }
+  reset() { this.I = 0; this.xh = [0, 0]; this.tk = 0; }
+  update(Ts, Tm, dt) { const m = this.m, g = m.gain, a = m.tau.map((t) => Math.exp(-dt / t));
+    const base = m.Tamb + m.offset * (1 - Math.exp(-this.tk / 800)), yM = base + this.xh[0] + this.xh[1];
+    const baseN = m.Tamb + m.offset * (1 - Math.exp(-(this.tk + dt) / 800)), free = baseN + a[0] * this.xh[0] + a[1] * this.xh[1];
+    const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
+    const e = yM - Tm, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
+    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
+// 2.0 최종: 측정값과 모델 출력에 같은 1차 저역통과 필터(τf)를 걸어 센서 잡음 리플을 줄인 모델추종 PI (Kp 4, Ki 0.1, τf 4 s)
+class FilteredModelFollowPI extends ModelFollowPI { constructor(tauF = 4, Kp = 4, Ki = 0.1) { super(); this.tauF = tauF; this.Kp = Kp; this.Ki = Ki; this.name = '2.0 모델추종 2-DOF PI + 측정·모델 동일 저역통과 필터'; this.reset(); }
+  reset() { super.reset(); this.Tf = null; this.Yf = null; }
+  update(Ts, Tm, dt) { const m = this.m, g = m.gain, a = m.tau.map((t) => Math.exp(-dt / t));
+    const base = m.Tamb + m.offset * (1 - Math.exp(-this.tk / 800)), yM = base + this.xh[0] + this.xh[1];
+    const baseN = m.Tamb + m.offset * (1 - Math.exp(-(this.tk + dt) / 800)), free = baseN + a[0] * this.xh[0] + a[1] * this.xh[1];
+    const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
+    if (this.Tf === null) { this.Tf = Tm; this.Yf = yM; }
+    const af = this.tauF > 0 ? dt / (this.tauF + dt) : 1; this.Tf += af * (Tm - this.Tf); this.Yf += af * (yM - this.Yf);
+    const e = this.Yf - this.Tf, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
+    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
+// 보존 Motion (백래시·강성·정지/운동마찰·1/16 µstep). 1.0: 백래시 0.01, 프라이밍 max(Q,25). 2.0: 예압 0.005, 축력 기반 100 µL/min 프라이밍.
+class Motion {
+  constructor(v2 = true, brake = v2) { this.v2 = v2; this.brake = brake; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
+    this.lash = v2 ? 0.005 : 0.01; this.k = 600; this.command = 0; this.phase = 0; this.speed = 0; this.spring = 0; this.volume = 0;
+    this.fs = 16 + 0.02 * this.A; this.fk = this.fs - 0.5; this.travelLimit = 1000 / this.A; this.priming = true; this.first = null; this.t = 0; this.stall = false; }
+  get force() { return this.k * this.spring; }
+  tick(q, dt) { const goal = Math.max(0, Math.min(q / (60 * this.A), this.vmax));
+    this.speed += Math.max(-this.accel * dt, Math.min(this.accel * dt, goal - this.speed)); this.phase += this.speed * dt / this.dx;
+    const pulses = Math.min(Math.floor(this.phase), Math.max(0, Math.floor((this.travelLimit - this.command) / this.dx)));
+    this.phase -= Math.floor(this.phase); const travel = pulses * this.dx; this.command += travel;
+    const lost = Math.min(this.lash, travel); this.lash -= lost; this.spring += travel - lost; let actual = 0;
+    if (this.k * this.spring >= this.fs) { const stroke = this.spring - this.fk / this.k; actual = stroke * this.A; this.spring -= stroke; this.volume += actual; }
+    return actual; }
+  // 명령 유량 Q µL/min 로 dt 진행 → 실토출 µL (dt 는 0.02 s 단위로 쪼개 적분)
+  // 시뮬레이터 연결부: 명령 0 이면 정지(모터 비활성). 반환은 µL/min
+  startPriming() {}
+  step(Q, dt) { if (Q <= 0 || this.stall) return 0; const v = this.run(Q, dt); this.Vout = this.volume; return v / dt * 60; }
+  get primed() { return this.first !== null; }
+  get p() { return this.force / this.A * 1e6; }   // Pa (축력/단면적, 표시용)
+  get xp() { return this.command; }
+  run(Q, dt) { let v = 0, left = dt;
+    while (left > 1e-9) { const h = Math.min(0.02, left); let q = Q;
+      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25);
+        if (this.v2 && this.brake) { const vg = Q / (60 * this.A), br = Math.max(0, (this.speed ** 2 - vg ** 2) / (2 * this.accel));
+          if (this.force + this.k * br >= this.fs - 0.3) { this.priming = false; q = Q; } }   // 2.0 최종: 예측 제동
+        else if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
+      const a = this.stall ? 0 : this.tick(q, h); v += a; this.t += h; left -= h;
+      if (a > 0 && this.first === null) { this.first = this.t; this.priming = false; } }
+    return v; }
+}
+// 설계 입력 CAD 범프 좌표 (g*_inline / g*_staggered, 25개) → 솔버 좌표
+function cadCenters(array) {
+  const out = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+    const X = 192 + c * 3.5 + (array === 'staggered' && r % 2 ? 1.75 : 0), Y = 162 + r * 3.5; out.push([Y - 160, X - 190]); }
+  return out;
+}
+
+// ThermoFlow-EDU 2.0 공정 조건 실습실: 계산 엔진
+// simulator/src/physics.js (Python thermoflow 패키지의 JS 포팅, tests/test_js_parity.py 로 검증) 를 그대로 쓰고,
+// validation/scripts/integrated_24_conditions.py 의 C 모드(2.0)·B 모드(1.0) 연결 방식을 따른다.
+
+// HS2D 와 같은 이산화·같은 선단 처리. 압력 방정식만 CG(1e-10) 대신 열 우선 순서의 skyline Cholesky 로 직접 푼다.
+// (Python hs2d.py 도 직접 해법을 쓴다.) 결과는 CG 수렴 오차 범위에서 같고 계산은 약 5배 빠르다.
+class HS2DFast extends HS2D {
+  constructor(g, o) { super(g, o); const { nx, ny } = this, N = nx * ny;
+    this.nbr = new Int32Array(N * 4).fill(-1);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = j * nx + i;
+      if (i < nx - 1) this.nbr[4 * k] = k + 1; if (i > 0) this.nbr[4 * k + 1] = k - 1; if (j < ny - 1) this.nbr[4 * k + 2] = k + nx; if (j > 0) this.nbr[4 * k + 3] = k - nx; }
+    this._T = null; }
+  step(T, V, Qsup, dtMax) {
+    const { nx, ny, s, f, hmap, nbr } = this, N = nx * ny;
+    if (this._T !== T) { this._ck = null; const mu = viscosity(T); this._T = T; this._gam = surfTension(T); this._gc = hmap.map((hh) => hh ** 3 / (12 * mu)); }
+    const gam = this._gam, gc = this._gc;
+    const Gf = (a, b) => 2 * gc[a] * gc[b] / (gc[a] + gc[b]);
+    const F = new Uint8Array(N), front = new Uint8Array(N);
+    for (let k = 0; k < N; k++) F[k] = !s[k] && f[k] >= 1 - 1e-12 ? 1 : 0;
+    let anyFront = false;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const k = j * nx + i; if (s[k] || F[k] || this.void[k]) continue;
+      if (i === 0 || (i > 0 && F[k - 1]) || (i < nx - 1 && F[k + 1]) || (j > 0 && F[k - nx]) || (j < ny - 1 && F[k + nx])) { front[k] = 1; anyFront = true; }
+    }
+    if (!anyFront) { this.done = true; return { dt: 0, Qcell: 0 }; }
+    const Pc = (k) => 2 * gam * this.cos[k] / hmap[k];
+    const fe = front.slice(); let qf, Qin;
+    // 열 우선 순서 (i 바깥, j 안쪽): 대역폭 ≈ ny
+    const idx = new Int32Array(N).fill(-1), list = [];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const k = j * nx + i; if (F[k]) { idx[k] = list.length; list.push(k); } }
+    const n = list.length, first = new Int32Array(n), off = new Int32Array(n + 1);
+    for (let a = 0; a < n; a++) { const k = list[a]; let m0 = a; for (let e = 0; e < 4; e++) { const m = nbr[4 * k + e]; if (m >= 0 && F[m] && idx[m] < m0) m0 = idx[m]; } first[a] = m0; off[a + 1] = off[a] + (a - m0 + 1); }
+    const A = new Float64Array(off[n]), rhs = new Float64Array(n), x = new Float64Array(n);
+    for (let pin = 0; pin < 6; pin++) {
+      A.fill(0); rhs.fill(0);
+      for (let a = 0; a < n; a++) { const k = list[a]; let d = 0;
+        for (let e = 0; e < 4; e++) { const m = nbr[4 * k + e]; if (m < 0) continue; const G = Gf(k, m);
+          if (F[m]) { d += G; const b = idx[m]; if (b < a) A[off[a] + (b - first[a])] = -G; }
+          else if (fe[m]) { d += G; rhs[a] += G * -Pc(m); } }
+        if (k % nx === 0) d += 2 * gc[k];
+        A[off[a] + (a - first[a])] = d; }
+      // 이전 분해와 같은 앞쪽 행은 Cholesky 인자를 그대로 쓴다 (행 a 의 인자는 a 이하 행에만 의존)
+      const P = this._ck; let a0 = 0;
+      if (P) { while (a0 < n && a0 < P.n && list[a0] === P.list[a0] && first[a0] === P.first[a0]) {
+          let same = true; for (let q = off[a0]; q < off[a0 + 1]; q++) if (A[q] !== P.A[q]) { same = false; break; }
+          if (!same) break; a0++; } }
+      const Lv = new Float64Array(off[n]);
+      if (a0 > 0) Lv.set(P.L.subarray(0, off[a0]));
+      Lv.set(A.subarray(off[a0]), off[a0]);
+      // skyline Cholesky (행 방향), a0 행부터
+      for (let a = a0; a < n; a++) { const fa = first[a], oa = off[a];
+        for (let b = fa; b <= a; b++) { const fb = first[b], ob = off[b], c0 = fa > fb ? fa : fb; let sum = Lv[oa + b - fa];
+          for (let c = c0; c < b; c++) sum -= Lv[oa + c - fa] * Lv[ob + c - fb];
+          if (b < a) Lv[oa + b - fa] = sum / Lv[ob + b - fb]; else Lv[oa + a - fa] = Math.sqrt(sum); } }
+      this._ck = { n, list: Int32Array.from(list), first: first.slice(), A: A.slice(), L: Lv };
+      for (let a = 0; a < n; a++) { const fa = first[a], oa = off[a]; let sum = rhs[a]; for (let c = fa; c < a; c++) sum -= Lv[oa + c - fa] * x[c]; x[a] = sum / Lv[oa + a - fa]; }
+      for (let a = n - 1; a >= 0; a--) { x[a] /= Lv[off[a] + a - first[a]]; const v = x[a], fa = first[a], oa = off[a]; for (let c = fa; c < a; c++) x[c] -= Lv[oa + c - fa] * v; }
+      for (let a = 0; a < n; a++) this.p[list[a]] = x[a];
+      qf = new Float64Array(N); Qin = 0;
+      for (let k = 0; k < N; k++) if (fe[k]) {
+        const pf = -Pc(k);
+        for (let e = 0; e < 4; e++) { const m = nbr[4 * k + e]; if (m >= 0 && F[m]) qf[k] += Gf(k, m) * (this.p[m] - pf); }
+        if (k % nx === 0) { const qd = 2 * gc[k] * (0 - pf); qf[k] += qd; Qin += qd; }
+      }
+      for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * gc[k] * (0 - this.p[k]); }
+      let bad = false; for (let k = 0; k < N; k++) if (fe[k] && f[k] <= 1e-9 && qf[k] < 0) { fe[k] = 0; bad = true; }
+      if (!bad) break;
+    }
+    let QinU = Qin * 1e9 * 60, scale = 1;
+    this.starved = V <= this.Vmin && QinU > Qsup;
+    if (this.starved && QinU > 0) scale = Qsup / QinU;
+    let rmax = 0, dtFill = Infinity;
+    for (let k = 0; k < N; k++) if (front[k]) {
+      const rate = qf[k] * scale / this.cellV[k]; rmax = Math.max(rmax, Math.abs(rate));
+      const tf = rate > 0 ? (1 - f[k]) / rate : rate < 0 ? f[k] / -rate : Infinity;
+      if (tf > 1e-12) dtFill = Math.min(dtFill, tf);
+    }
+    let dt = Math.min(rmax > 0 ? 0.35 / rmax : 1, Math.max(dtFill, 1e-6) * 1.0001, dtMax);
+    if (this.starved && Qsup <= 0) dt = dtMax;
+    for (let k = 0; k < N; k++) if (front[k]) f[k] = Math.min(1, Math.max(0, f[k] + qf[k] * scale / this.cellV[k] * dt));
+    this.t += dt; this.steps++; this.Qin = QinU * scale;
+    if (this.steps - this.lastVoid >= 5) { this.lastVoid = this.steps; this.detectVoids(); }
+    return { dt, Qcell: QinU * scale };
+  }
+}
+
+const V_MIN_RES = 60.0;        // src/thermoflow/process.py
+const FRAME_CONFIRM_S = 0.8;   // 20 mm 도달 + 유효 영상 8 프레임 (10 fps)
+const OPT = { array: 'inline', d: 0.8, pitch: 3.5, hb: 25 };   // validation/results/opt_bump_best.json
+
+function geometry(gap, cell) {
+  const base = { gap, L: 20, W: 20, margin: 1 };
+  if (cell === 'plain') return { ...base, array: 'plain', d: 0.8, pitch: 2, hb: null };
+  if (cell === 'inline' || cell === 'staggered') return { ...base, array: cell, d: 1.3, pitch: 3.5, hb: 65, centers: cadCenters(cell) };
+  if (cell === 'optimized') return { ...base, array: OPT.array, d: OPT.d, pitch: OPT.pitch, hb: OPT.hb };
+  throw new Error('unknown cell ' + cell);
+}
+
+function setFluid(f) { Object.assign(FLUID, f); }
+function fluidProps(T) {
+  return { mu: viscosity(T), gamma: surfTension(T), Pc: (h) => 2 * surfTension(T) * Math.cos(FLUID.thetaDeg * Math.PI / 180) / (h * 1e-6) };
+}
+
+// 예열: 2극 플랜트 + 제어기, 1 s 간격. ±0.5 °C 를 60 s 유지하기 시작한 시각 (thermal_midterm._sustained)
+function preheat(Tset, v2, { Tamb = 25, tEnd = 2400 } = {}) {
+  const pl = new MidtermPlant(1); pl.Tamb = Tamb;
+  const ctl = v2 ? new FilteredModelFollowPI(4, 4, 0.1) : new LegacyPI();
+  const T = [], P = [];
+  for (let s = 0; s <= tEnd; s++) { const y = pl.T; T.push(y); const u = ctl.update(Tset, y, 1); P.push(u); pl.step(u, 1); }
+  let settle = null;
+  for (let i = 0; i + 60 <= T.length; i++) { let ok = true; for (let k = i; k < i + 60; k++) if (Math.abs(T[k] - Tset) > 0.5) { ok = false; break; } if (ok) { settle = i; break; } }
+  const os = Math.max(0, Math.max(...T) - Tset);
+  const n = Math.min(T.length, (settle ?? 600) + 120);
+  return { settle, overshoot: os, T: T.slice(0, n), P: P.slice(0, n), energyWh: P.slice(0, (settle ?? tEnd) + 1).reduce((a, b) => a + b, 0) / 3600 };
+}
+
+// 공급: 보존 Motion(백래시·강성·마찰·1/16 µstep) → 개방 저장부. 2.0 은 공급 부족 피드백 포함 (integrated_24 CoupledSupply.cmd)
+class Supply {
+  constructor(v2, Q, feedback) { this.m = new Motion(v2, v2); this.v2 = v2; this.Q = Q; this.fb = feedback; this.delivered = 0; }
+  cmd(V) { let q = this.Q; if (this.fb) q = Math.min(100, q + Math.max(0, (V_MIN_RES + 25) - V) * 2); return q; }
+  advance(V, dt) { const before = this.m.volume; this.m.run(this.cmd(V), dt); const a = this.m.volume - before; this.delivered += a; return a; }
+  get first() { return this.m.first; }
+}
+
+// 한 조건 실행. onFrame(snapshot) 로 진행 상황을 넘긴다.
+function runProcess(c, onFrame, { frameEvery = 0.25, tEnd = 600, seed = 3 } = {}) {
+  const v2 = c.logic !== '1.0';
+  const g = geometry(c.gap, c.cell);
+  const fl = new (c.solver === 'cg' ? HS2D : HS2DFast)(g, { dx: c.dx || 0.4, thetaSigma: 6, seed, Vmin: V_MIN_RES });
+  const sup = new Supply(v2, c.Q, v2 && c.feedback !== false);
+  let V = c.V0, t = 0, guard = 0, nextFrame = 0, starvedTime = 0, minV = V;
+  const hist = { t: [], x: [], xmin: [], xmax: [], V: [], fill: [], void: [], Qcell: [] };
+  let dtPrev = 0.05;
+  const push = () => { const st = fl.stats(); hist.t.push(t); hist.x.push(st.xeq); hist.xmin.push(st.xmin); hist.xmax.push(st.xmax); hist.V.push(V); hist.fill.push(st.fill * 100); hist.void.push(st.voidPct); hist.Qcell.push(fl.Qin); return st; };
+  push();
+  while (!fl.done && t < tEnd && guard++ < 400000) {
+    // 다음 스텝 크기만큼 공급을 먼저 적분해 저장부에 넣고, 셀 유입은 HS2D 가 정한다
+    const dtMax = Math.min(2.0, tEnd - t);
+    const add = sup.advance(V, Math.min(dtPrev, dtMax));
+    V += add; const Qsup = add / Math.max(1e-9, Math.min(dtPrev, dtMax)) * 60;
+    const r = fl.step(c.T, V, Qsup, dtMax);
+    if (r.dt === 0) break;
+    V = Math.max(0, V - r.Qcell * r.dt / 60); t += r.dt; dtPrev = r.dt; minV = Math.min(minV, V);
+    if (fl.starved) starvedTime += r.dt;
+    const st = fl.stats();
+    if (t >= nextFrame) { push(); nextFrame = t + frameEvery; onFrame && onFrame({ t, st, V, f: fl.f, void: fl.void }); }
+    if (st.fill + st.voidPct / 100 >= 0.999) break;
+  }
+  const st = push();
+  const done = st.fill + st.voidPct / 100 >= 0.999 || fl.done;
+  return { g, nx: fl.nx, ny: fl.ny, solid: fl.s, hmap: fl.hmap, f: fl.f, void: fl.void, hist, done,
+    tFill: done ? t + FRAME_CONFIRM_S : null, voidPct: st.voidPct, fillPct: st.fill * 100, starvedTime, minV,
+    firstDelivery: sup.first, delivered: sup.delivered, nBumps: bumpCenters(g).length };
+}
+
+// Washburn–Darcy 1D 예측 (공급 충분, 범프 무시): x(t) = sqrt(h² Pc t / (6 μ)) — 학생 비교선
+function washburn(gap, T) {
+  const h = gap * 1e-6, mu = viscosity(T), Pc = 2 * surfTension(T) * Math.cos(FLUID.thetaDeg * Math.PI / 180) / h;
+  const k = h * h * Pc / (6 * mu);
+  return { x: (t) => Math.min(20, Math.sqrt(k * t) * 1e3), tL: (0.02 ** 2) / k };
+}
+
+</script>
+<script id="workerMain" type="text/plain">
+// 공정 조건 실습실 Web Worker: engine.js 와 같은 파일에 이어 붙여 blob 으로 띄운다
+let lastPost = 0;
+const quant = (f, vd) => { const q = new Uint8Array(f.length); for (let k = 0; k < f.length; k++) q[k] = vd[k] ? 255 : Math.round(Math.min(1, f[k]) * 250); return q; };
+onmessage = (e) => {
+  const m = e.data; if (m.cmd !== 'run') return;
+  const c = m.c, v2 = c.logic !== '1.0';
+  const ph = preheat(c.T, v2);
+  postMessage({ type: 'pre', id: m.id, ph });
+  const snaps = [];
+  const res = runProcess(c, (fr) => {
+    const q = quant(fr.f, fr.void); snaps.push({ t: fr.t, fill: fr.st.fill * 100, q });
+    const now = performance.now();
+    if (now - lastPost > 45) { lastPost = now; postMessage({ type: 'frame', id: m.id, t: fr.t, q, st: fr.st, V: fr.V }); }
+  }, { frameEvery: c.dx >= 0.8 ? 0.1 : 0.2 });
+  snaps.push({ t: res.hist.t.at(-1), fill: res.fillPct, q: quant(res.f, res.void) });
+  const { f, void: vd, solid, hmap, ...rest } = res;
+  postMessage({ type: 'done', id: m.id, res: rest, snaps });
+};
+
+</script>
+<script>
+{
+const PARITY = [{"case":"g100_t45_q1_stock65","mode":"B","gap":100,"cell":"plain","T":45,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":95,"py_first":1.63,"py_fillpct":37.8,"js_done":false,"js_fill":null,"js_void":0,"js_pre":95,"js_first":1.62,"js_fillpct":37.436},{"case":"g100_t45_q1_stock65","mode":"C","gap":100,"cell":"inline","T":45,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":43.87,"py_void":3.08,"py_pre":60,"py_first":0.69,"py_fillpct":97.8,"js_done":true,"js_fill":42.258,"js_void":3,"js_pre":60,"js_first":0.631,"js_fillpct":96.95},{"case":"g100_t45_q1_stock225","mode":"B","gap":100,"cell":"plain","T":45,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":28.75,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":27.97,"js_void":1.12,"js_pre":95,"js_first":1.619,"js_fillpct":98.852},{"case":"g100_t45_q1_stock225","mode":"C","gap":100,"cell":"inline","T":45,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":33.65,"py_void":3.16,"py_pre":60,"py_first":1.06,"py_fillpct":97.7,"js_done":true,"js_fill":32.238,"js_void":2.88,"js_pre":60,"js_first":1.371,"js_fillpct":97.024},{"case":"g100_t45_q25_stock65","mode":"B","gap":100,"cell":"plain","T":45,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":85.77,"py_void":1.6,"py_pre":95,"py_first":1.63,"py_fillpct":98.8,"js_done":true,"js_fill":86.304,"js_void":1.12,"js_pre":95,"js_first":1.62,"js_fillpct":98.854},{"case":"g100_t45_q25_stock65","mode":"C","gap":100,"cell":"inline","T":45,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":37.79,"py_void":3.08,"py_pre":60,"py_first":0.63,"py_fillpct":97.8,"js_done":true,"js_fill":36.326,"js_void":2.84,"js_pre":60,"js_first":0.591,"js_fillpct":97.132},{"case":"g100_t45_q25_stock225","mode":"B","gap":100,"cell":"plain","T":45,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":28.75,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":27.97,"js_void":1.12,"js_pre":95,"js_first":1.619,"js_fillpct":98.852},{"case":"g100_t45_q25_stock225","mode":"C","gap":100,"cell":"inline","T":45,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":33.65,"py_void":3.16,"py_pre":60,"py_first":0.67,"py_fillpct":97.7,"js_done":true,"js_fill":32.238,"js_void":2.88,"js_pre":60,"js_first":0.734,"js_fillpct":97.024},{"case":"g100_t65_q1_stock65","mode":"B","gap":100,"cell":"plain","T":65,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":236,"py_first":1.63,"py_fillpct":37.8,"js_done":false,"js_fill":null,"js_void":0,"js_pre":236,"js_first":1.624,"js_fillpct":37.436},{"case":"g100_t65_q1_stock65","mode":"C","gap":100,"cell":"inline","T":65,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":39.6,"py_void":3.08,"py_pre":144,"py_first":0.68,"py_fillpct":97.8,"js_done":true,"js_fill":38.948,"js_void":2.92,"js_pre":144,"js_first":0.643,"js_fillpct":97.034},{"case":"g100_t65_q1_stock225","mode":"B","gap":100,"cell":"plain","T":65,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":18.65,"py_void":1.68,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":18.151,"js_void":1.12,"js_pre":236,"js_first":1.625,"js_fillpct":98.852},{"case":"g100_t65_q1_stock225","mode":"C","gap":100,"cell":"inline","T":65,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":21.78,"py_void":3.16,"py_pre":144,"py_first":1.13,"py_fillpct":97.7,"js_done":true,"js_fill":20.877,"js_void":2.88,"js_pre":144,"js_first":1.272,"js_fillpct":97.024},{"case":"g100_t65_q25_stock65","mode":"B","gap":100,"cell":"plain","T":65,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":85.65,"py_void":1.6,"py_pre":236,"py_first":1.63,"py_fillpct":98.8,"js_done":true,"js_fill":86.355,"js_void":1.12,"js_pre":236,"js_first":1.624,"js_fillpct":98.852},{"case":"g100_t65_q25_stock65","mode":"C","gap":100,"cell":"inline","T":65,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":29.69,"py_void":3.08,"py_pre":144,"py_first":0.62,"py_fillpct":97.8,"js_done":true,"js_fill":28.873,"js_void":2.88,"js_pre":144,"js_first":0.603,"js_fillpct":97.03},{"case":"g100_t65_q25_stock225","mode":"B","gap":100,"cell":"plain","T":65,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":18.65,"py_void":1.68,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":18.151,"js_void":1.12,"js_pre":236,"js_first":1.625,"js_fillpct":98.852},{"case":"g100_t65_q25_stock225","mode":"C","gap":100,"cell":"inline","T":65,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":21.78,"py_void":3.16,"py_pre":144,"py_first":0.71,"py_fillpct":97.7,"js_done":true,"js_fill":20.877,"js_void":2.88,"js_pre":144,"js_first":0.712,"js_fillpct":97.024},{"case":"g200_t45_q1_stock65","mode":"B","gap":200,"cell":"plain","T":45,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":95,"py_first":1.63,"py_fillpct":18.8,"js_done":false,"js_fill":null,"js_void":0,"js_pre":95,"js_first":1.626,"js_fillpct":18.937},{"case":"g200_t45_q1_stock65","mode":"C","gap":200,"cell":"inline","T":45,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":85.33,"py_void":2.96,"py_pre":60,"py_first":0.67,"py_fillpct":97.8,"js_done":true,"js_fill":85.709,"js_void":2.48,"js_pre":60,"js_first":0.626,"js_fillpct":97.459},{"case":"g200_t45_q1_stock225","mode":"B","gap":200,"cell":"plain","T":45,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":14.77,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":14.385,"js_void":1.12,"js_pre":95,"js_first":1.618,"js_fillpct":98.852},{"case":"g200_t45_q1_stock225","mode":"C","gap":200,"cell":"inline","T":45,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":16.05,"py_void":2.88,"py_pre":60,"py_first":1.13,"py_fillpct":97.8,"js_done":true,"js_fill":15.511,"js_void":2.6,"js_pre":60,"js_first":1.045,"js_fillpct":97.311},{"case":"g200_t45_q25_stock65","mode":"B","gap":200,"cell":"plain","T":45,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":180.6,"py_void":1.6,"py_pre":95,"py_first":1.63,"py_fillpct":98.8,"js_done":true,"js_fill":180.08,"js_void":1.12,"js_pre":95,"js_first":1.626,"js_fillpct":98.862},{"case":"g200_t45_q25_stock65","mode":"C","gap":200,"cell":"inline","T":45,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":58.64,"py_void":2.96,"py_pre":60,"py_first":0.63,"py_fillpct":97.8,"js_done":true,"js_fill":60.027,"js_void":2.64,"js_pre":60,"js_first":0.586,"js_fillpct":97.288},{"case":"g200_t45_q25_stock225","mode":"B","gap":200,"cell":"plain","T":45,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":14.77,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":14.385,"js_void":1.12,"js_pre":95,"js_first":1.618,"js_fillpct":98.852},{"case":"g200_t45_q25_stock225","mode":"C","gap":200,"cell":"inline","T":45,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":16.05,"py_void":2.88,"py_pre":60,"py_first":0.72,"py_fillpct":97.8,"js_done":true,"js_fill":15.511,"js_void":2.6,"js_pre":60,"js_first":0.712,"js_fillpct":97.311},{"case":"g200_t65_q1_stock65","mode":"B","gap":200,"cell":"plain","T":65,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":236,"py_first":1.63,"py_fillpct":18.8,"js_done":false,"js_fill":null,"js_void":0,"js_pre":236,"js_first":1.626,"js_fillpct":18.965},{"case":"g200_t65_q1_stock65","mode":"C","gap":200,"cell":"inline","T":65,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":85.35,"py_void":2.96,"py_pre":144,"py_first":0.69,"py_fillpct":97.8,"js_done":true,"js_fill":84.671,"js_void":2.6,"js_pre":144,"js_first":0.626,"js_fillpct":97.313},{"case":"g200_t65_q1_stock225","mode":"B","gap":200,"cell":"plain","T":65,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":9.72,"py_void":1.68,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":9.475,"js_void":1.12,"js_pre":236,"js_first":1.622,"js_fillpct":98.853},{"case":"g200_t65_q1_stock225","mode":"C","gap":200,"cell":"inline","T":65,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":10.54,"py_void":2.88,"py_pre":144,"py_first":1.05,"py_fillpct":97.8,"js_done":true,"js_fill":10.2,"js_void":2.4,"js_pre":144,"js_first":0.816,"js_fillpct":97.506},{"case":"g200_t65_q25_stock65","mode":"B","gap":200,"cell":"plain","T":65,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":180.6,"py_void":1.6,"py_pre":236,"py_first":1.63,"py_fillpct":98.8,"js_done":true,"js_fill":180.406,"js_void":1.12,"js_pre":236,"js_first":1.626,"js_fillpct":98.854},{"case":"g200_t65_q25_stock65","mode":"C","gap":200,"cell":"inline","T":65,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":58.61,"py_void":2.96,"py_pre":144,"py_first":0.61,"py_fillpct":97.8,"js_done":true,"js_fill":58.324,"js_void":2.6,"js_pre":144,"js_first":0.586,"js_fillpct":97.305},{"case":"g200_t65_q25_stock225","mode":"B","gap":200,"cell":"plain","T":65,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":9.72,"py_void":1.68,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":9.475,"js_void":1.12,"js_pre":236,"js_first":1.622,"js_fillpct":98.853},{"case":"g200_t65_q25_stock225","mode":"C","gap":200,"cell":"inline","T":65,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":10.54,"py_void":2.88,"py_pre":144,"py_first":0.72,"py_fillpct":97.8,"js_done":true,"js_fill":10.2,"js_void":2.4,"js_pre":144,"js_first":0.709,"js_fillpct":97.506},{"case":"g300_t45_q1_stock65","mode":"B","gap":300,"cell":"plain","T":45,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":95,"py_first":1.62,"py_fillpct":13.4,"js_done":false,"js_fill":null,"js_void":0,"js_pre":95,"js_first":1.632,"js_fillpct":12.522},{"case":"g300_t45_q1_stock65","mode":"C","gap":300,"cell":"inline","T":45,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":127.32,"py_void":2.76,"py_pre":60,"py_first":0.68,"py_fillpct":98,"js_done":true,"js_fill":131.241,"js_void":2.28,"js_pre":60,"js_first":0.612,"js_fillpct":97.639},{"case":"g300_t45_q1_stock225","mode":"B","gap":300,"cell":"plain","T":45,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":10.12,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":9.857,"js_void":1.12,"js_pre":95,"js_first":1.618,"js_fillpct":98.853},{"case":"g300_t45_q1_stock225","mode":"C","gap":300,"cell":"inline","T":45,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":10.63,"py_void":2.76,"py_pre":60,"py_first":0.77,"py_fillpct":98,"js_done":true,"js_fill":10.287,"js_void":2.16,"js_pre":60,"js_first":0.942,"js_fillpct":97.75},{"case":"g300_t45_q25_stock65","mode":"B","gap":300,"cell":"plain","T":45,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":273.75,"py_void":1.6,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":275.148,"js_void":1.08,"js_pre":95,"js_first":1.632,"js_fillpct":98.896},{"case":"g300_t45_q25_stock65","mode":"C","gap":300,"cell":"inline","T":45,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":87.9,"py_void":2.76,"py_pre":60,"py_first":0.62,"py_fillpct":98,"js_done":true,"js_fill":90.597,"js_void":2.16,"js_pre":60,"js_first":0.592,"js_fillpct":97.745},{"case":"g300_t45_q25_stock225","mode":"B","gap":300,"cell":"plain","T":45,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":10.12,"py_void":1.68,"py_pre":95,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":9.857,"js_void":1.12,"js_pre":95,"js_first":1.618,"js_fillpct":98.853},{"case":"g300_t45_q25_stock225","mode":"C","gap":300,"cell":"inline","T":45,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":10.63,"py_void":2.76,"py_pre":60,"py_first":0.71,"py_fillpct":98,"js_done":true,"js_fill":10.287,"js_void":2.16,"js_pre":60,"js_first":0.716,"js_fillpct":97.75},{"case":"g300_t65_q1_stock65","mode":"B","gap":300,"cell":"plain","T":65,"Q":1,"V0":65,"logic":"1.0","py_done":false,"py_fill":null,"py_void":0,"py_pre":236,"py_first":1.61,"py_fillpct":13.4,"js_done":false,"js_fill":null,"js_void":0,"js_pre":236,"js_first":1.624,"js_fillpct":12.53},{"case":"g300_t65_q1_stock65","mode":"C","gap":300,"cell":"inline","T":65,"Q":1,"V0":65,"logic":"2.0","py_done":true,"py_fill":127.31,"py_void":2.76,"py_pre":144,"py_first":0.67,"py_fillpct":98,"js_done":true,"js_fill":131.425,"js_void":2.2,"js_pre":144,"js_first":0.624,"js_fillpct":97.712},{"case":"g300_t65_q1_stock225","mode":"B","gap":300,"cell":"plain","T":65,"Q":1,"V0":225,"logic":"1.0","py_done":true,"py_fill":6.74,"py_void":1.6,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":6.584,"js_void":1.12,"js_pre":236,"js_first":1.618,"js_fillpct":98.853},{"case":"g300_t65_q1_stock225","mode":"C","gap":300,"cell":"inline","T":65,"Q":1,"V0":225,"logic":"2.0","py_done":true,"py_fill":7.08,"py_void":2.68,"py_pre":144,"py_first":0.78,"py_fillpct":98,"js_done":true,"js_fill":6.858,"js_void":2.16,"js_pre":144,"js_first":1.039,"js_fillpct":97.75},{"case":"g300_t65_q25_stock65","mode":"B","gap":300,"cell":"plain","T":65,"Q":25,"V0":65,"logic":"1.0","py_done":true,"py_fill":273.68,"py_void":1.68,"py_pre":236,"py_first":1.61,"py_fillpct":98.8,"js_done":true,"js_fill":275.257,"js_void":1.12,"js_pre":236,"js_first":1.624,"js_fillpct":98.86},{"case":"g300_t65_q25_stock65","mode":"C","gap":300,"cell":"inline","T":65,"Q":25,"V0":65,"logic":"2.0","py_done":true,"py_fill":87.91,"py_void":2.76,"py_pre":144,"py_first":0.61,"py_fillpct":98,"js_done":true,"js_fill":89.248,"js_void":2.24,"js_pre":144,"js_first":0.584,"js_fillpct":97.711},{"case":"g300_t65_q25_stock225","mode":"B","gap":300,"cell":"plain","T":65,"Q":25,"V0":225,"logic":"1.0","py_done":true,"py_fill":6.74,"py_void":1.6,"py_pre":236,"py_first":1.62,"py_fillpct":98.8,"js_done":true,"js_fill":6.584,"js_void":1.12,"js_pre":236,"js_first":1.618,"js_fillpct":98.853},{"case":"g300_t65_q25_stock225","mode":"C","gap":300,"cell":"inline","T":65,"Q":25,"V0":225,"logic":"2.0","py_done":true,"py_fill":7.08,"py_void":2.68,"py_pre":144,"py_first":0.71,"py_fillpct":98,"js_done":true,"js_fill":6.858,"js_void":2.16,"js_pre":144,"js_first":0.715,"js_fillpct":97.75}];
+const $ = (id) => document.getElementById(id);
+const QS = [1, 5, 10, 15, 25, 40, 60, 80, 100];
+const CELLS = [['plain', 'Plain'], ['inline', 'Inline'], ['staggered', 'Staggered'], ['optimized', 'Optimized']];
+const CELLNAME = { plain: 'Plain', inline: 'Inline (CAD)', staggered: 'Staggered (CAD)', optimized: 'Optimized' };
+const CELLDESC = { plain: 'bump 없음', inline: 'Ø1.3 mm, pitch 3.5, h 65 µm, 25개', staggered: 'Ø1.3 mm, 반 pitch 엇갈림, h 65 µm, 25개', optimized: 'Ø0.8 mm, pitch 3.5, h 25 µm, 다목적 최적화' };
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = (v, d = 1) => v == null || !Number.isFinite(v) ? '—' : v.toFixed(d);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+let C = { gap: 200, cell: 'inline', T: 45, qi: 4, V0: 225, logic: '2.0', dx: 0.4 };
+try { const s = JSON.parse(localStorage.getItem('tf2lab') || 'null'); if (s && s.gap) C = { ...C, ...s }; } catch (e) {}
+const cond = () => ({ gap: C.gap, cell: C.cell, T: C.T, Q: QS[C.qi], V0: C.V0, logic: C.logic, dx: C.dx });
+
+// ---------- 조건 패널
+function arrIcon(k) {
+  const pts = []; if (k !== 'plain') for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) pts.push([5 + c * 7 + (k === 'staggered' && r % 2 ? 3.5 : 0), 4 + r * 7]);
+  const rr = k === 'optimized' ? 1.6 : 2.4;
+  return `<svg viewBox="0 0 30 22"><rect x=".5" y=".5" width="29" height="21" fill="none" stroke="currentColor" stroke-opacity=".5"/>${pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="currentColor"/>`).join('')}</svg>`;
+}
+$('cellSeg').innerHTML = CELLS.map(([k, n]) => `<button data-v="${k}" title="${CELLDESC[k]}">${arrIcon(k)}${n}</button>`).join('');
+function seg(id, key, num) {
+  const el = $(id); el.querySelectorAll('button').forEach((b) => b.onclick = () => { if (busy) return; C[key] = num ? +b.dataset.v : b.dataset.v; sync(); });
+}
+seg('gapSeg', 'gap', true); seg('cellSeg', 'cell'); seg('logicSeg', 'logic'); seg('dxSeg', 'dx', true);
+['T', 'V0'].forEach((k) => $(k).oninput = () => { C[k] = +$(k).value; sync(); });
+$('Q').oninput = () => { C.qi = +$('Q').value; sync(); };
+function sync() {
+  for (const [id, key] of [['gapSeg', 'gap'], ['cellSeg', 'cell'], ['logicSeg', 'logic'], ['dxSeg', 'dx']])
+    $(id).querySelectorAll('button').forEach((b) => b.classList.toggle('on', String(C[key]) === b.dataset.v));
+  $('T').value = C.T; $('Q').value = C.qi; $('V0').value = C.V0;
+  const c = cond(), mu = viscosity(c.T) * 1e3, Pc = 2 * surfTension(c.T) * Math.cos(FLUID.thetaDeg * Math.PI / 180) / (c.gap * 1e-6);
+  $('Tv').textContent = `${c.T} °C · μ ${mu.toFixed(1)} mPa·s`; $('Qv').textContent = `${c.Q} µL/min`; $('V0v').textContent = `${c.V0} µL`;
+  const Vcell = 20 * 20 * c.gap / 1000;
+  $('cellV').textContent = `셀 체적 약 ${Vcell.toFixed(0)} µL (bump 체적 제외 전) · P_c ${(Pc).toFixed(0)} Pa · ${CELLDESC[c.cell]}`;
+  $('dxHint').textContent = c.dx === 0.4 ? '저장소 검증과 같은 격자 (50 × 50). 조건 하나에 약 5–10 s.' : '25 × 25 격자로 1 s 이내. Fill time 은 비슷하지만 void 는 과소 계산되니 비교에는 0.4 mm 를 쓰세요.';
+  if (!busy && !shown) drawIdle();
+  try { localStorage.setItem('tf2lab', JSON.stringify(C)); } catch (e) {}
+}
+
+// ---------- 지도
+const map = $('map'), mctx = map.getContext('2d'); let geo = null, shown = null, snaps = [];
+function sizeCanvas() { const r = devicePixelRatio || 1, w = map.clientWidth, h = map.clientHeight; if (map.width !== Math.round(w * r)) { map.width = Math.round(w * r); map.height = Math.round(h * r); } return { r, w, h }; }
+function geomFor(c) { const g = geometry(c.gap, c.cell); const dx = c.dx; return { g, nx: Math.round(20 / dx), ny: Math.round(20 / dx), dx, centers: bumpCenters(g) }; }
+function drawMap(q, G, label) {
+  const { r, w, h } = sizeCanvas(); const ctx = mctx; ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, w, h);
+  const padL = 34, padR = 34, padT = 10, padB = 30, S = Math.min(w - padL - padR, h - padT - padB), x0 = padL + (w - padL - padR - S) / 2, y0 = padT;
+  const { nx, ny } = G, img = new ImageData(nx, ny), glass = [233, 239, 244], dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  const gl = dark ? [26, 38, 50] : glass, rs = [31, 122, 122], fr = [140, 197, 194], vo = [217, 130, 43];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = j * nx + i, o = ((ny - 1 - j) * nx + i) * 4, v = q ? q[k] : 0; let c;
+    if (v === 255) c = vo; else if (v >= 250) c = rs; else if (v > 0) { const a = v / 250; c = fr.map((x, n) => x + (rs[n] - x) * a * 0.6); } else c = gl;
+    img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+  }
+  const off = new OffscreenCanvas(nx, ny); off.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, x0, y0, S, S);
+  const s = S / 20, blue = css('--blue'), ink = css('--mut');
+  ctx.strokeStyle = blue; ctx.lineWidth = 1.5;
+  for (const [cx, cy] of G.centers) { ctx.beginPath(); ctx.arc(x0 + cx * s, y0 + S - cy * s, G.g.d / 2 * s, 0, 7); ctx.stroke(); }
+  ctx.strokeStyle = css('--navy'); ctx.lineWidth = 2; ctx.strokeRect(x0, y0, S, S);
+  ctx.fillStyle = ink; ctx.font = '12.5px "Nanum Gothic",sans-serif'; ctx.textAlign = 'center';
+  for (let m = 0; m <= 20; m += 5) ctx.fillText(m, x0 + m * s, y0 + S + 16);
+  ctx.fillText('x [mm] →', x0 + S - 26, y0 + S + 28);
+  ctx.save(); ctx.translate(x0 - 18, y0 + S / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Inlet · reservoir', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(x0 + S + 18, y0 + S / 2); ctx.rotate(Math.PI / 2); ctx.fillText('Vent', 0, 0); ctx.restore();
+}
+function drawIdle() { const c = cond(); const G = geomFor(c); drawMap(null, G); $('mapCond').textContent = label(c); }
+const label = (c) => `${c.gap} µm · ${CELLNAME[c.cell]} · ${c.T} °C · ${c.Q} µL/min · ${c.V0} µL · ${c.logic}`;
+new ResizeObserver(() => { if (shown && shown.snaps.length) showFrame(+$('scrub').value); else if (live) drawMap(live.q, live.G); else drawIdle(); }).observe(map);
+
+// ---------- KPI
+function kpis(R, c) {
+  const k = (cls, t, v, u, s) => `<div class="k ${cls}"><p>${t}</p><b>${v}<small>${u}</small></b><p>${s}</p></div>`;
+  const cyc = R && R.tFill != null && R.pre != null ? R.pre + R.tFill : null;
+  const mu = viscosity(c.T) * 1e3;
+  $('kpis').innerHTML =
+    k('', 'Fill time (충전 완료)', R ? (R.tFill != null ? fmt(R.tFill, 1) : '미충전') : '—', R && R.tFill != null ? 's' : '', R ? (R.done ? '20 mm 도달 + 영상 확인 0.8 s' : `600 s 안에 fill ${fmt(R.fillPct, 1)} %`) : '실행 전') +
+    k(R && R.voidPct > 3 ? 'warn' : '', 'Void 면적률', R ? fmt(R.voidPct, 2) : '—', '%', R ? `셀 ${geomFor(c).nx}×${geomFor(c).ny} 격자 기준` : 'vent 와 끊긴 미충전') +
+    k('cyc', 'Preheat 정착 (25 → 설정)', R && R.pre != null ? fmt(R.pre, 0) : '—', 's', R ? `overshoot ${fmt(R.os, 2)} °C · ${c.logic === '2.0' ? '모델추종 PI' : '1.0 PI'}` : '±0.5 °C 를 60 s 유지') +
+    k('cyc', 'Cycle (preheat + fill)', cyc != null ? fmt(cyc, 1) : '—', cyc != null ? 's' : '', '셀 교체·세척 제외') +
+    k('', '첫 토출', R && R.firstDelivery != null ? fmt(R.firstDelivery, 2) : '—', 's', R ? `공급 누계 ${fmt(R.delivered, 1)} µL` : '시린지 프라이밍') +
+    k(R && R.starvedTime > 0 ? 'warn' : '', 'Supply-limited 구간', R ? fmt(R.starvedTime, 1) : '—', 's', R ? `reservoir 최저 ${fmt(R.minV, 1)} µL` : `μ(${c.T} °C) = ${mu.toFixed(1)} mPa·s`);
+}
+
+// ---------- 차트 (SVG)
+function axes(svg, xs, ys, xl, yl, series, ann) {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const m = { l: 44, r: 14, t: 12, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const X = (v) => m.l + (v - xs[0]) / (xs[1] - xs[0]) * iw, Y = (v) => m.t + ih - (v - ys[0]) / (ys[1] - ys[0]) * ih;
+  const tk = (a, b, n) => { const st = niceStep((b - a) / n); const o = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) o.push(+v.toFixed(6)); return o; };
+  const nX = W < 520 ? 3 : 5; let s = '';
+  for (const v of tk(ys[0], ys[1], 4)) s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const v of tk(xs[0], xs[1], nX)) s += `<text x="${X(v)}" y="${m.t + ih + 17}" text-anchor="middle">${v}</text>`;
+  s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--mut)"/>`;
+  s += `<text x="${m.l + iw}" y="${H - 2}" text-anchor="end">${xl}</text><text x="${m.l + 4}" y="${m.t + 10}" class="lb" style="font-weight:400">${yl}</text>`;
+  for (const se of series) {
+    const p = se.pts.filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y));
+    if (!p.length) continue;
+    if (se.band) { if (se.band.length) s += `<path d="M${se.band.map(([x, lo]) => `${X(x)},${Y(lo)}`).join('L')}L${se.band.slice().reverse().map(([x, , hi]) => `${X(x)},${Y(hi)}`).join('L')}Z" fill="${se.c}" fill-opacity=".14"/>`; }
+    else s += `<polyline points="${p.map(([x, y]) => `${X(x).toFixed(1)},${Y(Math.max(ys[0], Math.min(ys[1], y))).toFixed(1)}`).join(' ')}" fill="none" stroke="${se.c}" stroke-width="${se.w || 2}" ${se.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
+  }
+  for (const a of ann || []) if (Number.isFinite(a.y) && Number.isFinite(a.x)) s += `<text x="${Math.min(X(a.x), m.l + iw - 4)}" y="${Y(a.y) - 6}" text-anchor="${a.anchor || 'end'}" class="lb" style="fill:${a.c}">${a.t}</text>`;
+  svg.innerHTML = s;
+}
+function niceStep(r) { const p = 10 ** Math.floor(Math.log10(r || 1)), f = r / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+let chartData = null;
+function drawCharts() {
+  const d = chartData; const teal = css('--teal'), org = css('--org'), blue = css('--blue'), pur = css('--pur'), mut = css('--mut');
+  if (!d) { for (const id of ['cFront', 'cRes', 'cPre']) $(id).innerHTML = `<text x="50%" y="50%" text-anchor="middle">실행하면 그려집니다</text>`; return; }
+  const H = d.hist, tmax = Math.max(5, (H.t.at(-1) || 1) * 1.04);
+  const wb = washburn(d.c.gap, d.c.T), wpts = []; for (let i = 0; i <= 80; i++) { const t = tmax * i / 80; wpts.push([t, wb.x(t)]); }
+  axes($('cFront'), [0, tmax], [0, 20], 't [s]', 'x [mm]', [
+    { band: H.t.map((t, i) => [t, H.xmin[i], H.xmax[i]]), pts: [[0, 0]], c: teal },
+    { pts: wpts, c: mut, dash: 1, w: 1.5 }, { pts: H.t.map((t, i) => [t, H.x[i]]), c: teal, w: 2.5 }],
+    [{ x: tmax, y: H.x.at(-1), t: `${fmt(H.x.at(-1), 1)} mm`, c: teal }]);
+  const vmax = Math.max(100, ...H.V) * 1.1;
+  axes($('cRes'), [0, tmax], [0, vmax], 't [s]', 'V [µL]', [{ pts: [[0, 60], [tmax, 60]], c: org, dash: 1, w: 1.5 }, { pts: H.t.map((t, i) => [t, H.V[i]]), c: blue, w: 2.5 }],
+    [{ x: tmax, y: 60, t: 'V_min 60', c: org }]);
+  if (d.pre) {
+    const P = d.pre, Ts = d.c.T, n = P.T.length, lo = Math.min(...P.T), hi = Math.max(...P.T, Ts + 1);
+    axes($('cPre'), [0, n - 1], [Math.floor(lo - 1), Math.ceil(hi + 1)], 't [s]', 'T [°C]', [
+      { band: [[0, Ts - .5, Ts + .5], [n - 1, Ts - .5, Ts + .5]], pts: [[0, 0]], c: pur },
+      { pts: P.T.map((T, i) => [i, T]), c: pur, w: 2.5 }, ...(P.settle != null ? [{ pts: [[P.settle, lo - 1], [P.settle, hi + 1]], c: mut, dash: 1, w: 1 }] : [])],
+      P.settle != null ? [{ x: P.settle, y: lo + (hi - lo) * .25, t: `정착 ${P.settle} s`, c: pur, anchor: 'start' }] : []);
+  }
+}
+new ResizeObserver(() => drawCharts()).observe($('cFront'));
+
+// ---------- worker
+const engineSrc = $('engine').textContent + '\n' + $('workerMain').textContent;
+const wurl = URL.createObjectURL(new Blob([engineSrc], { type: 'text/javascript' }));
+let worker = null, busy = false, live = null, queue = [], runs = [], seq = 0;
+function newWorker() { if (worker) worker.terminate(); worker = new Worker(wurl); worker.onmessage = onMsg; worker.onerror = (e) => { $('mapCond').textContent = '계산 오류: ' + (e.message || e); busy = false; setBusy(); }; }
+function start(c) {
+  if (!worker) newWorker(); busy = true; shown = null; setBusy();
+  const G = geomFor(c); live = { c, G, q: null, hist: { t: [], x: [], xmin: [], xmax: [], V: [] }, pre: null };
+  chartData = { c, hist: live.hist, pre: null }; kpis(null, c); drawCharts(); drawMap(null, G);
+  $('mapCond').textContent = label(c) + (queue.length ? ` · 대기 ${queue.length}` : '');
+  worker.postMessage({ cmd: 'run', c, id: ++seq });
+}
+function onMsg(e) {
+  const m = e.data; if (!live || m.id !== seq) return;
+  if (m.type === 'pre') { live.pre = m.ph; chartData.pre = m.ph; drawCharts(); }
+  if (m.type === 'frame') {
+    live.q = m.q; drawMap(m.q, live.G); const h = live.hist; h.t.push(m.t); h.x.push(m.st.xeq); h.xmin.push(m.st.xmin); h.xmax.push(m.st.xmax); h.V.push(m.V);
+    $('mapT').textContent = m.t.toFixed(1); $('mapF').textContent = (m.st.fill * 100).toFixed(1); $('prog').style.width = Math.min(100, m.st.fill * 100 / .97) + '%'; drawCharts();
+  }
+  if (m.type === 'done') {
+    const R = { ...m.res, pre: live.pre.settle, os: live.pre.overshoot, preT: live.pre }, rec = { n: runs.length + 1, c: live.c, R, snaps: m.snaps, G: live.G, hist: m.res.hist };
+    runs.push(rec); live = null; busy = false; $('prog').style.width = '100%';
+    show(rec); renderHist();
+    if (queue.length) start(queue.shift()); else setBusy();
+  }
+}
+function setBusy() {
+  const b = $('run'); b.textContent = busy ? '중지' : '실행'; b.classList.toggle('stop', busy);
+  document.querySelectorAll('.exp .btn').forEach((x) => x.disabled = busy);
+  $('play').disabled = busy || !shown; $('scrub').disabled = busy || !shown;
+}
+$('run').onclick = () => {
+  if (busy) { queue = []; newWorker(); busy = false; live = null; setBusy(); $('mapCond').textContent = '중지했습니다'; return; }
+  start(cond());
+};
+function show(rec) {
+  shown = rec; chartData = { c: rec.c, hist: rec.hist, pre: rec.R.preT }; kpis(rec.R, rec.c); drawCharts();
+  $('scrub').max = Math.max(0, rec.snaps.length - 1); $('scrub').value = rec.snaps.length - 1; showFrame(rec.snaps.length - 1);
+  $('mapCond').textContent = `#${rec.n} · ` + label(rec.c); setBusy();
+  document.querySelectorAll('#hist tbody tr').forEach((tr) => tr.classList.toggle('sel', +tr.dataset.n === rec.n));
+}
+function showFrame(i) {
+  if (!shown) return; const s = shown.snaps[i]; if (!s) return; drawMap(s.q, shown.G);
+  $('mapT').textContent = s.t.toFixed(1); $('mapF').textContent = s.fill.toFixed(1);
+}
+$('scrub').oninput = () => { stopPlay(); showFrame(+$('scrub').value); };
+let playT = null; const stopPlay = () => { if (playT) { cancelAnimationFrame(playT); playT = null; $('play').textContent = '다시 보기'; } };
+$('play').onclick = () => {
+  if (playT) return stopPlay(); if (!shown) return; const n = shown.snaps.length; let i = 0, t0 = performance.now(); const dur = Math.min(8000, Math.max(2500, n * 25));
+  $('play').textContent = '멈춤';
+  const tick = (now) => { i = Math.min(n - 1, Math.floor((now - t0) / dur * n)); $('scrub').value = i; showFrame(i); if (i < n - 1) playT = requestAnimationFrame(tick); else stopPlay(); };
+  playT = requestAnimationFrame(tick);
+};
+
+// ---------- 기록
+function renderHist() {
+  const tb = $('hist').querySelector('tbody');
+  tb.innerHTML = runs.length ? runs.map((r) => { const c = r.c, R = r.R, cyc = R.tFill != null && R.pre != null ? R.pre + R.tFill : null;
+    return `<tr data-n="${r.n}"><td class="n">${r.n}</td><td>${c.gap} µm</td><td>${CELLNAME[c.cell]}</td><td class="n">${c.T}</td><td class="n">${c.Q}</td><td class="n">${c.V0}</td><td>${c.logic}${c.dx === 0.8 ? ' · 0.8 mm' : ''}</td><td class="n">${R.tFill != null ? fmt(R.tFill, 2) : '미충전'}</td><td class="n">${fmt(R.voidPct, 2)}</td><td class="n">${fmt(R.pre, 0)}</td><td class="n">${fmt(cyc, 1)}</td><td class="n">${fmt(R.firstDelivery, 2)}</td><td class="n">${fmt(R.starvedTime, 1)}</td><td><button class="x" data-del="${r.n}" aria-label="삭제">×</button></td></tr>`; }).join('')
+    : `<tr><td colspan="14">아직 실행 기록이 없습니다. 위에서 실행하거나 실험 묶음을 고르세요.</td></tr>`;
+  tb.querySelectorAll('tr[data-n]').forEach((tr) => tr.onclick = (e) => { if (busy) return; const d = e.target.dataset.del; if (d) { runs = runs.filter((r) => r.n !== +d); renderHist(); return; } show(runs.find((r) => r.n === +tr.dataset.n)); });
+  const ok = runs.filter((r) => r.R.pre != null), mx = Math.max(1, ...ok.map((r) => r.R.pre + (r.R.tFill ?? 600)));
+  $('bars').innerHTML = ok.map((r) => { const c = r.c, a = r.R.pre / mx * 100, b = (r.R.tFill ?? 600) / mx * 100;
+    return `<div class="bar"><span>#${r.n} ${c.gap} µm · ${CELLNAME[c.cell].split(' ')[0]} · ${c.T} °C · ${c.Q}/${c.V0}</span><span class="t"><i style="width:${a}%;background:var(--blue)"></i><i style="width:${b}%;background:${r.R.tFill != null ? 'var(--teal)' : 'var(--org)'}"></i></span><span class="v">${r.R.tFill != null ? fmt(r.R.pre + r.R.tFill, 1) + ' s' : '미충전'}</span></div>`; }).join('');
+}
+$('clear').onclick = () => { if (busy) return; runs = []; renderHist(); };
+$('copyCsv').onclick = async () => {
+  const rows = ['run,gap_um,array,T_C,Q_uLmin,V0_uL,logic,dx_mm,fill_time_s,void_pct,preheat_s,cycle_s,first_delivery_s,supply_limited_s,done',
+    ...runs.map((r) => { const c = r.c, R = r.R; return [r.n, c.gap, c.cell, c.T, c.Q, c.V0, c.logic, c.dx, R.tFill?.toFixed(3) ?? '', R.voidPct.toFixed(3), R.pre ?? '', R.tFill != null && R.pre != null ? (R.pre + R.tFill).toFixed(3) : '', R.firstDelivery?.toFixed(3) ?? '', R.starvedTime.toFixed(2), R.done].join(','); })];
+  try { await navigator.clipboard.writeText(rows.join('\n')); $('copyMsg').textContent = `${runs.length}행을 복사했습니다. 스프레드시트에 붙여 넣으세요.`; }
+  catch (e) { $('copyMsg').textContent = '이 화면에서는 클립보드 접근이 막혀 있습니다.'; }
+};
+
+// ---------- 실험 묶음
+const EXPS = [
+  ['A. Gap 비교', '45 °C, 25 µL/min, 225 µL, Inline 셀에서 gap 만 100/200/300 µm. 모세관압은 1/h, 유동 컨덕턴스는 h³ 에 비례합니다.', [100, 200, 300].map((g) => ({ gap: g, cell: 'inline', T: 45, Q: 25, V0: 225 }))],
+  ['B. 온도와 점도', '200 µm Inline, 25 µL/min, 225 µL. 35/45/55/65 °C. 점도가 줄면 충전은 빨라지지만 preheat 가 길어집니다.', [35, 45, 55, 65].map((T) => ({ gap: 200, cell: 'inline', T, Q: 25, V0: 225 }))],
+  ['C. 공급 부족', '200 µm, 45 °C. reservoir 225/65 µL × 공급 1/25 µL/min. 저장량이 셀 체적보다 작으면 충전이 공급 유량에 묶입니다.', [[225, 25], [225, 1], [65, 25], [65, 1]].map(([V0, Q]) => ({ gap: 200, cell: 'inline', T: 45, Q, V0 }))],
+  ['E. Bump array 비교', '100 µm, 45 °C, 100 µL/min, 300 µL. Plain / Inline / Staggered / Optimized 의 fill time 과 void 를 비교합니다.', ['plain', 'inline', 'staggered', 'optimized'].map((cell) => ({ gap: 100, cell, T: 45, Q: 100, V0: 300 }))],
+  ['1.0 대 2.0', '200 µm Inline, 65 °C, 25 µL/min, 65 µL 에서 제어·공급 로직만 바꿉니다. preheat 와 공급 부족 피드백 차이가 사이클에 드러납니다.', ['1.0', '2.0'].map((logic) => ({ gap: 200, cell: 'inline', T: 65, Q: 25, V0: 65, logic }))],
+];
+$('exps').innerHTML = EXPS.map(([t, d, cs], i) => `<div class="exp"><b>${t}</b><p>${d}</p><button class="btn" data-e="${i}">${cs.length}개 조건 실행</button></div>`).join('');
+$('exps').querySelectorAll('[data-e]').forEach((b) => b.onclick = () => {
+  if (busy) return; const cs = EXPS[+b.dataset.e][2].map((x) => ({ logic: C.logic, dx: C.dx, ...x }));
+  queue = cs.slice(1); start(cs[0]); document.querySelector('.main').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
+// ---------- 모델 표·검증
+$('ptab').innerHTML = [['μ_ref (45 °C)', `${(FLUID.muRef * 1e3).toFixed(1)} mPa·s`], ['B (Arrhenius)', `${FLUID.B} K`], ['γ₀ (25 °C)', `${FLUID.gamma0 * 1e3} mN/m`], ['dγ/dT', `${FLUID.dgdT * 1e3} mN/m·K`], ['θ (평균 접촉각)', `${FLUID.thetaDeg}°, σ 6°`], ['관찰 셀', '20 × 20 mm, 입구 여유 1 mm'], ['V_min (reservoir)', '60 µL'], ['판정 창', '600 s']]
+  .map(([a, b]) => `<tr><td>${a}</td><td class="n">${b}</td></tr>`).join('');
+(function parity() {
+  const P = PARITY; if (!P.length) { $('parSum').innerHTML = '<p class="hint">검증 데이터가 없습니다.</p>'; return; }
+  const both = P.filter((r) => r.py_done && r.js_done), err = both.map((r) => Math.abs(r.js_fill - r.py_fill) / r.py_fill * 100), dv = both.map((r) => Math.abs(r.js_void - r.py_void));
+  const agree = P.filter((r) => r.py_done === r.js_done).length, pre = P.filter((r) => r.js_pre === r.py_pre).length;
+  const med = (a) => { const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  $('parSum').innerHTML = `<div class="scroll"><table><caption><b>표 2.</b> 이 페이지 엔진 대 Python (${P.length}개 조건, B·C 모드)</caption><thead><tr><th>항목</th><th class="n">결과</th></tr></thead><tbody>
+    <tr><td>충전 완료 여부 일치</td><td class="n">${agree} / ${P.length}</td></tr>
+    <tr><td>Preheat 정착 시간 일치</td><td class="n">${pre} / ${P.length}</td></tr>
+    <tr><td>Fill time 상대 차이 (중앙값 / 최대)</td><td class="n">${fmt(med(err), 1)} % / ${fmt(Math.max(...err), 1)} %</td></tr>
+    <tr><td>Void 절대 차이 (중앙값 / 최대)</td><td class="n">${fmt(med(dv), 2)} / ${fmt(Math.max(...dv), 2)} %p</td></tr></tbody></table></div>`;
+  $('par').querySelector('tbody').innerHTML = P.map((r) => `<tr><td>${esc(r.case)}</td><td>${r.mode === 'C' ? '2.0 Inline' : '1.0 Plain'}</td><td class="n">${r.py_done ? fmt(r.py_fill, 2) : '미충전'}</td><td class="n">${r.js_done ? fmt(r.js_fill, 2) : '미충전'}</td><td class="n">${r.py_done && r.js_done ? fmt((r.js_fill - r.py_fill) / r.py_fill * 100, 1) + ' %' : '—'}</td><td class="n">${fmt(r.py_void, 2)}</td><td class="n">${fmt(r.js_void, 2)}</td><td class="n">${r.py_pre} / ${r.js_pre}</td></tr>`).join('');
+})();
+
+sync(); kpis(null, cond()); drawCharts(); renderHist(); drawIdle();
+// 첫 화면이 비어 있지 않도록 빠른 격자로 현재 조건을 한 번 계산해 둔다
+start({ ...cond(), dx: 0.8 });
+}
+</script>
+</body>
+</html>

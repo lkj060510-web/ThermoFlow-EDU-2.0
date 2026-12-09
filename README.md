@@ -58,6 +58,10 @@ bash simulator/dist/ThermoFlow2_Simulator_Package/start_simulator.sh
 open simulator/dist/ThermoFlow2_Simulator.html
 ```
 
+**공정 조건 실습실 (브라우저, 설치 불필요)**
+
+Gap·bump array·온도·공급 유량·reservoir 저장량을 바꿔 2D Hele-Shaw 충전 모델을 브라우저에서 직접 실행합니다. `docs/process-lab/index.html` (GitHub Pages 를 `docs/` 로 켜면 `/process-lab/`) 을 브라우저로 여세요 (빌드 시 `simulator/dist/ThermoFlow2_ProcessLab.html` 도 생성). 소스와 빌드는 `simulator/process_lab/` (`python simulator/process_lab/build_lab.py`), Python 24조건 비교는 `node simulator/process_lab/parity.mjs`.
+
 **Python 정밀 계산 모드 (0.25 mm 격자)**
 
 ```bash
