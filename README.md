@@ -158,7 +158,7 @@ pip install -r requirements.txt
 python simulator/server.py        # http://127.0.0.1:8765 접속
 ```
 
-[Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest)에서 내려받은 배포 ZIP에서는 `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
+[시뮬레이터 실행 패키지](simulator/dist/ThermoFlow2_Simulator_Package.zip)를 내려받아 압축을 푼 뒤 `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
 
 
 
@@ -201,7 +201,7 @@ bash tools/reproduce_all.sh               # 검증 결과 전체 재계산
 | 최종 발표자료 | [PPTX](presentation/final45/ThermoFlow2_Final_Presentation.pptx) |
 | 최종 시연 | [MP4](video/ThermoFlow2_Demo_Final.mp4) · [한국어 자막](video/ThermoFlow2_Demo_Final.srt) |
 | 하드웨어 및 전자회로 상세설계 합본 | [PDF](docs/books/ThermoFlow2_Hardware_Electronics_Detail.pdf) |
-| 실행 패키지 및 시연 다운로드 | [GitHub Releases](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases/latest) |
+| 시뮬레이터 실행 패키지 | [ZIP](simulator/dist/ThermoFlow2_Simulator_Package.zip) |
 | 기계 설계 도면집 | [PDF](docs/books/ThermoFlow2_Mechanical_Drawing_Book.pdf) |
 | 전자회로 설계집 | [PDF](docs/books/ThermoFlow2_Electrical_Design_Book.pdf) |
 | 공학 해석서 | [PDF](docs/books/ThermoFlow2_Engineering_Analysis.pdf) |
