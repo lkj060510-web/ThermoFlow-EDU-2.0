@@ -7,7 +7,7 @@ ThermoFlow-EDU 2.0 최종 산출물
 01_Technical_Report          기술 보고서 PDF·DOCX (전체 설명은 여기부터)
 02_CAD                       전체 조립체·부품별·셀 STEP, 렌더
 03_Drawings_BOM              기계 도면집 PDF, BOM CSV·XLSX, 가공용 DXF
-04_Electrical                전기 설계서 PDF, KiCad Rev G, 하네스 표, SPICE
+04_Electrical                전기 설계서 PDF, KiCad 회로도, 하네스 표, SPICE
 05_Engineering_Analysis      공학 해석서 PDF (유동·열·구조·구동), 해석 코드
 06_Control                   제어 설계서, 코드 사본, 결과
 07_Vision                    영상 설계서, 코드 사본, 결과

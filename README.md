@@ -1,165 +1,146 @@
 # ThermoFlow-EDU 2.0
 
-**Temperature-Dependent Capillary Underfill Training System** · 온도 의존형 언더필 유동 예측 · 영상 기반 공정 최적화 교육 장비
+**디지털 트윈 지향 가상 장비 및 설계 검증 플랫폼** · 온도 의존형 언더필 유동 교육 장비의 하드웨어·소프트웨어 통합 개발
 
-ThermoFlow-EDU 2.0 은 Capillary Underfill(CUF) 공정을 학생이 직접 예측하고 확인하는 교육용 장비다. 선행 개발 모델 ThermoFlow-EDU 1.0 의 온도 제어, 정밀 공급, 영상 처리, 고장 처리, 사용자 화면을 고도화했고, CAD·도면·회로·공정 모델·3D 가상 실험실을 하나의 Digital Twin 으로 연결했다.
+![ThermoFlow-EDU 2.0 전체 장비](docs/report/v4/img/cover_render.png)
 
-> 이 저장소의 모든 성능 수치는 모델 계산(시뮬레이션)값이다. 실물 장비 제작·측정과 안전 인증은 하지 않았다 (18장).
+ThermoFlow-EDU 2.0 은 모세관 언더필(Capillary Underfill) 공정을 학생이 직접 예측하고 관찰하는 교육 장비입니다. 실물을 만들기 전에 CAD, 공통 설계 데이터, 공정 모델로 **가상 장비**를 먼저 만들고, 그 가상 장비를 운전한 결과로 하드웨어와 제어를 함께 고쳤습니다.
 
-## 1. Overview · 개요
+> **모든 성능 수치는 시뮬레이션값입니다.** 실물 제작, 측정, 안전 인증은 하지 않았습니다. 이 저장소의 가상 장비는 실물과 실시간으로 연결되는 운영형 디지털 트윈이 아니라, 설계를 검증하기 위한 플랫폼입니다.
 
-| 항목 | 내용 |
-|---|---|
-| 공정 | 투명 석영 상판과 범프 기판 사이 100–300 µm 간극을 수지가 모세관력으로 채움 (개방 저장부 공급, 가압 없음) |
-| 장비 | 프레임 420 × 350 × 418 mm, 부품 120개, 히터 셀 (25–65 °C), 시린지 공급부, 상부 카메라, 제어함 |
-| 학생 활동 | 충전 시간 예측 → 운전 → 영상으로 선단·보이드 확인 → 모델과 비교 |
-| 2.0 목표 | Control stability · Precision control · Process · Vision · Fault handling · UI/UX |
+## 세 가지 결과물
 
-## 2. Highlights · 주요 개선
+| | 결과물 | 내용 | 위치 |
+|---|---|---|---|
+| ① | **교육용 하드웨어 설계** | 420 × 350 × 418 mm, 부품 120개 (가공 83, 구매 37), 교체형 관찰 셀 12종, 2채널 비상정지·85 °C 독립 차단 안전 회로 | `cad/`, `electronics/`, `analysis/` |
+| ② | **통합 3D 가상 실험실** | 설치 없이 브라우저에서 여는 단일 HTML. 3D 장비, 2D 유동, 온도·공급 제어, 영상 분석, 고장 주입, 학생 실험 A–E, 공정 조건 추천, Python 정밀 모드 | `simulator/` |
+| ③ | **상세 도면·검증 데이터** | 조립도 4장, 부품도 20장, 최적 셀 도면, BOM 120행, DXF 20개, 회로도·배선도, 검증 CSV·그림·로그와 재현 스크립트 | `drawings/`, `validation/` |
 
-| 영역 | 1.0 | 2.0 |
+<table><tr>
+<td><img src="docs/report/v4/img/p_v2_labeled.png" alt="하드웨어"></td>
+<td><img src="docs/report/v4/img/s_ui.png" alt="가상 실험실"></td>
+<td><img src="docs/report/v4/img/w_d00_views.png" alt="도면"></td>
+</tr></table>
+
+## 디지털 트윈 기반 개발 흐름
+
+![개발 흐름](docs/report/v4/img/d_devflow.png)
+
+`data/design_inputs/geometry_electrical_vision/geometry.json` 하나가 CAD, 도면, 2D 유동 솔버, 브라우저 시뮬레이터에 함께 들어갑니다. 예를 들어 범프 배열을 72개 후보 중에서 다시 고르면(지름 0.8 mm, 높이 25 µm), 도면, 해석, 가상 실험실이 모두 같은 값으로 바뀝니다. 독립 재계산에서 충전 시간은 13 % 줄었고 보이드는 3.56 % 에서 2.32 % 로 줄었습니다.
+
+## 주요 결과 (시뮬레이션값)
+
+선행 장비(1.0) 값은 같은 모델로 다시 계산한 기준값입니다.
+
+| 항목 | 선행 장비 | 2.0 |
 |---|---|---|
-| 온도 정착 (45→65 °C) | 114 s, 오버슈트 0.118 °C | 81 s, 오버슈트 0 |
-| 열손실 외란 최대 편차 / ±0.2 °C 복귀 | 1.21 °C / 289 s | 0.74 °C / 73 s |
+| 예열 정착 (45 → 65 °C) | 114 s | 81 s |
 | 첫 토출 (25 µL/min) | 1.62 s | 0.68 s |
-| 24개 시험 조건 충전 완료 | 18/24 | 24/24 |
-| 평균 사이클 (공통 18조건) | 254.6 s | 133.1 s (−48 %) |
-| 영상 선단 출력 (정상, 검증 세트) | 46.0 % | 97.6 %, 오차 0.073 mm |
-| 고장 42 시나리오 감지·근본 원인 | 37/42 | 42/42 |
+| 24개 조건 충전 완료 | 18 / 24 | 24 / 24 ※ |
+| 공통 18조건 평균 사이클 | 254.6 s | 133.1 s |
+| 정상 조명 영상 선단 출력 | 46.0 % | 97.6 % (오차 0.073 mm, 합성 영상) |
+| 고장 42개 시나리오 감지·근본 원인 | 37 / 42 | 42 / 42 |
+| 온도 리플 | 0.074 °C | 0.114 °C (커졌지만 목표 ±0.5 °C 이내) |
 
-## 3. Demo · 시연
+※ 완료 수 증가는 공급 부족 피드백이 공급량을 늘린 결과이고, 공통 18조건의 사이클 단축은 주로 예열 제어에서 나왔습니다.
 
-- 시연 영상 (무음, 한국어 자막): [Release](https://github.com/lkj060510-web/ThermoFlow-EDU-2.0/releases) 의 `ThermoFlow2_Demo.mp4`
-- 가상 실험실: `simulator/dist/ThermoFlow2_Simulator.html` 을 브라우저로 열기
+처음 정한 KPI 12개 중 11개를 달성했고, 보이드 검출 F1 은 0.778 로 목표 0.90 에 미달했습니다. 2.0 개선 목표 11개는 모두 달성했습니다. 전체 판정은 기술 보고서 7장에 있습니다.
 
-## 4. Quick Start · 빠른 실행
+## 빠른 실행
+
+**가상 실험실 (설치 불필요)**
 
 ```bash
-# 가상 실험실만: 설치 없이 HTML 을 연다
-open simulator/dist/ThermoFlow2_Simulator.html          # Windows: 더블클릭
+# Windows: 배포 패키지의 Start_Simulator.bat 을 더블클릭
+# macOS / Linux
+bash simulator/dist/ThermoFlow2_Simulator_Package/start_simulator.sh
+# 또는 HTML 을 Chrome·Edge 로 직접 열기
+open simulator/dist/ThermoFlow2_Simulator.html
+```
 
-# Python 정밀 계산 모드 (0.25 mm 격자)
+**Python 정밀 계산 모드 (0.25 mm 격자)**
+
+```bash
 pip install -r requirements.txt
-python simulator/server.py                               # http://127.0.0.1:8765
+# Windows: Start_Precision_Mode.bat
+bash simulator/dist/ThermoFlow2_Simulator_Package/start_precision_mode.sh   # http://127.0.0.1:8765
+```
 
-# 자동 시험
+**자동 시험**
+
+```bash
 python -m pytest -q
 ```
 
-배포용 패키지(`Start_Simulator.bat`, `Start_Precision_Mode.bat`, `Application/`)는 Release ZIP 의 `09_Executable_Simulator` 에 있다.
+<table><tr>
+<td><img src="docs/report/v4/img/s_steps.png" alt="운전 단계"></td>
+<td><img src="docs/report/v4/img/s_faults.png" alt="고장 주입"></td>
+</tr></table>
 
-## 5. System Architecture · 시스템 구조
+## 문서
 
-제어보드(Raspberry Pi Pico)가 PT100 2채널, 히터 MOSFET, 스테퍼 드라이버, 냉각 감시, 2채널 가드를 다룬다. PC 는 영상 처리, 공정 모델, 사용자 화면을 맡는다. 비상정지와 과열 차단은 소프트웨어와 독립된 하드와이어 안전 체인(안전릴레이, 접촉기 K1·K2 직렬, 85 °C 리미터)이다.
-
-![system architecture](docs/report/final/img/f_arch.png)
-
-## 6. Mechanical Design · 기계 설계
-
-- CadQuery 로 만든 부품별 STEP 솔리드 120개, 간섭 0건, 정비 접근 6/6 (`cad/assembly/`)
-- 조립도 4장, 부품도 20장, 표준 셀·최적 셀 도면, 가공용 DXF (`drawings/`)
-- BOM: `drawings/TF2_BOM.csv`, `.xlsx` (도면 번호 = CAD 부품 ID = BOM part_id)
-
-## 7. Electrical Design · 전기 설계
-
-- 제어 회로 Rev G: 57 넷, 44 부품, 2채널 가드 (`electronics/kicad/ThermoFlow2_RevG/`)
-- 자체 규칙 검사 16개 규칙, 오류 0, 변형 회로 시험 6/6 검출. KiCad 8 공식 ERC 는 수행하지 못했다.
-- ngspice 안전 체인 과도해석 (Rev D, Rev E2), 배선도 TF2-E01
-
-## 8. Control Algorithms · 제어 알고리즘
-
-| 기능 | 1.0 | 2.0 |
-|---|---|---|
-| 온도 | PI (Kp 2.2, Ki 0.018) + 조건부 적분 anti-windup | 측정·모델 동일 저역통과 필터를 갖춘 모델추종 2-DOF PI (기준 모델 + 모델 역산 FF ≤ 24 W + PI Kp 4, Ki 0.1 + back-calculation AW) |
-| 공급 | 1/16 µstep, 600 N/mm, 백래시 0.01 mm | 예압 너트 + 축력 기반 프라이밍 + 저유량 예측 제동, 공급 부족 피드백 |
-| 안전 | 감시형 리셋, 단일 고장 코드 | 다중 코드 기록, 근본 원인 규칙, 2채널 가드, 공급 부족·제어함 과열 감지 |
-
-## 9. Vision · 영상
-
-ArUco 정합 → 정규화 신뢰도 → 임계값 제한 → 마지막 어두운 구간 선단 → 반사광 감지 → 신뢰도 부족 시 출력 보류·보호 정지. 범프 마스크로 보이드를 분류하고, 추적한 선단으로 유효 점도 배율을 보정한다 (`src/thermoflow/vision2.py`).
-
-## 10. Optimization and Recommendation · 최적화와 추천
-
-- 범프 배열 72개 후보를 2D 솔버로 비교: 최적 inline Ø0.8 mm, 피치 3.5 mm, 높이 25 µm (CAD 기본 대비 충전 시간 −13 %, 독립 시드 재검증)
-- 공정 조건 360개 중 제약(보이드, 온도, 수지량, 사이클)을 만족하는 최단 사이클 조건을 이유와 함께 추천 (`src/thermoflow/optimize.py`)
-
-## 11. Virtual Laboratory · 가상 실험실
-
-three.js 3D 장비, KPI 막대, 실시간 그래프, 셀 관찰·영상 분석, 이벤트 로그, 고장 주입 8종, 학생 실험 A–E, 1.0/2.0 비교, 공정 조건 추천, Python 정밀 계산 탭. 브라우저(JS)와 Python 모델은 같은 입력에서 상대 차이 10⁻⁹ 수준으로 일치한다 (`tests/test_js_parity.py`).
-
-![virtual laboratory](docs/manual/img/ui_annotated.png)
-
-## 12. Validation · 검증
-
-| 시험 | 스크립트 |
+| 문서 | 경로 |
 |---|---|
-| 온도 제어·정밀 공급 | `validation/scripts/temperature_supply_control.py` |
-| 유동 해석기 검증, 표준 셀 9종 | `flow_model_verification.py`, `flow_cells_9types.py` |
-| 영상 추적, 보이드 분류, 점도 보정 | `vision_tracking_validation.py`, `vision_class_metrics.py`, `vision_viscosity_calibration.py` |
-| 고장 주입 42 시나리오 | `safety_fault_injection.py` |
-| 최적화·추천, 재검증 | `bump_optimization_and_recommendation.py`, `optimization_verification.py` |
-| 통합 24조건, 기여도 분석 | `integrated_24_conditions.py`, `integrated_ablation.py` |
+| 기술 보고서 (53쪽, PDF·DOCX) | `docs/report/ThermoFlow2_Technical_Report.pdf` |
+| 보고서 수정 반영 확인표 | `docs/report/Report_Revision_Checklist.csv` |
+| 실습 매뉴얼 | `docs/manual/ThermoFlow2_Laboratory_Manual.pdf` |
+| 발표 자료 (PPTX·PDF, 발표자 노트) | `presentation/` |
+| 기계 도면집, 전기 설계서, 공학 해석서, 제어·영상·최적화 설계서, 검증 보고서 | `docs/books/` |
+| 개발 이력 | `docs/development/ThermoFlow2_Development_History.pdf` |
+| 시연 영상 (무음, 한국어 자막, 약 3분 56초) | `video/ThermoFlow2_Demo.mp4`, `.srt` |
 
-결과는 `validation/results` (CSV·JSON), 그림은 `validation/figures`, 실행 로그는 `validation/logs` 에 있다.
-
-## 13. Results · 결과
-
-전체 비교와 해석은 기술 보고서 8장(성능 검증)과 10장(개선 전후 비교)에 있다. 반대 방향 변화도 함께 기록했다: 센서 잡음 리플(0.074 → 0.114 °C), 열 특성 −20 % 의 오버슈트(0.105 → 0.281 °C), 범프 셀의 보이드(평판보다 높음).
-
-## 14. Engineering Iterations · 설계 반복
-
-| 주제 | 문제 | 해결 |
-|---|---|---|
-| 온도 제어 | 램프 기준 1차안이 1.0 보다 느림, 모델추종 초기안의 잡음 리플 | 모델추종 2-DOF 로 재설계, 측정·모델 동일 필터 |
-| 정밀 공급 | 축력 프라이밍 후 저유량에서 과토출 | 저유량 예측 제동 |
-| 유동 솔버 | 결합 운전에서 체적 누설 | 선단 고정 처리, 이후 유동 결과 전체 재계산 |
-| CAD·도면 | 간섭 8건, 정비 경로, 치수 없는 도면 | 배치 수정, 좌표 치수 자동화 |
-| 안전 회로 | 규칙 검사가 결함 일부만 검출, 단일 채널 가드 | 규칙 보강(변형 6/6), 2채널 가드 Rev G |
-| 구조 해석 | 간극 변화 부호가 가정에 따라 바뀜 | 접촉 모델, 물성별 부호 분해 |
-| 영상·최적화 | 반사광 오출력, 최적화 선택 편향 | 신뢰도 정규화·반사광 감지, 독립 시드 재검증 |
-
-자세한 내용은 기술 보고서 9장.
-
-## 15. Repository Structure · 저장소 구조
+## 저장소 구조
 
 ```
-src/thermoflow/       모델 패키지 (열·공급, hs2d 2D 유동, vision2, safety_v2, optimize)
-validation/           scripts → results, figures, logs, captures
+src/thermoflow/       모델 패키지 (열·공급 제어, hs2d 2D 유동, vision2, safety_v2, 최적화)
 simulator/            가상 실험실 (src, dist, server.py, 패키징·검증 도구)
-cad/assembly/         CadQuery 모델, STEP/GLB, 렌더, 도면 생성
+cad/assembly/         CadQuery 모델, STEP·GLB, 렌더, 도면 생성
 drawings/             도면 PDF·SVG·DXF, BOM
-electronics/          KiCad Rev G, ngspice 안전 체인
+electronics/          KiCad 회로도, 배선도, ngspice 안전 체인
 analysis/             CalculiX 열·구조 해석
-docs/                 보고서, 설계서(books), 실습 매뉴얼, 개발 이력, 인터페이스
-presentation/ video/  발표 자료, 시연 영상 생성
+validation/           scripts → results, figures, logs
+data/design_inputs/   공통 설계 데이터 (geometry.json 등)
+docs/                 보고서, 설계서, 실습 매뉴얼, 개발 이력
+presentation/ video/  발표 자료, 시연 영상 생성 스크립트
 tests/                pytest, JS–Python 일치 시험
 tools/                문서·패키지 생성, 전체 재현 스크립트
-legacy/               선행 모델 재현 코드와 이전 판 (수정하지 않음)
+legacy/               선행 장비 재현 코드 (수정하지 않음)
 ```
 
-## 16. Reproduce · 재현
+## 재현
 
 ```bash
 pip install -r requirements.txt
-bash tools/reproduce_all.sh                    # 결과 전체 재계산 (4코어 약 2–3시간)
+bash tools/reproduce_all.sh                          # 검증 결과 전체 재계산 (4코어 약 2–3시간)
 python cad/assembly/build.py && python cad/assembly/drawings.py
-python electronics/kicad/generate_control_schematic.py
 python simulator/src/build.py && python simulator/tools/package_simulator.py
-python docs/report/final/build.py              # 기술 보고서 PDF·DOCX
-python tools/make_books.py all                 # 도면집·전기·해석·검증·제어·영상·최적화 설계서
-python tools/make_final_package.py             # 최종 ZIP
+python docs/report/v4/build_v4.py                    # 기술 보고서 PDF·DOCX
+python tools/make_books.py all                       # 설계서·실습 매뉴얼
+python presentation/make_presentation.py             # 발표 자료
+python tools/make_final_package.py                   # 최종 ZIP
 ```
 
-외부 도구: CalculiX, KiCad 7, ngspice, ffmpeg, pandoc, Chromium, Node.js(esbuild).
+외부 도구: CalculiX, KiCad, ngspice, ffmpeg, pandoc, Chromium, Node.js(esbuild).
 
-## 17. Development History · 개발 이력
+## 검증
 
-기능별 브랜치 → Pull Request → 리뷰 → 수정 → 병합 순서로 개발했다. 마일스톤 M1 기준선 재현, M2 하드웨어·모델, M3 통합·검증, M4 최종 산출물로 Issue 와 PR 을 묶었고, 라벨(control, dispensing, flow, vision, safety, ui, verification, design-input 등)로 분류했다. 전체 이력은 `docs/development/ThermoFlow2_Development_History.pdf`.
+- 자동 시험 33개 통과, Python 패키지와 브라우저 구현 18개 항목 상대 차이 6.1e-10 이하.
+- 평판 셀 해석해와 2D 솔버 일치 0.000 %, 체적 수지 오차 0.0004 %.
+- 안전 체인 ngspice 과도해석 10/10 통과 (거동 모델), 자체 회로 규칙 검사 오류 0.
+- 배포 ZIP 을 새 폴더에 풀어 19개 항목 실행 점검 통과.
 
-## 18. Limitations and Notes · 한계와 참고
+## 한계
 
-- 모든 결과는 모델 계산값이며 실물 장비로 확인하지 않았다. 영상 시험은 유동 솔버로 만든 합성 영상을 썼다.
-- 유동은 2D 깊이 평균 모델, 구조·열 해석은 단순화 형상이다. 상용 FEA/CFD 수준의 해석이 아니다.
-- 회로 검사는 자체 규칙 검사이며 KiCad 공식 ERC 와 안전 인증을 대신하지 않는다. Rev G 안전 체인은 과도해석을 다시 하지 않았다.
-- 흐린 영상과 지속 가림에서는 선단을 내지 않고 보호 정지한다. 반사광에서 보이드 판정 정밀도가 낮다.
-- 개발 도구 사용 내역은 기술 보고서 부록 D 에 적었다.
+- 실물 제작·측정·인증이 없습니다. 영상 평가는 유동 솔버로 만든 합성 영상을 썼습니다.
+- 유동은 2D 깊이 평균 모델, 열·구조는 CalculiX 축약 모델입니다. 상용 수준의 FEA/CFD 가 아닙니다.
+- 최종 회로는 KiCad 공식 ERC 를 실행하지 못해 자체 규칙 검사로 대신했습니다.
+- 공정 추천기는 충전 시간을 약 18 % 과소 추정합니다.
+- 흐린 영상에서는 선단을 내지 않고 보호 정지합니다.
+- 권한 문제로 GitHub Release 를 만들지 못해, 시연 영상은 저장소의 `video/` 폴더로 제공합니다.
+
+## 개발 관리
+
+기능별 브랜치 → Pull Request → 검토 → 병합 순서로 개발했습니다. Issue 18건 중 17건을 완료했고, 남은 Issue #4 는 보이드 F1 개선입니다.
+
+---
+20251253 이경진 · UNIST · 2026. 12.

@@ -16,3 +16,5 @@ analysis/thermal/runs/*.12d
 simulator/dist/
 docs/report/final/report_final.html
 docs/report/final/report_final.md
+docs/report/v4/_report.html
+docs/report/v4/_pass.pdf
