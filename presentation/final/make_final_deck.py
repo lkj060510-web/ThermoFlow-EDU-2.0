@@ -22,6 +22,7 @@ TEAL = RGBColor(0x1F, 0x7A, 0x7A); LIGHT = RGBColor(0xF2, 0xF4, 0xF6); LINE = RG
 RED = RGBColor(0xB0, 0x3A, 0x2E)
 REPO = "https://github.com/lkj060510-web/ThermoFlow-EDU-2.0"
 LAB = "https://claude.ai/artifact/Xvbr2jUyMfFSHAhWeqhQHg#lab"
+SIM = "https://claude.ai/artifact/PoarW4fjXHxJCZ9HLp4HND"
 
 prs = Presentation(); prs.slide_width = Inches(13.333); prs.slide_height = Inches(7.5)
 BL = prs.slide_layouts[6]; N = [0]
@@ -435,9 +436,9 @@ tb(s, 10.4, 1.1, 2.6, 5.5, ["발표용 58초 편집본", "장비 구조 → 분�
 
 # ───────────────────────── 27. 라이브 시연
 s = slide("통합 3D 시뮬레이터 라이브 시연")
-img(s, V4("cap/done_full.png"), 0.4, 1.0, 7.6, 4.6, link="Simulator/ThermoFlow2_Simulator.html")
-tb(s, 0.5, 5.75, 7.5, 1.2, [(("▶ 시뮬레이터 실행: ", {"bold": True}), ("Simulator/ThermoFlow2_Simulator.html", {"link": "Simulator/ThermoFlow2_Simulator.html", "color": TEAL})),
-                            "설치·인터넷 없이 HTML 파일 하나로 실행된다. 실행이 막히면 앞 장의 영상을 사용한다."], 15)
+img(s, V4("cap/done_full.png"), 0.4, 1.0, 7.6, 4.6, link=SIM)
+tb(s, 0.5, 5.75, 7.5, 1.2, [(("▶ 시뮬레이터 실행: ", {"bold": True}), (SIM, {"link": SIM, "color": TEAL})),
+                            "클릭하면 브라우저에서 바로 실행된다. 오프라인용 HTML 파일도 함께 제공한다."], 15)
 tb(s, 8.3, 1.1, 4.65, 5.8, [(("시연 순서", {"bold": True, "color": NAVY, "size": 19}),),
                             "1. 장비 회전, 부품 클릭, 분해 슬라이더", "2. 간극 200 µm, 범프 셀, 45 °C, 25 µL/min 적용",
                             "3. START → 예열 → 프라이밍 → 공급", "4. 선단과 보이드, 그래프 확인",
