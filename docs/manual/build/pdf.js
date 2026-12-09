@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://'+__dirname+'/manual.html',{waitUntil:'networkidle'});await p.pdf({path:__dirname+'/../ThermoFlow2_Laboratory_Manual_Final.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})();
