@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThermoFlow-EDU 2.0 홈페이지</title>
+<meta name="claude:search" content="ThermoFlow-EDU 2.0 홈페이지. 위쪽 탭으로 3D 가상 실험실(장비 제어 콘솔)과 공정 조건 실습실(셀 충전 지도와 결과 그래프)을 오가며 capillary underfill 시뮬레이션을 직접 실행한다.">
+<style>
+html,body{margin:0;height:100%;background:#0f1720;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#0b1118;border-bottom:1px solid #2a3a4a;flex:none;flex-wrap:wrap}
+nav b{color:#3fb6ff;font-size:15px;margin-right:10px;white-space:nowrap}
+nav button{font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:4px 14px;border:1px solid #33506a;border-radius:6px;background:#1a2a39;color:#dbe6ef;cursor:pointer;white-space:nowrap}
+nav button.on{background:#3fb6ff;color:#002}
+nav button:focus-visible{outline:2px solid #ffb347;outline-offset:2px}
+.frames{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}
+iframe.on{display:block}
+</style></head>
+<body>
+<nav><b>ThermoFlow-EDU 2.0</b><button data-t="sim" class="on">① 3D 가상 실험실</button><button data-t="lab">② 공정 조건 실습실</button></nav>
+<div class="frames">
+<iframe id="f-sim" class="on" data-src="simulator/" title="3D 가상 실험실"></iframe>
+<iframe id="f-lab" data-src="process-lab/" title="공정 조건 실습실"></iframe>
+</div>
+<script>
+{
+const show = (t) => {
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('iframe').forEach((f) => f.classList.toggle('on', f.id === 'f-' + t));
+  const f = document.getElementById('f-' + t); if (f.dataset.src && !f.src) f.src = f.dataset.src;   // 보이는 상태에서 처음 불러온다 (숨긴 채 불러오면 크기가 0)
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+};
+document.querySelectorAll('nav button').forEach((b) => b.onclick = () => show(b.dataset.t));
+addEventListener('hashchange', () => show(location.hash === '#lab' ? 'lab' : 'sim'));
+show(location.hash === '#lab' ? 'lab' : 'sim');
+}
+</script>
+</body></html>

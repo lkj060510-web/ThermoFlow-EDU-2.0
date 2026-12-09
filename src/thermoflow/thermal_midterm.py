@@ -129,7 +129,7 @@ class FilteredModelFollowPI(ModelFollowPI):
     측정값과 모델 출력에 같은 필터를 걸어 두 신호의 위상 지연을 맞춘다. 필터는 피드백 오차에만 들어가므로
     피드포워드가 만드는 설정 변경 응답은 그대로 두고 센서 잡음이 히터 전력으로 전달되는 것만 줄인다."""
     name = "2.0 모델추종 2-DOF PI + 측정·모델 동일 저역통과 필터"
-    def __init__(self, tau_f=6.0, Kp=8.0, Ki=0.1, **kw):
+    def __init__(self, tau_f=4.0, Kp=4.0, Ki=0.1, **kw):   # 검증·시뮬레이터와 같은 최종값
         super().__init__(Kp=Kp, Ki=Ki, **kw); self.tau_f = tau_f
     def reset(self):
         super().reset(); self.Tf = None; self.Yf = None

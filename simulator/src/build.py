@@ -29,7 +29,7 @@ KO2 = dict(base=("베이스 판", "전체 지지", ""), substrate=("유리 기�
            thermal_isolator=("단열 블록", "마이카 + PEEK", ""), reservoir=("개방 저장부", "노즐이 위에서 떨어뜨려 공급 (강제 압입 아님)", ""), nozzle=("노즐", "저장부와 이격", ""),
            camera=("카메라", "선단 추적·보이드 분류", ""), lens=("렌즈", "", ""), ring_light=("링 조명", "", ""), stepper=("스테퍼 모터", "1/16 µstep, 토크곡선 미확인(가정 모델)", ""),
            carriage=("캐리지 + 예압 너트", "백래시 0.01 → 0.005 mm", "신규: 예압"), syringe_barrel=("시린지 ID 4.7", "", ""), plunger=("플런저", "", ""),
-           MC2_shell=("제어함 MC2", "PNOZ s4 + K1/K2 + Pico + DRV8825", ""), PNOZ_s4_750104=("안전릴레이 PNOZ s4", "E-stop 2채널, 감시형 리셋, EDM", ""),
+           MC2_shell=("제어함", "PNOZ s4 + K1/K2 + Pico + DRV8825", ""), PNOZ_s4_750104=("안전릴레이 PNOZ s4", "E-stop 2채널, 감시형 리셋, EDM", ""),
            LC1D09BD_K1=("접촉기 K1", "P24_SAFE 직렬 1", ""), LC1D09BD_K2=("접촉기 K2", "P24_SAFE 직렬 2", ""), Pico=("Raspberry Pi Pico", "제어 MCU (GP9 가드 감시)", ""),
            DRV8825=("DRV8825", "스테퍼 드라이버", ""), MC2_estop_head=("비상정지 버튼", "NC 2접점", ""), MC4_Delta_fan=("배기 팬", "FAN_TACH 감시, 차단 중에도 동작", ""),
            guard_front_removable=("전면 가드 (탈착)", "셀 전면 인출 정비 동선", ""))

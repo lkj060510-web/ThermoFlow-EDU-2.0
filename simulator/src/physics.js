@@ -160,7 +160,7 @@ export class HS2D {
   }
 }
 
-// ---------------------------------------------------------------- 안전 감독기 (상태기계 + 래치 + 감시형 리셋, 2.0 / Rev G)
+// ---------------------------------------------------------------- 안전 감독기 (상태기계 + 래치 + 감시형 리셋, 2.0 / 최종 개선 제어회로)
 export const FAULTS = { ESTOP: '비상정지', INTERLOCK: '커버 열림', OVERTEMP: '과열', SENSOR: '온도센서 이상', COOLING: '냉각 이상', MOTOR: '모터 탈조', COMM: '통신 두절', VISION: '영상 추적 실패', SUPPLY: '공급 부족', EDM: '접점 용착', RESET_STUCK: '리셋 고착', GUARD: '가드 채널 불일치' };
 const PRIO = Object.keys(FAULTS);
 export class Supervisor {
@@ -200,7 +200,7 @@ export class Supervisor {
 }
 
 // ---------------------------------------------------------------- 최종 모델 (thermal_midterm.py / supply_midterm.py 포팅)
-// 중간고사 보존 2극 플랜트 (설계 입력 plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
+// 선행 장비 2극 플랜트 (설계 입력 plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
 export class MidtermPlant {
   constructor(gainScale = 1) { this.gain = [3.4453215173724705, 0.31967339832868563]; this.tau = [225.9588885791766, 3597.8661175417687];
     this.offset = 1.9473353906249997; this.Tamb = 25; this.gainScale = gainScale; this.x = [0, 0]; this.t = 0; this.lossGain = 1; }
@@ -209,7 +209,7 @@ export class MidtermPlant {
   get Tc() { return this.T; } get Ts() { return this.T; } get Th() { return this.T + 0.9 * (this.Plast || 0); }   // 2극 모델은 셀 온도 하나만 준다 (히터 온도는 표시용 근사)
   step(P, dt) { this.Plast = P; for (let i = 0; i < 2; i++) { const a = Math.exp(-dt / this.tau[i]); this.x[i] = a * this.x[i] + (1 - a) * this.gain[i] * this.gainScale * P * this.lossGain; } this.t += dt; }
 }
-export class LegacyPI { constructor() { this.Kp = 2.2; this.Ki = 0.018; this.name = '1.0 PI (중간고사 보존, 조건부 적분)'; this.reset(); }
+export class LegacyPI { constructor() { this.Kp = 2.2; this.Ki = 0.018; this.name = '1.0 PI (선행 장비, 조건부 적분)'; this.reset(); }
   reset() { this.I = 0; }
   update(Ts, Tm, dt) { const e = Ts - Tm, trial = this.I + this.Ki * e * dt, pre = this.Kp * e + trial;
     if ((pre >= 0 && pre <= 30) || (pre > 30 && e < 0) || (pre < 0 && e > 0)) this.I = trial; return Math.max(0, Math.min(30, this.Kp * e + this.I)); } }

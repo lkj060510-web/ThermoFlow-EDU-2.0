@@ -1,0 +1,84 @@
+@page { size: Letter; margin: 14mm 15mm 15mm 15mm;
+  @bottom-center { content: counter(page); font-family: 'NanumGothic'; font-size: 9pt; color: #000; } }
+@page :first { margin: 0; @bottom-center { content: none; } }
+html { font-family: 'NanumGothic', 'Malgun Gothic', sans-serif; font-size: 9.3pt; color: #000; }
+body { margin: 0; }
+p { text-align: justify; line-height: 1.5; margin: 0 0 0.45em 0; word-break: keep-all; orphans: 2; widows: 2; text-indent: 0; }
+strong { color: #000; }
+h1.plain { break-before: page; page-break-before: always; }
+h1.chap { break-before: auto; page-break-before: auto; margin-top: 18pt !important; }
+h1.chap, h1.plain { font-size: 16pt; font-weight: 700; color: #000; margin: 0 0 9pt 0; line-height: 1.3; }
+h1.cont { break-before: auto; page-break-before: auto; margin-top: 14pt; }
+h2 { font-size: 12pt; font-weight: 700; color: #000; margin: 10pt 0 4pt 0; page-break-after: avoid; line-height: 1.3; }
+h3 { font-size: 10.3pt; font-weight: 700; color: #000; margin: 9pt 0 4pt 0; page-break-after: avoid; }
+figure { margin: 6pt 0 8pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 72mm; object-fit: contain; }
+figcaption { font-size: 8.5pt; margin-top: 3pt; text-align: center; color: #000; line-height: 1.45; padding: 0 4mm; }
+figcaption b { font-weight: 700; color: #000; }
+table { border-collapse: collapse; width: 100%; margin: 2pt 0 9pt 0; font-size: 8.2pt; page-break-inside: avoid; border-top: 0.8pt solid #000; border-bottom: 0.8pt solid #000; }
+caption { caption-side: top; font-size: 8.5pt; padding-bottom: 4pt; text-align: center; color: #000; }
+caption b { font-weight: 700; color: #000; }
+thead tr { background: #e9edf2; }
+th { font-weight: 700; text-align: left; padding: 3.4pt 5pt; color: #000; border-bottom: 0.6pt solid #000; }
+td { padding: 2pt 4pt; vertical-align: top; line-height: 1.38; border-bottom: 0.4pt solid #b9b9b9; }
+tbody tr:last-child td { border-bottom: none; }
+ol, ul { margin: 1pt 0 6pt 0; padding-left: 1.5em; line-height: 1.5; }
+li { margin-bottom: 1pt; text-align: justify; word-break: keep-all; }
+pre { background: #f6f6f6; border: 0.5pt solid #c8c8c8; padding: 4pt 6pt; font-size: 6.9pt; line-height: 1.26; page-break-inside: auto; white-space: pre-wrap; margin: 0 0 6pt 0; }
+code { font-family: 'NanumGothicCoding', monospace; font-size: 0.92em; }
+code span.al { color: #a40000; } code span.at { color: #204a87; } code span.bn { color: #0000cf; } code span.cf { color: #204a87; font-weight: bold; }
+code span.ch { color: #4e9a06; } code span.cn { color: #8f5902; } code span.co { color: #6b6b6b; font-style: italic; } code span.dt { color: #204a87; }
+code span.dv { color: #0000cf; } code span.fl { color: #0000cf; } code span.fu { color: #204a87; font-weight: bold; } code span.kw { color: #204a87; font-weight: bold; }
+code span.op { color: #555; } code span.ot { color: #8f5902; } code span.sc { color: #555; } code span.ss { color: #4e9a06; } code span.st { color: #4e9a06; }
+code span.va { color: #000; } code span.vs { color: #4e9a06; } code span.do { color: #6b6b6b; font-style: italic; } code span.bu { color: #204a87; }
+.code { margin: 5pt 0 8pt 0; page-break-inside: auto; }
+.code > p:first-child { margin: 0 0 2pt 0; font-size: 8.4pt; font-weight: 700; text-align: left; }
+.code > p:first-child code { font-weight: 400; }
+.code > p:last-child { font-size: 8.6pt; margin: 2pt 0 0 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; align-items: start; page-break-inside: avoid; margin: 4pt 0 7pt 0; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; align-items: start; page-break-inside: avoid; margin: 4pt 0 7pt 0; }
+.grid2 figure, .grid3 figure { margin: 0; }
+.grid2 figure img { max-height: 62mm; } .grid3 figure img { max-height: 50mm; }
+a { color: #000; text-decoration: none; } a.cite { color: #000; }
+.cover { position: relative; height: 279.4mm; width: 215.9mm; overflow: hidden; page-break-after: always; background: #fff; text-align: center; }
+.cover .title { position: absolute; top: 88mm; left: 0; right: 0; font-size: 30pt; font-weight: 700; color: #000; }
+.cover .sub { position: absolute; top: 106mm; left: 0; right: 0; font-size: 15pt; color: #000; }
+.cover .course { position: absolute; top: 132mm; left: 0; right: 0; font-size: 12pt; color: #000; }
+.cover .who { position: absolute; top: 196mm; left: 0; right: 0; font-size: 13pt; font-weight: 700; color: #000; }
+.cover .date { position: absolute; top: 206mm; left: 0; right: 0; font-size: 12pt; color: #000; }
+.toc { page-break-after: always; }
+.toc .toch { font-size: 18pt; font-weight: 700; color: #000; margin: 0 0 4pt 0; }
+.toc .tp { text-align: right; font-size: 8.5pt; border-bottom: 0.8pt solid #000; padding-bottom: 2pt; margin-bottom: 4pt; }
+.toc .t1, .toc .t2 { display: flex; align-items: baseline; }
+.toc .t1 { font-size: 9.6pt; font-weight: 700; margin-top: 2.5pt; }
+.toc .t2 { font-size: 8.4pt; margin-top: 0; padding-left: 1.6em; }
+.toc .n { min-width: 2.2em; }
+.toc .t2 .n { min-width: 2.5em; }
+.toc .d { flex: 1; }
+.toc .p { min-width: 1.8em; text-align: right; }
+math { font-size: 1.1em; } math[display="block"] { margin: 5pt 0 6pt 0; }
+
+/* ---- 가독성 요소 복원 (2차 수정) ---- */
+h1.chap, h1.plain { color: #1f3a5f; border-bottom: 2pt solid #1f3a5f; padding-bottom: 5pt; margin-bottom: 10pt; }
+h2 { color: #1f3a5f; padding-left: 7pt; border-left: 3.5pt solid #1f7a7a; }
+h3 { color: #24323f; }
+h3::before { content: "■ "; color: #1f7a7a; font-size: 8pt; }
+strong { color: #13293d; }
+figcaption, caption { color: #33404d; }
+figcaption b, caption b { color: #1f7a7a; }
+table { border-top: none; border-bottom: none; }
+thead tr { background: #1f3a5f; }
+th { color: #fff; border-bottom: none; }
+td { border-bottom: 0.5pt solid #d6dde4; }
+tbody tr:nth-child(even) { background: #f4f7fa; }
+tbody tr:last-child td { border-bottom: 1.2pt solid #1f3a5f; }
+pre { background: #f6f8fa; border: 0.5pt solid #dfe4ea; border-left: 3pt solid #1f3a5f; }
+p code, li code, td code { background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+.code > p:first-child { margin: 0; background: #1f3a5f; color: #fff; padding: 2.5pt 8pt; border-radius: 3pt 3pt 0 0; }
+.code > p:first-child code, .code > p:first-child strong { background: transparent; color: #fff; }
+.code .sourceCode pre, .code pre { margin-top: 0; }
+a { color: #1f6f8b; text-decoration: none; }
+.toc .t1 { color: #1f3a5f; }
+.toc .tp { border-bottom-color: #1f3a5f; }
+p:has(code) { text-align: left; }
+figure img.tall, img.tall { max-height: 128mm !important; }
