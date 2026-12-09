@@ -8,8 +8,8 @@ OUT_PDF = os.path.join(ROOT, "docs", "report", "ThermoFlow2_Technical_Report.pdf
 OUT_DOCX = os.path.join(ROOT, "docs", "report", "ThermoFlow2_Technical_Report.docx")
 FILES = sorted(f for f in os.listdir(HERE) if re.match(r"ch\d\d.*\.md$", f))
 TITLE = "ThermoFlow-EDU 2.0"
-SUB1 = "온도 의존형 언더필 유동 교육 장비의 하드웨어·소프트웨어 통합 개발"
-SUB2 = "디지털 트윈 기반 설계 · 가상 운전 · 설계 검증"
+SUB1 = "모세관 언더필 교육용 장비 설계"
+COURSE = "첨단 반도체 패키징 PBL 최종보고서"
 WHO = "20251253 이경진"; DATE = "2026. 12. 9."
 CH_SHORT = {}
 
@@ -53,12 +53,11 @@ def body_html(md):
     h = re.sub(r"<caption>(표 [\dS]+-?\d*\.)", r"<caption><b>\1</b>", h)
     # 장 표제: <h1>n. 제목</h1> → 장 번호 블록
     def h1(m):
-        t = html.unescape(re.sub("<.*?>", "", m.group(2)))
-        mm = re.match(r"(\d+)\. (.*)", t)
-        if mm:
-            return f'<h1 id="{m.group(1)}" class="chap"><span class="cn">{int(mm.group(1)):02d}</span><span class="ct">{html.escape(mm.group(2))}</span></h1>'
-        return f'<h1 id="{m.group(1)}" class="plain">{html.escape(t)}</h1>'
-    h = re.sub(r'<h1 id="([^"]*)">(.*?)</h1>', h1, h)
+        t = html.unescape(re.sub("<.*?>", "", m.group(3)))
+        cls = "chap" if re.match(r"\d+\. ", t) else "plain"
+        if m.group(2) and "cont" in m.group(2): cls += " cont"
+        return f'<h1 id="{m.group(1)}" class="{cls}">{html.escape(t)}</h1>'
+    h = re.sub(r'<h1 id="([^"]*)"(?: class="([^"]*)")?>(.*?)</h1>', h1, h)
     # 참고문헌 번호 링크
     i = h.find('id="참고문헌"'); j = h.find("<ol", i); k = h.find("</ol>", j)
     if i > 0 and j > 0:
@@ -78,7 +77,7 @@ def heads(md):
     return hs
 
 def toc_html(hs, pages):
-    rows = ['<section class="toc"><div class="toch">목차</div>']
+    rows = ['<section class="toc"><div class="toch">목차</div><div class="tp">쪽</div>']
     for (lv, t), pg in zip(hs, pages):
         pgs = str(pg) if pg else ""
         m = re.match(r"([\d.]+)\.? (.*)", t)
@@ -89,14 +88,11 @@ def toc_html(hs, pages):
     return "\n".join(rows)
 
 def cover():
-    img = "file://" + os.path.join(HERE, "img", "cover_render.png")
-    return f'''<section class="cover"><div class="band"></div><div class="kicker">최종 기술 보고서 · Technical Report</div>
-<div class="title">{TITLE}</div><div class="sub1">{SUB1}</div><div class="sub2">{SUB2}</div>
-<img class="hero" src="{img}"><div class="three"><span>교육용 하드웨어 장비 설계</span><span>통합 3D 시뮬레이션 소프트웨어</span><span>상세 설계 도면·검증 데이터</span></div>
-<div class="who">{WHO}</div><div class="date">{DATE}</div></section>'''
+    return f'''<section class="cover"><div class="title">{TITLE}</div><div class="sub">{SUB1}</div>
+<div class="course">{COURSE}</div><div class="who">{WHO}</div><div class="date">{DATE}</div></section>'''
 
 def page_html(body, toc):
-    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{TITLE} 기술 보고서</title><style>{CSS}</style></head><body>{cover()}{toc}{body}</body></html>'
+    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>{TITLE} 최종보고서</title><style>{CSS}</style></head><body>{cover()}{toc}{body}</body></html>'
 
 async def chrome_pdf(hp, pdf):
     from playwright.async_api import async_playwright
@@ -110,17 +106,17 @@ def norm(s): return re.sub(r"\s+", "", s)
 def find_pages(pdf, hs):
     n = len(PdfReader(pdf).pages)
     texts = [norm(subprocess.run(["pdftotext", "-f", str(i), "-l", str(i), pdf, "-"], capture_output=True, text=True).stdout) for i in range(1, n + 1)]
-    start = next(i for i, t in enumerate(texts) if i > 1 and "프로젝트요약" in t and "목차" not in t)
+    start = next(i for i, t in enumerate(texts) if i > 1 and "요약" in t and "목차" not in t)
     pages, cur = [], start
     for lv, t in hs:
-        key = norm(re.sub(r"^\d+\.\s*", "", t) if lv == 1 else t)[:20]
+        key = norm(t)[:20]
         found = next((i for i in range(cur, n) if key in texts[i]), None)
         pages.append(found + 1 if found is not None else None)
         if found is not None: cur = found
     return pages
 
 def build_docx(md):
-    meta = f"---\ntitle: \"{TITLE} 최종 기술 보고서\"\nsubtitle: \"{SUB1}\"\nauthor: \"{WHO}\"\ndate: \"{DATE}\"\ntoc-title: \"목차\"\nlang: ko-KR\n---\n\n"
+    meta = f"---\ntitle: \"{TITLE}\"\nsubtitle: \"{SUB1} · {COURSE}\"\nauthor: \"{WHO}\"\ndate: \"{DATE}\"\ntoc-title: \"목차\"\nlang: ko-KR\n---\n\n"
     p = os.path.join(HERE, "_report.md"); open(p, "w", encoding="utf-8").write(meta + md)
     subprocess.run(["pandoc", p, "-o", OUT_DOCX, "--toc", "--toc-depth=2", "--resource-path=" + HERE, "--highlight-style=tango"], check=True, cwd=HERE)
     import docx
@@ -137,13 +133,13 @@ def build_docx(md):
         for a in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"): rf.set(qn(a), "Malgun Gothic")
         for a in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
             if rf.get(qn(a)) is not None: del rf.attrib[qn(a)]
-        if st.name.startswith("Heading"): f.color.rgb = RGBColor(0x1f, 0x3a, 0x5f)
+        if st.name.startswith("Heading") or st.name in ("Title", "Subtitle"): f.color.rgb = RGBColor(0, 0, 0)
     d.styles["Normal"].font.size = Pt(10)
     for s in d.sections:
-        s.page_width, s.page_height = Mm(210), Mm(297); s.left_margin = s.right_margin = Mm(18); s.top_margin = s.bottom_margin = Mm(20)
+        s.page_width, s.page_height = Mm(215.9), Mm(279.4); s.left_margin = s.right_margin = Mm(16); s.top_margin = Mm(15); s.bottom_margin = Mm(17)
     # 그림 폭을 본문 폭에 맞춘다
     from docx.shared import Emu
-    maxw = Mm(174)
+    maxw = Mm(183)
     for shp in d.inline_shapes:
         if shp.width > maxw: r = maxw / shp.width; shp.width = int(shp.width * r); shp.height = int(shp.height * r)
     d.save(OUT_DOCX); os.remove(p)

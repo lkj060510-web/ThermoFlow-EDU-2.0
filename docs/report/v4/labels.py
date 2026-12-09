@@ -35,9 +35,9 @@ for i, (k, name, side) in enumerate(items, 1):
     tx = -0.04 * W if side == "L" else 1.04 * W
     ty = ly[side] * H; ly[side] += 0.165
     ax.annotate(f"{i}  {name}", xy=(x, y), xytext=(tx, ty), textcoords="data", annotation_clip=False,
-                ha="right" if side == "L" else "left", va="center", fontsize=11.5, fontweight="bold", color="#1f3a5f",
-                arrowprops=dict(arrowstyle="-|>", color="#1f7a7a", lw=1.3, shrinkA=4, shrinkB=2),
-                bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#1f7a7a", lw=1))
+                ha="right" if side == "L" else "left", va="center", fontsize=11.5, fontweight="bold", color="black",
+                arrowprops=dict(arrowstyle="-|>", color="#333333", lw=1.3, shrinkA=4, shrinkB=2),
+                bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#333333", lw=0.8))
     ax.plot([x], [y], "o", ms=6, mfc="#d9822b", mec="white", mew=1.2)
 ax.set_xlim(0, W); ax.set_ylim(H, 0)
 p = os.path.join(IMG, "p_v2_labeled.png"); fig.savefig(p, dpi=200, facecolor="white", bbox_inches="tight"); plt.close(fig); trim(p)
@@ -48,7 +48,7 @@ a = Image.open(os.path.join(M, "m-004.jpg")).convert("RGB").crop((118, 33, 445, 
 b = Image.open(os.path.join(M, "m-002.jpg")).convert("RGB").crop((110, 10, 527, 320))
 fig, axs = plt.subplots(1, 2, figsize=(12.5, 5.6), dpi=200, gridspec_kw=dict(width_ratios=[a.width / a.height, b.width / b.height]))
 def lab(ax, xy, txt, xyt):
-    ax.annotate(txt, xy=xy, xytext=xyt, fontsize=11, fontweight="bold", color="#1f3a5f", ha="center", annotation_clip=False,
+    ax.annotate(txt, xy=xy, xytext=xyt, fontsize=11, fontweight="bold", color="black", ha="center", annotation_clip=False,
                 arrowprops=dict(arrowstyle="-|>", color="#d9822b", lw=1.6), bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#d9822b"))
 ax = axs[0]; ax.imshow(a); ax.axis("off"); ox, oy = 118, 33
 lab(ax, (325 - ox, 72 - oy), "프레임", (90, 18))

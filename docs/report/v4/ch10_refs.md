@@ -1,4 +1,4 @@
-# 참고문헌
+# 참고문헌 {.cont}
 
 1. E. W. Washburn, "The dynamics of capillary flow," *Physical Review*, vol. 17, no. 3, pp. 273–283, 1921.
 2. H. S. Hele-Shaw, "The flow of water," *Nature*, vol. 58, pp. 33–36, 1898.
