@@ -57,3 +57,27 @@ a { color: #000; text-decoration: none; } a.cite { color: #000; }
 .toc .d { flex: 1; }
 .toc .p { min-width: 1.8em; text-align: right; }
 math { font-size: 1.1em; } math[display="block"] { margin: 5pt 0 6pt 0; }
+
+/* ---- 가독성 요소 복원 (2차 수정) ---- */
+h1.chap, h1.plain { color: #1f3a5f; border-bottom: 2pt solid #1f3a5f; padding-bottom: 5pt; margin-bottom: 10pt; }
+h2 { color: #1f3a5f; padding-left: 7pt; border-left: 3.5pt solid #1f7a7a; }
+h3 { color: #24323f; }
+h3::before { content: "■ "; color: #1f7a7a; font-size: 8pt; }
+strong { color: #13293d; }
+figcaption, caption { color: #33404d; }
+figcaption b, caption b { color: #1f7a7a; }
+table { border-top: none; border-bottom: none; }
+thead tr { background: #1f3a5f; }
+th { color: #fff; border-bottom: none; }
+td { border-bottom: 0.5pt solid #d6dde4; }
+tbody tr:nth-child(even) { background: #f4f7fa; }
+tbody tr:last-child td { border-bottom: 1.2pt solid #1f3a5f; }
+pre { background: #f6f8fa; border: 0.5pt solid #dfe4ea; border-left: 3pt solid #1f3a5f; }
+p code, li code, td code { background: #eef2f6; padding: 0 2pt; border-radius: 2pt; }
+.code > p:first-child { margin: 0; background: #1f3a5f; color: #fff; padding: 2.5pt 8pt; border-radius: 3pt 3pt 0 0; }
+.code > p:first-child code, .code > p:first-child strong { background: transparent; color: #fff; }
+.code .sourceCode pre, .code pre { margin-top: 0; }
+a { color: #1f6f8b; text-decoration: none; }
+.toc .t1 { color: #1f3a5f; }
+.toc .tp { border-bottom-color: #1f3a5f; }
+p:has(code) { text-align: left; }
