@@ -81,3 +81,4 @@ a { color: #1f6f8b; text-decoration: none; }
 .toc .t1 { color: #1f3a5f; }
 .toc .tp { border-bottom-color: #1f3a5f; }
 p:has(code) { text-align: left; }
+figure img.tall, img.tall { max-height: 128mm !important; }
