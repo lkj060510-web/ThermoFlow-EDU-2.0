@@ -102,6 +102,10 @@ def main():
     d = D("13_Presentation"); cp(R("presentation", "ThermoFlow2_Presentation.pptx"), d); cp(R("presentation", "ThermoFlow2_Presentation.pdf"), d)
     # 14 매뉴얼
     d = D("14_Laboratory_Manual"); cp(R("docs", "manual", "ThermoFlow2_Laboratory_Manual.pdf"), d)
+    # 15 홈페이지: 탭 첫 화면 + 공정 조건 실습실. 3D 실험실은 09 의 HTML 을 그대로 쓴다 (중복 없음)
+    d = D("15_Homepage"); cp(R("docs", "process-lab", "index.html"), d, "ThermoFlow2_ProcessLab.html")
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(open(R("docs", "index.html"), encoding="utf-8").read()
+        .replace('data-src="simulator/"', 'data-src="../09_Executable_Simulator/ThermoFlow2_Simulator.html"').replace('data-src="process-lab/"', 'data-src="ThermoFlow2_ProcessLab.html"'))
     cp(R("docs", "START_HERE", "README.txt"), top)
 
     # 검사: 캐시·절대 경로·중복
