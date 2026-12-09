@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { HS2D, FLUID, MidtermPlant, LegacyPI, FilteredModelFollowPI, Motion, Supervisor, FAULTS, viscosity, surfTension, bumpCenters, cadCenters } from './physics.js';
+import { HS2DFast } from '../process_lab/engine.js';   // 같은 이산화, 압력식만 직접 해법 (CG 와 결과 동일, 더 빠름)
 
 const D = window.TF_DATA || {};
 const $ = (id) => document.getElementById(id);
@@ -33,7 +34,7 @@ function newSim() {
   const g = geomOf(c);
   const plant = new MidtermPlant(micaGain(c.mica)); plant.Tamb = c.Tamb;
   const ctrl = c.v2 ? new FilteredModelFollowPI() : new LegacyPI();
-  S = { c, g, plant, ctrl, flow: new HS2D(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2, c.v2), sup: new Supervisor(c.v2),
+  S = { c, g, plant, ctrl, flow: new HS2DFast(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2, c.v2), sup: new Supervisor(c.v2),
     t: 0, V: c.V0, P: 0, E: 0, Qsup: 0, Qcmd: c.Q, hist: { t: [], T: [], Tset: [], P: [], x: [], xpred: [], xmeas: [], V: [], Qs: [], fill: [], voidp: [] },
     in: { estop: false, reset: false, start: false, lid: false, power: true }, faults: {}, xmeas: 0, visionLost: 0, stalled: 0, lastX: 0, guardMis: 0,
     tStart: null, dispStart: null, fillDone: false, tFill: null, tCycle: null, csv: [] };
@@ -147,7 +148,7 @@ function init3D() {
     setupFillOverlay(); updateBumps3D(); window.TF.loaded = true;
   }, (e) => console.error(e));
   renderer.domElement.addEventListener('click', onClick3D);
-  addEventListener('resize', resize3D); resize3D();
+  addEventListener('resize', resize3D); new ResizeObserver(resize3D).observe($('view3d')); resize3D();
 }
 function resize3D() { const el = $('view3d'); renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); }
 function partOf(o) { while (o) { if (parts3D[o.name] === o) return o.name; o = o.parent; } return null; }
@@ -303,7 +304,7 @@ const EXPS = {
       ['Optimized', { ...PLAIN(100), array: OPT.array, d: OPT.d_mm, pitch: OPT.pitch_mm, hb: OPT.h_b_um }]].map(([label, g]) => ({ label, g, T: 45, Q: 100, V0: 300 })) },
 };
 function runCase(cs) { // 헤드리스: 공급 시작부터 충전 완료까지 (예열 제외, 온도 일정)
-  const fl = new HS2D(cs.g, { dx: 0.4, thetaSigma: 6, seed: 7 }); let V = cs.V0, t = 0, guard = 0;
+  const fl = new HS2DFast(cs.g, { dx: 0.4, thetaSigma: 6, seed: 7 }); let V = cs.V0, t = 0, guard = 0;
   while (!fl.done && t < 3600 && guard++ < 200000) { const r = fl.step(cs.T, V, cs.Q, 5.0); V = Math.max(0, V + (cs.Q - r.Qcell) * r.dt / 60); t += r.dt; if (r.dt === 0) break;
     const st = fl.stats(); if (st.fill + st.voidPct / 100 >= 0.999) break; }
   const st = fl.stats(); return { t, void: st.voidPct, starved: fl.starved };
@@ -334,7 +335,14 @@ function drawExpChart(E, res) {
     c.fillStyle = '#dbe6ef'; c.fillText(cs.label, x, H - 5 * r); });
   c.fillStyle = '#7d93a8'; c.fillText('회색=예측, 파랑=시뮬레이션', 6, 14 * r);
 }
-function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = name; a.click(); window.TF.lastDownload = { name, text }; }
+function download(name, text) { window.TF.lastDownload = { name, text }; const body = '\ufeff' + text;
+  // 웹 게시본(claude.ai artifact): 플랫폼 downloads 기능으로 저장. 그 밖(파일로 연 HTML)은 일반 다운로드
+  const fallback = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => logMsg(`${name}: CSV 를 클립보드에도 복사했습니다`)).catch(() => {}); };
+  const host = window.claude && window.claude.use ? window.claude.use('downloads') : null;
+  if (!host) return fallback();
+  host.then((d) => { if (!d) return fallback(); return d.save({ filename: name, data: body }).then(() => logMsg(`${name} 저장`), (e) => {
+    if (e && e.code === 'declined') logMsg(`${name}: 저장을 취소했습니다`); else fallback(); }); }).catch(fallback); }
 
 // ======================================================== 1.0 / 2.0 비교 (현재 조건)
 function thermalRun(v2, c, noise) {
