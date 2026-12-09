@@ -1,9 +1,9 @@
 import os, sys, json, copy
 import numpy as np, pytest
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "src"))
 from thermoflow.interfaces import load_json, cells_from_handoff, cad_to_solver, solver_to_cad, _validate
 from thermoflow.geometry import standard_cells
-EX = os.path.join(ROOT, "docs", "interfaces", "examples")
+EX = os.path.join(ROOT, "data", "examples")
 
 def test_frame_roundtrip():
     for x, y in [(0, 0), (20, 20), (3.5, 12.25)]:
@@ -37,10 +37,10 @@ def test_schema_rejects_bad_gap_and_forced_feed():
     sd["outlet"]["into"] = "cell_pressure_feed"      # 셀 강제 압송 금지
     with pytest.raises(jsonschema.ValidationError): _validate(sd, "supply_drive.schema.json")
 
-def test_codex_geometry_import():
-    from thermoflow.interfaces import cells_from_codex_geometry
-    obj = json.load(open(os.path.join(ROOT, "docs", "interfaces", "handoff", "codex_phase3_v1", "geometry.json"), encoding="utf-8"))
-    cells = cells_from_codex_geometry(obj)
+def test_design_geometry_import():
+    from thermoflow.interfaces import cells_from_cad_geometry
+    obj = json.load(open(os.path.join(ROOT, "data", "design_inputs", "baseline_v1", "geometry.json"), encoding="utf-8"))
+    cells = cells_from_cad_geometry(obj)
     assert len(cells) == 9 and {c.gap_um for c in cells} == {100, 200, 300}
     for c in cells:
         b = c.bump_centers()

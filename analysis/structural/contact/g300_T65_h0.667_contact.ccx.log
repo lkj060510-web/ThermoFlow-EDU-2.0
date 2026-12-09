@@ -1,0 +1,466 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:        18854
+   elements:         4254
+   one-dimensional elements:            0
+   two-dimensional elements:            0
+   integration points per element:            8
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:           90
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:         1338
+   multiple point constraints:            1
+   terms in all multiple point constraints:            1
+   tie constraints:            2
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           27
+   terms in all sets:        23977
+
+   materials:            4
+   constants per material and temperature:            4
+   temperature points per material:            1
+   plastic data points per material:            0
+
+   orientations:            0
+   amplitudes:            3
+   data points in all amplitudes:            3
+   print requests:            7
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ *INFO reading *STEP: nonlinear geometric
+       effects are turned off
+
+ *WARNING in modaldynamics: parameter not recognized:
+          TOTALS=NO
+ *WARNING reading *NODE PRINT. Card image:
+          *NODEPRINT,NSET=SUB_TOP,TOTALS=NO
+
+ Static analysis was selected
+
+ Newton-Raphson iterative procedure is active
+
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1550357
+
+ increment 1 attempt 1 
+ increment size= 1.000000e-01
+ sum of previous increments=0.000000e+00
+ actual step time=1.000000e-01
+ actual total time=1.000000e-01
+
+ iteration 1
+
+ Number of contact spring elements=7056
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1570610
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000032
+ time avg. forc= 0.000032
+ largest residual force= 0.000000 in node 3703 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 2.640852e-04 in node 3364 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=7056
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.674145
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000032
+ time avg. forc= 0.000032
+ largest residual force= 0.000000 in node 5673 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 5.933010e-15 in node 3892 and dof 3
+
+ convergence
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 2 attempt 1 
+ increment size= 1.000000e-01
+ sum of previous increments=1.000000e-01
+ actual step time=2.000000e-01
+ actual total time=2.000000e-01
+
+ iteration 1
+
+ Number of contact spring elements=13160
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1577551
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000044
+ time avg. forc= 0.000038
+ largest residual force= 0.000000 in node 3646 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 1.682096e-08 in node 3532 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=13160
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.717137
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000044
+ time avg. forc= 0.000038
+ largest residual force= 0.000000 in node 3743 and dof 3
+ largest increment of disp= 2.640852e-04
+ largest correction to disp= 1.958550e-14 in node 3530 and dof 1
+
+ convergence; the increment size is increased to 1.500000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 3 attempt 1 
+ increment size= 1.500000e-01
+ sum of previous increments=2.000000e-01
+ actual step time=3.500000e-01
+ actual total time=3.500000e-01
+
+ iteration 1
+
+ Number of contact spring elements=16296
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1580400
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000066
+ time avg. forc= 0.000047
+ largest residual force= 0.000000 in node 5678 and dof 3
+ largest increment of disp= 3.961277e-04
+ largest correction to disp= 4.258197e-09 in node 3531 and dof 1
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=16296
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.692069
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000066
+ time avg. forc= 0.000047
+ largest residual force= 0.000000 in node 3691 and dof 3
+ largest increment of disp= 3.961277e-04
+ largest correction to disp= 1.529825e-14 in node 3883 and dof 1
+
+ convergence; the increment size is increased to 2.250000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 4 attempt 1 
+ increment size= 2.250000e-01
+ sum of previous increments=3.500000e-01
+ actual step time=5.750000e-01
+ actual total time=5.750000e-01
+
+ iteration 1
+
+ Number of contact spring elements=16800
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1580805
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000106
+ time avg. forc= 0.000062
+ largest residual force= 0.000000 in node 3541 and dof 3
+ largest increment of disp= 5.941916e-04
+ largest correction to disp= 1.141270e-08 in node 5993 and dof 3
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=16800
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.702099
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000106
+ time avg. forc= 0.000062
+ largest residual force= 0.000000 in node 3566 and dof 3
+ largest increment of disp= 5.941916e-04
+ largest correction to disp= 1.801903e-14 in node 3652 and dof 1
+
+ convergence; the increment size is increased to 3.375000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.500000e-01
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 5 attempt 1 
+ increment size= 2.500000e-01
+ sum of previous increments=5.750000e-01
+ actual step time=8.250000e-01
+ actual total time=8.250000e-01
+
+ iteration 1
+
+ Number of contact spring elements=16968
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1580976
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000151
+ time avg. forc= 0.000080
+ largest residual force= 0.000000 in node 3758 and dof 3
+ largest increment of disp= 6.602129e-04
+ largest correction to disp= 2.438491e-08 in node 5993 and dof 3
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=16968
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.760062
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000151
+ time avg. forc= 0.000080
+ largest residual force= 0.000000 in node 5558 and dof 3
+ largest increment of disp= 6.602129e-04
+ largest correction to disp= 1.713240e-14 in node 3531 and dof 1
+
+ convergence; the increment size is increased to 3.750000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.500000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 1.750000e-01
+
+ pressure ratio (smallest/largest pressure over all contact areas) =0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ increment 6 attempt 1 
+ increment size= 1.750000e-01
+ sum of previous increments=8.250000e-01
+ actual step time=1.000000e+00
+ actual total time=1.000000e+00
+
+ iteration 1
+
+ Number of contact spring elements=17304
+
+ Determining the structure of the matrix:
+
+ Using up to 2 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 55224
+ number of nonzero lower triangular matrix elements
+ 1581318
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000180
+ time avg. forc= 0.000097
+ largest residual force= 0.000000 in node 3686 and dof 3
+ largest increment of disp= 4.621490e-04
+ largest correction to disp= 6.557707e-08 in node 5993 and dof 3
+
+ no convergence
+
+ iteration 2
+
+ Number of contact spring elements=17304
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ Using up to 2 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 2 cpu(s) for spooles.
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+line search factor=0.696370
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+ average force= 0.000180
+ time avg. forc= 0.000097
+ largest residual force= 0.000000 in node 5563 and dof 3
+ largest increment of disp= 4.621490e-04
+ largest correction to disp= 2.851443e-14 in node 3532 and dof 1
+
+ convergence; the increment size is increased to 2.625000e-01
+
+ the increment size exceeds the maximum allowed and is decreased to 2.500000e-01
+
+ the increment size exceeds the remainder of the step and is decreased to 0.000000e+00
+
+ pressure ratio (smallest/largest pressure over all contact areas) =0.000000e+00
+
+ Using up to 2 cpu(s) for the stress calculation.
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 19.822670
+________________________________________

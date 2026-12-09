@@ -1,0 +1,4 @@
+﻿config_id,gap_um,pattern,n_bumps,bump_d_mm,bump_h_mm,pitch_mm,measured_gap_mm,file
+g100_optimized,100,inline,30,0.8,0.025,3.5,0.1,cad/assembly/out/cells/g100_optimized.step
+g200_optimized,200,inline,30,0.8,0.025,3.5,0.2,cad/assembly/out/cells/g200_optimized.step
+g300_optimized,300,inline,30,0.8,0.025,3.5,0.3,cad/assembly/out/cells/g300_optimized.step

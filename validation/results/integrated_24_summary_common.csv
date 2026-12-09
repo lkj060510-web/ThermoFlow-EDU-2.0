@@ -1,0 +1,5 @@
+﻿mode,completed,n_common,mean_fill_common_s,mean_cycle_common_s,mean_void_common_pct
+A 1.0 보존값,18/24,18,68.12,254.6,
+B 1.0 설계@2.0 모델,18/24,18,69.86,235.4,1.65
+C0 2.0 피드백 없음,18/24,18,68.35,170.4,2.92
+C 2.0,24/24,18,31.11,133.1,2.92

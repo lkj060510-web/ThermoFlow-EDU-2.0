@@ -1,0 +1,10 @@
+{"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "camera (설계 입력 → 소프트웨어 vision)",
+ "type": "object", "required": ["schema", "data_class", "markers_cad"],
+ "properties": {
+  "schema": {"const": "thermoflow.camera/1"},
+  "data_class": {"enum": ["measured", "fea", "synthetic", "theory", "assumed", "target"]},
+  "camera_pos_cad_mm": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+  "tilt_deg": {"type": "number"}, "focal_mm": {"type": "number"}, "sensor_px": {"type": "array", "items": {"type": "integer"}},
+  "fps": {"type": "number"}, "lighting": {"type": "string"},
+  "markers_cad": {"type": "array", "minItems": 4, "items": {"type": "object", "required": ["id", "X_mm", "Y_mm"],
+     "properties": {"id": {"type": "string"}, "X_mm": {"type": "number"}, "Y_mm": {"type": "number"}}}}}}

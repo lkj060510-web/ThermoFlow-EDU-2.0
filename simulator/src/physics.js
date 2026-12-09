@@ -7,7 +7,7 @@ export const surfTension = (T) => FLUID.gamma0 + FLUID.dgdT * (T - 25.0);
 // ---------------------------------------------------------------- 셀 기하
 export function bumpCenters(g) {
   if (g.array === 'plain') return [];
-  if (g.centers) return g.centers;          // Codex CAD 범프 좌표 (솔버 좌표: x = Y_cad − 160, y = X_cad − 190)
+  if (g.centers) return g.centers;          // 설계 입력 CAD 범프 좌표 (솔버 좌표: x = Y_cad − 160, y = X_cad − 190)
   const p = g.pitch, pts = [], dxRow = g.array === 'inline' ? p : p * Math.sqrt(3) / 2;
   let x = g.margin + p / 2, row = 0;
   while (x <= g.L - g.margin - g.d / 2 + 1e-9) {
@@ -51,7 +51,7 @@ export class HS2D {
   constructor(g, { dx = 0.4, thetaSigma = 6, seed = 1, Vmin = 5 } = {}) {
     this.g = g; this.dx = dx; const R = rasterSolid(g, dx); Object.assign(this, R);
     this.h = g.gap * 1e-6; this.dxm = dx * 1e-3;
-    // 부분 높이 범프 (Codex CAD 65 µm): 막힌 기둥이 아니라 국부 간극 h − h_b 로 흐른다 (hs2d.py 와 같음)
+    // 부분 높이 범프 (설계 입력 CAD 65 µm): 막힌 기둥이 아니라 국부 간극 h − h_b 로 흐른다 (hs2d.py 와 같음)
     this.hmap = new Float64Array(this.nx * this.ny).fill(this.h);
     if (g.hb != null) { if (g.hb >= g.gap) throw new Error('bump height must be smaller than gap');
       for (let k = 0; k < this.s.length; k++) if (this.s[k]) { this.hmap[k] = this.h - g.hb * 1e-6; this.s[k] = 0; } }
@@ -76,43 +76,53 @@ export class HS2D {
     }
     if (!anyFront) { this.done = true; return { dt: 0, Qcell: 0 }; }
     const Pc = (k) => 2 * gam * this.cos[k] / hmap[k];
-    // 압력: 충전 셀 Laplace — 대각 우세 CG (Jacobi 전처리)
-    const idx = new Int32Array(N).fill(-1), list = []; for (let k = 0; k < N; k++) if (F[k]) { idx[k] = list.length; list.push(k); }
-    const n = list.length, diag = new Float64Array(n), rhs = new Float64Array(n);
-    const nb = (k) => { const i = k % nx, j = (k / nx) | 0, o = []; if (i < nx - 1) o.push(k + 1); if (i > 0) o.push(k - 1); if (j < ny - 1) o.push(k + nx); if (j > 0) o.push(k - nx); return o; };
-    const nbs = list.map(nb);
-    for (let a = 0; a < n; a++) {
-      const k = list[a];
-      for (const m of nbs[a]) { const G = Gf(k, m); if (F[m]) diag[a] += G; else if (front[m]) { diag[a] += G; rhs[a] += G * -Pc(m); } }
-      if (k % nx === 0) diag[a] += 2 * gc[k]; // 입구 p=0
-    }
-    const x = new Float64Array(n); for (let a = 0; a < n; a++) x[a] = this.p[list[a]];
-    const Ax = (v, out) => { for (let a = 0; a < n; a++) { let sum = diag[a] * v[a]; for (const m of nbs[a]) if (F[m]) sum -= Gf(list[a], m) * v[idx[m]]; out[a] = sum; } };
-    if (n) {
-      const r = new Float64Array(n), z = new Float64Array(n), q = new Float64Array(n), Ap = new Float64Array(n);
-      Ax(x, Ap); for (let a = 0; a < n; a++) r[a] = rhs[a] - Ap[a];
-      for (let a = 0; a < n; a++) z[a] = r[a] / diag[a]; q.set(z);
-      let rz = 0; for (let a = 0; a < n; a++) rz += r[a] * z[a];
-      const bn = Math.sqrt(rhs.reduce((u, v) => u + v * v, 0)) || 1;
-      for (let it = 0; it < 4 * n + 50; it++) {
-        Ax(q, Ap); let qAq = 0; for (let a = 0; a < n; a++) qAq += q[a] * Ap[a];
-        const al = rz / qAq; let rn = 0;
-        for (let a = 0; a < n; a++) { x[a] += al * q[a]; r[a] -= al * Ap[a]; rn += r[a] * r[a]; }
-        if (Math.sqrt(rn) / bn < 1e-10) break;
-        for (let a = 0; a < n; a++) z[a] = r[a] / diag[a];
-        let rz2 = 0; for (let a = 0; a < n; a++) rz2 += r[a] * z[a];
-        const be = rz2 / rz; rz = rz2; for (let a = 0; a < n; a++) q[a] = z[a] + be * q[a];
+    // 빈 선단 셀(f=0)에서 역류가 계산되면 그 셀을 이번 스텝 비투과로 두고 다시 푼다 (hs2d.py pin_empty_front 와 같음 → 체적 보존)
+    const fe = front.slice(); let qf, Qin;
+    for (let pin = 0; pin < 6; pin++) {
+      // 압력: 충전 셀 Laplace — 대각 우세 CG (Jacobi 전처리)
+      const idx = new Int32Array(N).fill(-1), list = []; for (let k = 0; k < N; k++) if (F[k]) { idx[k] = list.length; list.push(k); }
+      const n = list.length, diag = new Float64Array(n), rhs = new Float64Array(n);
+      const nb = (k) => { const i = k % nx, j = (k / nx) | 0, o = []; if (i < nx - 1) o.push(k + 1); if (i > 0) o.push(k - 1); if (j < ny - 1) o.push(k + nx); if (j > 0) o.push(k - nx); return o; };
+      const nbs = list.map(nb);
+      for (let a = 0; a < n; a++) {
+        const k = list[a];
+        for (const m of nbs[a]) { const G = Gf(k, m); if (F[m]) diag[a] += G; else if (fe[m]) { diag[a] += G; rhs[a] += G * -Pc(m); } }
+        if (k % nx === 0) diag[a] += 2 * gc[k]; // 입구 p=0
       }
-      for (let a = 0; a < n; a++) this.p[list[a]] = x[a];
+      const x = new Float64Array(n); for (let a = 0; a < n; a++) x[a] = this.p[list[a]];
+      // 행렬을 CSR 로 미리 만들어 CG 반복에서 컨덕턴스를 다시 계산하지 않는다
+      const rp = new Int32Array(n + 1), ci = [], cv = [];
+      for (let a = 0; a < n; a++) { for (const m of nbs[a]) if (F[m]) { ci.push(idx[m]); cv.push(Gf(list[a], m)); } rp[a + 1] = ci.length; }
+      const CI = Int32Array.from(ci), CV = Float64Array.from(cv);
+      const Ax = (v, out) => { for (let a = 0; a < n; a++) { let sum = diag[a] * v[a]; for (let e = rp[a]; e < rp[a + 1]; e++) sum -= CV[e] * v[CI[e]]; out[a] = sum; } };
+      if (n) {
+        const r = new Float64Array(n), z = new Float64Array(n), q = new Float64Array(n), Ap = new Float64Array(n);
+        Ax(x, Ap); for (let a = 0; a < n; a++) r[a] = rhs[a] - Ap[a];
+        for (let a = 0; a < n; a++) z[a] = r[a] / diag[a]; q.set(z);
+        let rz = 0; for (let a = 0; a < n; a++) rz += r[a] * z[a];
+        const bn = Math.sqrt(rhs.reduce((u, v) => u + v * v, 0)) || 1;
+        for (let it = 0; it < 4 * n + 50; it++) {
+          Ax(q, Ap); let qAq = 0; for (let a = 0; a < n; a++) qAq += q[a] * Ap[a];
+          const al = rz / qAq; let rn = 0;
+          for (let a = 0; a < n; a++) { x[a] += al * q[a]; r[a] -= al * Ap[a]; rn += r[a] * r[a]; }
+          if (Math.sqrt(rn) / bn < 1e-10) break;
+          for (let a = 0; a < n; a++) z[a] = r[a] / diag[a];
+          let rz2 = 0; for (let a = 0; a < n; a++) rz2 += r[a] * z[a];
+          const be = rz2 / rz; rz = rz2; for (let a = 0; a < n; a++) q[a] = z[a] + be * q[a];
+        }
+        for (let a = 0; a < n; a++) this.p[list[a]] = x[a];
+      }
+      // 선단 유량
+      qf = new Float64Array(N); Qin = 0;
+      for (let k = 0; k < N; k++) if (fe[k]) {
+        const pf = -Pc(k);
+        for (const m of nb(k)) if (F[m]) qf[k] += Gf(k, m) * (this.p[m] - pf);
+        if (k % nx === 0) { const qd = 2 * gc[k] * (0 - pf); qf[k] += qd; Qin += qd; }
+      }
+      for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * gc[k] * (0 - this.p[k]); }
+      let bad = false; for (let k = 0; k < N; k++) if (fe[k] && f[k] <= 1e-9 && qf[k] < 0) { fe[k] = 0; bad = true; }
+      if (!bad) break;
     }
-    // 선단 유량
-    const qf = new Float64Array(N); let Qin = 0;
-    for (let k = 0; k < N; k++) if (front[k]) {
-      const pf = -Pc(k);
-      for (const m of nb(k)) if (F[m]) qf[k] += Gf(k, m) * (this.p[m] - pf);
-      if (k % nx === 0) { const qd = 2 * gc[k] * (0 - pf); qf[k] += qd; Qin += qd; }
-    }
-    for (let j = 0; j < ny; j++) { const k = j * nx; if (F[k]) Qin += 2 * gc[k] * (0 - this.p[k]); }
     let QinU = Qin * 1e9 * 60, scale = 1;
     this.starved = V <= this.Vmin && QinU > Qsup;
     if (this.starved && QinU > 0) scale = Qsup / QinU;
@@ -150,46 +160,8 @@ export class HS2D {
   }
 }
 
-// ---------------------------------------------------------------- 열 플랜트 + 제어기 (thermal.py 포팅)
-export class ThermalPlant {
-  constructor(mica = 3) { this.Ch = 74.34; this.Cc = 15.29; this.Rhc = 0.0750; this.Tamb = 25; const P65 = mica === 6 ? 6.524 : 10.387;
-    this.Rtot = 40 / P65; this.Rhl = this.Rtot / 0.55; this.Rcl = this.Rtot / 0.45 + this.Rhc; this.Th = 25; this.Tc = 25; this.Ts = 25; this.lossGain = 1; }
-  steadyPower(Tc) { const qcl = (Tc - this.Tamb) / this.Rcl, Th = Tc + qcl * this.Rhc; return qcl + (Th - this.Tamb) / this.Rhl; }
-  step(P, dt) { const dTh = (P - (this.Th - this.Tc) / this.Rhc - (this.Th - this.Tamb) / this.Rhl) / this.Ch;
-    const dTc = ((this.Th - this.Tc) / this.Rhc - this.lossGain * (this.Tc - this.Tamb) / this.Rcl) / this.Cc;
-    this.Th += dTh * dt; this.Tc += dTc * dt; this.Ts += (this.Tc - this.Ts) / 1.5 * dt; }
-}
-export class PIBaseline { constructor() { this.Kp = 3.90; this.Ki = 0.00664; this.I = 0; this.name = '1.0 PI'; }
-  reset(I0 = 0) { this.I = I0; } update(Ts, Tm, dt) { const e = Ts - Tm; this.I += this.Ki * e * dt; return this.Kp * e + this.I; } }
-export class PI2 { constructor() { this.Kp = 16; this.Ki = 0.8; this.b = 1; this.Kaw = 0.5; this.ramp = 0.5; this.Cff = 1.0; this.name = '2.0 PI+FF+AW'; this.reset(); }
-  reset() { this.I = 0; this.r = null; }
-  update(Ts, Tm, dt, plant) { if (this.r === null) this.r = Tm; const st = Math.max(-this.ramp * dt, Math.min(this.ramp * dt, Ts - this.r)); this.r += st;
-    const ff = plant.steadyPower(this.r) + this.Cff * (plant.Ch + plant.Cc) * st / dt, e = this.r - Tm, v = this.Kp * (this.b * this.r - Tm) + this.I + ff, u = Math.max(0, Math.min(30, v));
-    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; return u; } }
-
-// ---------------------------------------------------------------- 시린지 (supply.py stick-slip 포팅)
-export class Syringe {
-  constructor(v2 = true) { Object.assign(this, v2 ? { micro: 16, k: 600, b: 0.005, Fs: 24.5, Fk: 24 } : { micro: 4, k: 150, b: 0.04, Fs: 27, Fk: 24 });
-    this.A = Math.PI * (4.7e-3) ** 2 / 4; this.uLmm = this.A * 1e-3 * 1e9; this.mmPerStep = 2 / (200 * this.micro);
-    this.Cf = 5e-14; this.Rout = 2.4e13; this.pos = 0; this.xm = 0; this.xp = 0; this.p = 0; this.Vout = 0; this.priming = false; this.primed = false; this.stall = false; }
-  startPriming() { if (!this.primed) this.priming = true; }
-  step(Qcmd, dt) { // Qcmd µL/min → 저장부 토출 µL/min
-    let v = 0;
-    if (this.priming) { v = 0.2; if (this.p / 1e3 >= 0.5) { this.priming = false; this.primed = true; } }
-    else v = Qcmd / 60 / this.uLmm;
-    if (this.stall) v = 0;
-    this.pos += v * dt; this.xm = Math.floor(this.pos / this.mmPerStep) * this.mmPerStep;
-    const Fnet = this.k * Math.max(0, this.xm - this.xp - this.b) - this.p * this.A;
-    let vp = 0; if (Fnet > this.Fs) vp = 2 * (Fnet - this.Fk) / this.k / dt;
-    this.xp += vp * dt; const Qin = this.A * vp * 1e-3, Qout = Math.max(this.p, 0) / this.Rout;
-    this.p = Math.max(0, this.p + (Qin - Qout) / this.Cf * dt); this.Vout += Qout * dt * 1e9;
-    if (!this.primed && this.Vout > 0.05) this.primed = true;
-    return Qout * 1e9 * 60;
-  }
-}
-
-// ---------------------------------------------------------------- 안전 감독기 (safety.py 포팅, 2.0 / Rev D)
-export const FAULTS = { ESTOP: '비상정지', INTERLOCK: '커버 열림', OVERTEMP: '과열', SENSOR: '온도센서 이상', COOLING: '냉각 이상', MOTOR: '모터 탈조', COMM: '통신 두절', VISION: '영상 추적 실패', SUPPLY: '공급 부족', EDM: '접점 용착', RESET_STUCK: '리셋 고착' };
+// ---------------------------------------------------------------- 안전 감독기 (상태기계 + 래치 + 감시형 리셋, 2.0 / Rev G)
+export const FAULTS = { ESTOP: '비상정지', INTERLOCK: '커버 열림', OVERTEMP: '과열', SENSOR: '온도센서 이상', COOLING: '냉각 이상', MOTOR: '모터 탈조', COMM: '통신 두절', VISION: '영상 추적 실패', SUPPLY: '공급 부족', EDM: '접점 용착', RESET_STUCK: '리셋 고착', GUARD: '가드 채널 불일치' };
 const PRIO = Object.keys(FAULTS);
 export class Supervisor {
   constructor(v2 = true) { this.v2 = v2; this.state = 'POWER_ON'; this.tState = 0; this.latched = []; this.root = null; this.log = []; this.resetPrev = false; this.startPrev = false; this.releasedAfterFault = true; this.resetOn = 0; this.stableSince = null; }
@@ -199,7 +171,7 @@ export class Supervisor {
     if (!u.edmOk && ['IDLE', 'SELF_TEST', 'FAULT'].includes(st)) f.push('EDM');
     if (this.v2) { if (u.lid && run) f.push('INTERLOCK'); if (!u.sensorOk) f.push('SENSOR'); if (u.fanRpm < 500 || u.boxT > 50) f.push('COOLING');
       if (Math.abs(u.motorErr) > 40) f.push('MOTOR'); if (u.heartbeat > 0.5) f.push('COMM');
-      if (st === 'DISPENSING' && u.reservoir < 2 && u.stalled > 5) f.push('SUPPLY'); if (this.resetOn > 5) f.push('RESET_STUCK'); }
+      if (st === 'DISPENSING' && u.reservoir < 2 && u.stalled > 5) f.push('SUPPLY'); if (this.resetOn > 5) f.push('RESET_STUCK'); if ((u.guardMismatch || 0) > 0.1) f.push('GUARD'); }
     return f; }
   diagnose(f) { const s = new Set(f); if (!f.length) return null;
     if (s.has('COOLING') && s.has('OVERTEMP')) return 'COOLING'; if (s.has('SENSOR') && s.has('OVERTEMP')) return 'SENSOR';
@@ -228,7 +200,7 @@ export class Supervisor {
 }
 
 // ---------------------------------------------------------------- 최종 모델 (thermal_midterm.py / supply_midterm.py 포팅)
-// 중간고사 보존 2극 플랜트 (Codex plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
+// 중간고사 보존 2극 플랜트 (설계 입력 plant_fit_3mm_mica). 1.0 = 보존 PI, 2.0 = 모델추종 2-DOF PI.
 export class MidtermPlant {
   constructor(gainScale = 1) { this.gain = [3.4453215173724705, 0.31967339832868563]; this.tau = [225.9588885791766, 3597.8661175417687];
     this.offset = 1.9473353906249997; this.Tamb = 25; this.gainScale = gainScale; this.x = [0, 0]; this.t = 0; this.lossGain = 1; }
@@ -249,9 +221,20 @@ export class ModelFollowPI { constructor() { this.Kp = 8; this.Ki = 0.1; this.Ka
     const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
     const e = yM - Tm, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
     this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
+// 2.0 최종: 측정값과 모델 출력에 같은 1차 저역통과 필터(τf)를 걸어 센서 잡음 리플을 줄인 모델추종 PI (Kp 4, Ki 0.1, τf 4 s)
+export class FilteredModelFollowPI extends ModelFollowPI { constructor(tauF = 4, Kp = 4, Ki = 0.1) { super(); this.tauF = tauF; this.Kp = Kp; this.Ki = Ki; this.name = '2.0 모델추종 2-DOF PI + 측정·모델 동일 저역통과 필터'; this.reset(); }
+  reset() { super.reset(); this.Tf = null; this.Yf = null; }
+  update(Ts, Tm, dt) { const m = this.m, g = m.gain, a = m.tau.map((t) => Math.exp(-dt / t));
+    const base = m.Tamb + m.offset * (1 - Math.exp(-this.tk / 800)), yM = base + this.xh[0] + this.xh[1];
+    const baseN = m.Tamb + m.offset * (1 - Math.exp(-(this.tk + dt) / 800)), free = baseN + a[0] * this.xh[0] + a[1] * this.xh[1];
+    const Pff = Math.max(0, Math.min(this.Pmax, (Ts - free) / ((1 - a[0]) * g[0] + (1 - a[1]) * g[1])));
+    if (this.Tf === null) { this.Tf = Tm; this.Yf = yM; }
+    const af = this.tauF > 0 ? dt / (this.tauF + dt) : 1; this.Tf += af * (Tm - this.Tf); this.Yf += af * (yM - this.Yf);
+    const e = this.Yf - this.Tf, v = Pff + this.Kp * e + this.I, u = Math.max(0, Math.min(30, v));
+    this.I += (this.Ki * e + this.Kaw * (u - v)) * dt; for (let i = 0; i < 2; i++) this.xh[i] = a[i] * this.xh[i] + (1 - a[i]) * g[i] * Pff; this.tk += dt; return u; } }
 // 보존 Motion (백래시·강성·정지/운동마찰·1/16 µstep). 1.0: 백래시 0.01, 프라이밍 max(Q,25). 2.0: 예압 0.005, 축력 기반 100 µL/min 프라이밍.
 export class Motion {
-  constructor(v2 = true) { this.v2 = v2; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
+  constructor(v2 = true, brake = v2) { this.v2 = v2; this.brake = brake; this.A = Math.PI * 4.7 ** 2 / 4; this.dx = 0.000625; this.vmax = 100 / 60 / this.A; this.accel = 0.2;
     this.lash = v2 ? 0.005 : 0.01; this.k = 600; this.command = 0; this.phase = 0; this.speed = 0; this.spring = 0; this.volume = 0;
     this.fs = 16 + 0.02 * this.A; this.fk = this.fs - 0.5; this.travelLimit = 1000 / this.A; this.priming = true; this.first = null; this.t = 0; this.stall = false; }
   get force() { return this.k * this.spring; }
@@ -271,13 +254,16 @@ export class Motion {
   get xp() { return this.command; }
   run(Q, dt) { let v = 0, left = dt;
     while (left > 1e-9) { const h = Math.min(0.02, left); let q = Q;
-      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25); if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
+      if (this.priming) { q = this.v2 ? 100 : Math.max(Q, 25);
+        if (this.v2 && this.brake) { const vg = Q / (60 * this.A), br = Math.max(0, (this.speed ** 2 - vg ** 2) / (2 * this.accel));
+          if (this.force + this.k * br >= this.fs - 0.3) { this.priming = false; q = Q; } }   // 2.0 최종: 예측 제동
+        else if (this.v2 && this.force >= this.fs - 0.3) this.priming = false; }
       const a = this.stall ? 0 : this.tick(q, h); v += a; this.t += h; left -= h;
       if (a > 0 && this.first === null) { this.first = this.t; this.priming = false; } }
     return v; }
 }
-// Codex CAD 범프 좌표 (g*_inline / g*_staggered, 25개) → 솔버 좌표
-export function codexCenters(array) {
+// 설계 입력 CAD 범프 좌표 (g*_inline / g*_staggered, 25개) → 솔버 좌표
+export function cadCenters(array) {
   const out = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
     const X = 192 + c * 3.5 + (array === 'staggered' && r % 2 ? 1.75 : 0), Y = 162 + r * 3.5; out.push([Y - 160, X - 190]); }
   return out;

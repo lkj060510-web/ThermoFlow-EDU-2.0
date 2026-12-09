@@ -1,0 +1,28 @@
+[    0.00s] # vision_class_metrics.log | python 3.13.18 | 2026-12-08 20:55:34
+[  779.78s] G100-inline-d1.3-p3.5-h65 45.0 31 frames 32
+[ 1568.75s] G300-staggered-d1.3-p3.5-h65 65.0 32 frames 32
+[ 2450.66s] G200-staggered-d1.3-p3.5-h65 55.0 33 frames 31
+[ 2454.12s] nominal 
+             P_filled  P_unfilled  P_void
+T_filled     4920037       64911     711
+T_unfilled    140957     2229264    1170
+T_void         68881         285  124684
+[ 2454.12s] reflection 
+             P_filled  P_unfilled  P_void
+T_filled     2939510       35555  146123
+T_unfilled     90780      751996     916
+T_void         43440         104   95326
+[ 2454.12s] low_contrast 
+             P_filled  P_unfilled  P_void
+T_filled     4905570       65690   14399
+T_unfilled    140072     2230151    1168
+T_void         66758         294  126798
+[ 2454.13s]            cond  bump_as_void_with_mask  bump_as_void_without_mask
+0  low_contrast                     0.0                     0.0559
+1       nominal                     0.0                     0.0560
+2    reflection                     0.0                     0.2666
+[ 2454.13s]           size  n_voids    recall
+0    < 0.1 mm²      120  0.000000
+1  0.1–0.5 mm²       55  0.290909
+2    > 0.5 mm²       36  0.944444
+[ 2454.34s] done

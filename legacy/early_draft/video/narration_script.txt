@@ -1,0 +1,31 @@
+ThermoFlow-EDU 2.0 시연 영상 대본 (직접 녹음용, 시각은 영상 기준)
+
+[00:00:00] ThermoFlow-EDU 2.0 시연 영상입니다. Capillary Underfill(CUF) 공정을 학생이 직접 예측하고 확인하는 교육용 장비를 Digital Twin 으로 구현했습니다.
+
+[00:00:10] 투명 quartz 상판과 bump 기판 사이 100–300 μm gap 에 resin 이 capillary force 만으로 흘러 들어갑니다. Heater 로 temperature 를 바꿔 viscosity 를 조절하고, 상부 camera 가 flow front 와 void 를 촬영합니다. Syringe pump 는 open reservoir 만 채우고, cell 에 압력을 걸지 않습니다.
+
+[00:00:30] 하드웨어는 120개 part 로 설계했고, interference 0건과 maintenance path 6/6 통과를 확인했습니다. Ordinate dimension 이 들어간 제작 도면 24장과 safety relay 회로를 함께 만들었습니다.
+
+[00:00:43] 3D simulator 입니다. Browser 에서 바로 실행되고, CAD assembly 가 그대로 들어 있습니다. Explode slider 로 cell stack 을 펼칩니다. Insulator, heater, spreader, substrate, spacer, bump, quartz 순서입니다.
+
+[00:01:01] X-ray mode 로 frame 과 control box 내부 배치를 봅니다.
+
+[00:01:04] 200 μm gap, inline bump cell 을 45 °C 에서 운전합니다. SELF_TEST → PREHEAT → STABLE → PRIMING 순서로 state 가 바뀝니다. Dispensing 이 시작되면 2D Hele-Shaw solver 가 flow front 를 계산하고, 오른쪽 cell view 에 filled area 와 void 가 표시됩니다. 아래 graph 는 temperature, flow front position, reservoir volume 입니다. Fill 이 끝나면 DONE 이 됩니다.
+
+[00:01:31] 운전 중 E-STOP 을 누르면 즉시 FAULT 로 latch 되고 heater 와 motor 출력이 차단됩니다. E-STOP 을 풀어도 auto-restart 는 없습니다. RESET 을 눌렀다 떼야 IDLE 로 돌아갑니다.
+
+[00:01:43] 운전 중 cover 를 열면 interlock 이 FAULT 를 걸고, cover 를 닫고 RESET 해야 복귀합니다.
+
+[00:01:51] 학생 실험 A: gap 별 fill time 을 먼저 예측해 입력하고 simulation 을 실행합니다. 예측 25 / 12.5 / 8.4 s, simulation 25.12 / 12.56 / 8.37 s 로 오차 1 % 이내입니다. Process recommendation 탭은 360개 조건 중 constraint 를 만족하는 최단 cycle 조건(35 °C, 300 μm, 38.1 s)을 제시합니다.
+
+[00:02:05] Temperature control: model-following 2-DOF PI 로 settling time 114 → 81 s, overshoot 0.118 → 0 °C. Heat-loss disturbance 의 max deviation 도 1.21 → 0.40 °C 로 줄었습니다.
+
+[00:02:20] Precision dispensing: preload nut 와 force-based priming 으로 first delivery 1.62 → 0.58 s. 25 μL/min 900 s 누적 error 는 −0.667 → +0.005 μL 입니다.
+
+[00:02:33] Vision 2.0: ArUco registration 과 normalized confidence 로 정상 조건 output 50.4 → 97.6 %, MAE 0.047 mm. 1 mm 이상 잘못된 위치 output 은 0건입니다.
+
+[00:02:45] Camera 로 측정한 flow front 로 effective viscosity 를 calibration 해서, calibration 에 쓰지 않은 조건의 fill time prediction error 를 17–21 % 에서 0.5–6.1 % 로 줄였습니다.
+
+[00:02:59] 24개 test condition 통합 simulation 에서 2.0 은 24/24 를 완료했고, 평균 cycle time 을 254.6 → 130.6 s 로 49 % 줄였습니다.
+
+[00:03:09] ThermoFlow-EDU 2.0 은 CAD, physics model, 3D simulator 를 연결한 Digital Twin 으로 교육용 CUF 장비를 고도화했습니다. 다음 단계는 실물 cell 을 만들어 sensor data 를 같은 model 에 연결하는 것입니다. 감사합니다.

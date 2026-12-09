@@ -19,7 +19,7 @@ async def main():
             s = await pg.evaluate("TF.S.sup.state"); t = await pg.evaluate("TF.S.t")
             states.append((round(t, 1), s))
             if s in ("DONE", "FAULT"): break
-        await pg.screenshot(path=os.path.join(ROOT, "figures", "sim_screenshot_done.png"))
+        await pg.screenshot(path=os.path.join(ROOT, "validation", "figures", "sim_screenshot_done.png"))
         res = await pg.evaluate("({tFill: TF.S.tFill, void: TF.S.flow.stats().voidPct, log: TF.S.sup.log})")
         print(json.dumps(dict(errors=errs[:10], states=states[-5:], result=res), ensure_ascii=False, indent=1))
         await b.close()

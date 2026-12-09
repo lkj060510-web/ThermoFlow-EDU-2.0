@@ -1,0 +1,7 @@
+﻿step,cond,cell,T_C,n_points,k_true,k_hat,k_err_pct,ratio_iqr,note,split,t_true_s,t_pred_uncal_s,t_pred_cal_s,err_uncal_pct,err_cal_pct,k_used,source
+calibration,nominal,G200-inline-d1.3-p3.5-h65,45.0,9,1.3,1.2809,-1.47,0.0557,,,,,,,,,
+calibration,reflection,G200-inline-d1.3-p3.5-h65,45.0,0,1.3,,,,2–8 mm 구간 추적 출력 부족 → 보정 보류,,,,,,,,
+prediction,nominal,G200-inline-d1.3-p3.5-h65,45.0,,,,,,,cal,19.27,15.04,19.27,-21.96,-0.03,1.2809,"시뮬레이션(합성 '실제' 장비, k_true 가정)"
+prediction,nominal,G100-staggered-d1.3-p3.5-h65,65.0,,,,,,,val,26.55,20.2,25.88,-23.9,-2.52,1.2809,"시뮬레이션(합성 '실제' 장비, k_true 가정)"
+prediction,nominal,G300-inline-d1.3-p3.5-h65,55.0,,,,,,,val,9.98,7.75,9.93,-22.35,-0.53,1.2809,"시뮬레이션(합성 '실제' 장비, k_true 가정)"
+prediction,nominal,G200-plain,35.0,,,,,,,val,23.43,17.74,22.72,-24.3,-3.03,1.2809,"시뮬레이션(합성 '실제' 장비, k_true 가정)"

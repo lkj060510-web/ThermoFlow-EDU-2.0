@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/user/tfedu
+plugins: anyio-4.15.1
+collecting ... collected 33 items
+
+tests/test_interfaces.py::test_frame_roundtrip PASSED                    [  3%]
+tests/test_interfaces.py::test_cell_handoff_reproduces_standard_cells PASSED [  6%]
+tests/test_interfaces.py::test_examples_valid[thermal.assumed.json-thermal_handoff.schema.json] PASSED [  9%]
+tests/test_interfaces.py::test_examples_valid[structural.assumed.json-structural_handoff.schema.json] PASSED [ 12%]
+tests/test_interfaces.py::test_examples_valid[supply_drive.assumed.json-supply_drive.schema.json] PASSED [ 15%]
+tests/test_interfaces.py::test_examples_valid[io_map.assumed.json-io_map.schema.json] PASSED [ 18%]
+tests/test_interfaces.py::test_examples_valid[camera.assumed.json-camera.schema.json] PASSED [ 21%]
+tests/test_interfaces.py::test_schema_rejects_bad_gap_and_forced_feed PASSED [ 24%]
+tests/test_interfaces.py::test_design_geometry_import PASSED             [ 27%]
+tests/test_js_parity.py::test_js_matches_python PASSED                   [ 30%]
+tests/test_midterm_port.py::test_legacy_temperature_matches_midterm PASSED [ 33%]
+tests/test_midterm_port.py::test_handoff_plant_equals_builtin PASSED     [ 36%]
+tests/test_midterm_port.py::test_legacy_supply_matches_midterm PASSED    [ 39%]
+tests/test_midterm_port.py::test_v2_temperature_robust PASSED            [ 42%]
+tests/test_physics.py::test_midterm_fill_time_reproduced[100-25.02] PASSED [ 45%]
+tests/test_physics.py::test_midterm_fill_time_reproduced[200-12.54] PASSED [ 48%]
+tests/test_physics.py::test_midterm_fill_time_reproduced[300-8.36] PASSED [ 51%]
+tests/test_physics.py::test_nine_cells PASSED                            [ 54%]
+tests/test_physics.py::test_staggered_layout_offsets_odd_rows PASSED     [ 57%]
+tests/test_physics.py::test_hs2d_mass_conservation_and_plain_agreement PASSED [ 60%]
+tests/test_physics.py::test_temperature_pi2_less_overshoot PASSED        [ 63%]
+tests/test_physics.py::test_steady_power_matches_midterm PASSED          [ 66%]
+tests/test_physics.py::test_supply_v2_first_dispense_faster PASSED       [ 69%]
+tests/test_safety.py::test_boot_to_idle_no_autostart PASSED              [ 72%]
+tests/test_safety.py::test_estop_latches_and_needs_monitored_reset PASSED [ 75%]
+tests/test_safety.py::test_reset_held_during_fault_does_not_clear PASSED [ 78%]
+tests/test_safety.py::test_reset_stuck_detected PASSED                   [ 81%]
+tests/test_safety.py::test_heater_and_motor_off_in_fault PASSED          [ 84%]
+tests/test_safety.py::test_lid_open_in_idle_is_allowed PASSED            [ 87%]
+tests/test_safety_v2.py::test_nominal_no_fault PASSED                    [ 90%]
+tests/test_safety_v2.py::test_v1_single_code_priority_matches_retained PASSED [ 93%]
+tests/test_safety_v2.py::test_root_cause_rules PASSED                    [ 96%]
+tests/test_safety_v2.py::test_guard_only_when_active_state PASSED        [100%]
+
+======================== 33 passed in 107.30s (0:01:47) ========================

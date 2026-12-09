@@ -1,0 +1,8 @@
+schematic written: kicad/ThermoFlow2_RevF/ThermoFlow2_RevF.kicad_sch symbols 41 items 206
+net roles: 55 missing role: []
+$ kicad-cli sch export netlist -> 0 
+$ kicad-cli sch export pdf -> 0 Plotted to 'kicad/ThermoFlow2_RevF/ThermoFlow2_RevF_schematic.pdf'.
+
+Done.
+$ kicad-cli sch export svg -> 0 Plotted to 'kicad/ThermoFlow2_RevF/ThermoFlow2_RevF.svg'.
+Done
