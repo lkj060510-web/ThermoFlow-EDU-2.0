@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { HS2D, FLUID, MidtermPlant, LegacyPI, FilteredModelFollowPI, Motion, Supervisor, FAULTS, viscosity, surfTension, bumpCenters, cadCenters } from './physics.js';
-import { HS2DFast } from '../process_lab/engine.js';   // 같은 이산화, 압력식만 직접 해법 (CG 와 결과 동일, 더 빠름)
 
 const D = window.TF_DATA || {};
 const $ = (id) => document.getElementById(id);
@@ -34,7 +33,7 @@ function newSim() {
   const g = geomOf(c);
   const plant = new MidtermPlant(micaGain(c.mica)); plant.Tamb = c.Tamb;
   const ctrl = c.v2 ? new FilteredModelFollowPI() : new LegacyPI();
-  S = { c, g, plant, ctrl, flow: new HS2DFast(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2, c.v2), sup: new Supervisor(c.v2),
+  S = { c, g, plant, ctrl, flow: new HS2D(g, { dx: 0.4, thetaSigma: 6, seed: 7 }), syr: new Motion(c.v2, c.v2), sup: new Supervisor(c.v2),
     t: 0, V: c.V0, P: 0, E: 0, Qsup: 0, Qcmd: c.Q, hist: { t: [], T: [], Tset: [], P: [], x: [], xpred: [], xmeas: [], V: [], Qs: [], fill: [], voidp: [] },
     in: { estop: false, reset: false, start: false, lid: false, power: true }, faults: {}, xmeas: 0, visionLost: 0, stalled: 0, lastX: 0, guardMis: 0,
     tStart: null, dispStart: null, fillDone: false, tFill: null, tCycle: null, csv: [] };
@@ -148,7 +147,7 @@ function init3D() {
     setupFillOverlay(); updateBumps3D(); window.TF.loaded = true;
   }, (e) => console.error(e));
   renderer.domElement.addEventListener('click', onClick3D);
-  addEventListener('resize', resize3D); new ResizeObserver(resize3D).observe($('view3d')); resize3D();
+  addEventListener('resize', resize3D); resize3D();
 }
 function resize3D() { const el = $('view3d'); renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); }
 function partOf(o) { while (o) { if (parts3D[o.name] === o) return o.name; o = o.parent; } return null; }
@@ -227,39 +226,12 @@ function voidStats() {   // 보이드 연결 성분 (4-이웃), 면적 mm²
     areas.push(n * a1); }
   areas.sort((a, b) => b - a); return areas;
 }
-// 웹 홈페이지판 ② : 공정 조건 실습실과 같은 표현 (수지 teal, 선단 셀 연한 teal, void orange, bump 윤곽선, 축)
-function drawBig() {
-  const cv = $('cellBig'); if (!cv || !cv.clientWidth) return;
-  const r = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
-  if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-  const ctx = cv.getContext('2d'); ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, w, h);
-  const F = S.flow, nx = F.nx, ny = F.ny, padL = 30, padR = 30, padT = 8, padB = 30;
-  const Sz = Math.min(w - padL - padR, h - padT - padB), x0 = padL + (w - padL - padR - Sz) / 2, y0 = padT;
-  const img = new ImageData(nx, ny), gl = [26, 38, 50], rs = [31, 122, 122], fr = [140, 197, 194], vo = [217, 130, 43];
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-    const k = j * nx + i, o = ((ny - 1 - j) * nx + i) * 4, f = F.f[k]; let c;
-    if (F.s[k]) c = [85, 91, 102]; else if (F.void[k]) c = vo; else if (f >= 1 - 1e-9) c = rs; else if (f > 1e-6) c = fr.map((x, n) => x + (rs[n] - x) * f * 0.6); else c = gl;
-    img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
-  }
-  const off = document.createElement('canvas'); off.width = nx; off.height = ny; off.getContext('2d').putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, x0, y0, Sz, Sz);
-  const sc = Sz / 20; ctx.strokeStyle = '#6c9fd6'; ctx.lineWidth = 1.5;
-  for (const [cx, cy] of bumpCenters(S.g)) { ctx.beginPath(); ctx.arc(x0 + cx * sc, y0 + Sz - cy * sc, S.g.d / 2 * sc, 0, 7); ctx.stroke(); }
-  if (S.xmeas != null && S.dispStart !== null) { ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 + S.xmeas * sc, y0); ctx.lineTo(x0 + S.xmeas * sc, y0 + Sz); ctx.stroke(); }
-  ctx.strokeStyle = '#8aa0b4'; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, Sz, Sz);
-  ctx.fillStyle = '#8aa0b4'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
-  for (let m = 0; m <= 20; m += 5) ctx.fillText(m, x0 + m * sc, y0 + Sz + 15);
-  ctx.fillText('x [mm]', x0 + Sz - 22, y0 + Sz + 28);
-  ctx.save(); ctx.translate(x0 - 14, y0 + Sz / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Inlet · 저장부', 0, 0); ctx.restore();
-  ctx.save(); ctx.translate(x0 + Sz + 14, y0 + Sz / 2); ctx.rotate(Math.PI / 2); ctx.fillText('Vent', 0, 0); ctx.restore();
-}
 function drawCell() {
   const cv = $('cellView'), ctx = cv.getContext('2d'), W = cv.width; ctx.clearRect(0, 0, W, W); paintFill(ctx, W);
   const sc = W / 20; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2;
   if (S.xmeas !== null && S.xmeas !== undefined && S.dispStart !== null) { ctx.beginPath(); ctx.moveTo(S.xmeas * sc, 0); ctx.lineTo(S.xmeas * sc, W); ctx.stroke(); }
   if (S.pred && S.dispStart !== null) { ctx.setLineDash([5, 4]); ctx.strokeStyle = '#ffffff'; const xp = S.pred(S.t - S.dispStart) * sc; ctx.beginPath(); ctx.moveTo(xp, 0); ctx.lineTo(xp, W); ctx.stroke(); ctx.setLineDash([]); }
-  ctx.fillStyle = '#fff'; const fz = Math.max(11, Math.round(W / 29)); ctx.font = `${fz}px sans-serif`; ctx.fillText('입구(저장부) →', 4, fz + 1); ctx.textAlign = 'right'; ctx.fillText('출구(공기 배출)', W - 4, fz + 1); ctx.textAlign = 'left';
-  if ($('cellBig') && document.querySelector('main.big')) drawBig();
+  ctx.fillStyle = '#fff'; ctx.font = '11px sans-serif'; ctx.fillText('입구(저장부) →', 4, 12); ctx.fillText('출구(공기 배출)', W - 88, 12);
   const st = S.flow.stats(), va = voidStats(), unf = Math.max(0, 100 - st.fill * 100 - st.voidPct);
   const pass = S.fillDone ? (st.voidPct <= 3 ? '<span class="ok">합격 (보이드 ≤ 3 %)</span>' : '<span class="bad">불합격 (보이드 > 3 %)</span>') : '판정 대기';
   $('vision').innerHTML = [['영상 상태', `<b>${S.visionState || '-'}</b>`], ['충전 / 미충전 / 보이드', `${fmt(st.fill * 100, 1)} / ${fmt(unf, 1)} / ${fmt(st.voidPct, 2)} %`],
@@ -301,14 +273,6 @@ function readout() {
     ['저장부', `${fmt(S.V, 1)} µL`, S.V < 10 && S.dispStart !== null ? 'y' : ''], ['토출', `${fmt(S.Qsup, 1)} µL/min`, ''], ['사이클', cyc == null ? '—' : `${fmt(cyc, 1)} s`, ''],
     ['고장', S.sup.latched.length ? FAULTS[S.sup.root || S.sup.latched[0]] : '없음', S.sup.latched.length ? 'r' : 'g']];
   $('kpi').innerHTML = K.map(([a, b, c]) => `<div class="k ${c}"><span>${a}</span><b>${b}</b></div>`).join('');
-  if ($('bigFill')) {   // 웹 홈페이지판: 셀 충전률을 크게
-    const PH = { POWER_ON: '전원 인가', SELF_TEST: '자가진단', IDLE: '대기 · START 를 누르세요', PREHEAT: '예열 중', STABLE: '온도 안정', PRIMING: '프라이밍 (첫 토출 전)', DISPENSING: '충전 중', DONE: '충전 완료', FAULT: '고장 정지' };
-    const fp = st.fill * 100; $('bigFill').textContent = `${fmt(fp, 1)} %`; $('bigBar').style.width = `${Math.min(100, fp)}%`;
-    $('bigPhase').textContent = PH[S.sup.state] || S.sup.state;
-    $('bigMeta').textContent = S.dispStart != null ? `충전 시작 후 ${fmt(S.t - S.dispStart, 1)} s · 전체 t = ${fmt(S.t, 1)} s` : `t = ${fmt(S.t, 1)} s · 셀 ${fmt(p.Ts, 1)} / ${S.c.Tset} °C`;
-    $('bigStats').innerHTML = [['선단 위치', `${fmt(st.xeq, 1)} / 20 mm`], ['보이드', `${fmt(st.voidPct, 2)} %`], ['저장부', `${fmt(S.V, 0)} µL`], ['충전 시간', S.tFill ? `${fmt(S.tFill, 1)} s` : '—']]
-      .map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('');
-  }
 }
 
 // ======================================================== 실습 안내 (실습 모드)
@@ -339,7 +303,7 @@ const EXPS = {
       ['Optimized', { ...PLAIN(100), array: OPT.array, d: OPT.d_mm, pitch: OPT.pitch_mm, hb: OPT.h_b_um }]].map(([label, g]) => ({ label, g, T: 45, Q: 100, V0: 300 })) },
 };
 function runCase(cs) { // 헤드리스: 공급 시작부터 충전 완료까지 (예열 제외, 온도 일정)
-  const fl = new HS2DFast(cs.g, { dx: 0.4, thetaSigma: 6, seed: 7 }); let V = cs.V0, t = 0, guard = 0;
+  const fl = new HS2D(cs.g, { dx: 0.4, thetaSigma: 6, seed: 7 }); let V = cs.V0, t = 0, guard = 0;
   while (!fl.done && t < 3600 && guard++ < 200000) { const r = fl.step(cs.T, V, cs.Q, 5.0); V = Math.max(0, V + (cs.Q - r.Qcell) * r.dt / 60); t += r.dt; if (r.dt === 0) break;
     const st = fl.stats(); if (st.fill + st.voidPct / 100 >= 0.999) break; }
   const st = fl.stats(); return { t, void: st.voidPct, starved: fl.starved };
@@ -370,14 +334,7 @@ function drawExpChart(E, res) {
     c.fillStyle = '#dbe6ef'; c.fillText(cs.label, x, H - 5 * r); });
   c.fillStyle = '#7d93a8'; c.fillText('회색=예측, 파랑=시뮬레이션', 6, 14 * r);
 }
-function download(name, text) { window.TF.lastDownload = { name, text }; const body = '\ufeff' + text;
-  // 웹 게시본(claude.ai artifact): 플랫폼 downloads 기능으로 저장. 그 밖(파일로 연 HTML)은 일반 다운로드
-  const fallback = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: 'text/csv' })); a.download = name; a.click();
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => logMsg(`${name}: CSV 를 클립보드에도 복사했습니다`)).catch(() => {}); };
-  const host = window.claude && window.claude.use ? window.claude.use('downloads') : null;
-  if (!host) return fallback();
-  host.then((d) => { if (!d) return fallback(); return d.save({ filename: name, data: body }).then(() => logMsg(`${name} 저장`), (e) => {
-    if (e && e.code === 'declined') logMsg(`${name}: 저장을 취소했습니다`); else fallback(); }); }).catch(fallback); }
+function download(name, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = name; a.click(); window.TF.lastDownload = { name, text }; }
 
 // ======================================================== 1.0 / 2.0 비교 (현재 조건)
 function thermalRun(v2, c, noise) {
@@ -498,14 +455,6 @@ function loop(now) {
   let simDt = dtw * sp; const h = 0.05; while (simDt > 1e-9) { const d = Math.min(h, simDt); tick(d); simDt -= d; }
   update3D(); drawCell(); readout(); charts.forEach((c) => c.draw(S.hist));
   requestAnimationFrame(loop);
-}
-if ($('bigStart')) $('bigStart').onclick = () => $('btnStart').click();
-if ($('layoutSeg')) {   // 화면 배치 전환: ① 기존 콘솔 / ② 셀 충전 크게 (#cell 로 바로 열기)
-  const setLay = (m) => { document.querySelector('main').classList.toggle('big', m === 'big'); $('layoutSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.lay === m));
-    if (location.hash !== (m === 'big' ? '#cell' : '')) history.replaceState(null, '', m === 'big' ? '#cell' : location.pathname + location.search); if (S) drawCell(); };
-  $('layoutSeg').querySelectorAll('button').forEach((b) => b.onclick = () => setLay(b.dataset.lay));
-  new ResizeObserver(() => { if (S && document.querySelector('main.big')) drawBig(); }).observe($('cellBig'));
-  setLay(location.hash === '#cell' ? 'big' : 'classic');
 }
 window.TF = { parts: () => parts3D, get S() { return S; }, newSim, tick, runCase, EXPS, recommendJS, selectPart, setMode, thermalRun, supplyRun,
   view: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); }, advance: (sec) => { for (let k = 0; k < sec / 0.05; k++) tick(0.05); } };

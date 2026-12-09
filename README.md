@@ -58,11 +58,9 @@ bash simulator/dist/ThermoFlow2_Simulator_Package/start_simulator.sh
 open simulator/dist/ThermoFlow2_Simulator.html
 ```
 
-**웹 홈페이지 (GitHub Pages)**: 저장소 설정에서 Pages 를 `docs/` 폴더로 켜면 `/` 에 첫 화면, `/simulator/` 에 3D 가상 실험실, `/process-lab/` 에 공정 조건 실습실이 열립니다. `docs/simulator/index.html` 은 `python simulator/src/build.py` 결과를 복사한 것입니다.
+**웹 홈페이지 (설치 불필요)**
 
-**공정 조건 실습실 (브라우저, 설치 불필요)**
-
-Gap·bump array·온도·공급 유량·reservoir 저장량을 바꿔 2D Hele-Shaw 충전 모델을 브라우저에서 직접 실행합니다. `docs/process-lab/index.html` (GitHub Pages 를 `docs/` 로 켜면 `/process-lab/`) 을 브라우저로 여세요 (빌드 시 `simulator/dist/ThermoFlow2_ProcessLab.html` 도 생성). 소스와 빌드는 `simulator/process_lab/` (`python simulator/process_lab/build_lab.py`), Python 24조건 비교는 `node simulator/process_lab/parity.mjs`.
+`docs/index.html` 하나에 두 화면을 탭으로 묶었습니다: ① 3D 가상 실험실 (`docs/simulator/`, `simulator/dist/ThermoFlow2_Simulator.html` 과 같은 파일), ② 공정 조건 실습실 (`docs/process-lab/`, gap·bump array·온도·공급 조건을 바꿔 2D Hele-Shaw 충전 모델을 실행). 저장소 설정에서 GitHub Pages 를 `docs/` 폴더로 켜면 그대로 열립니다. 실습실 소스·빌드는 `simulator/process_lab/` (`python simulator/process_lab/build_lab.py`), Python 24조건 비교는 `node simulator/process_lab/parity.mjs`.
 
 **Python 정밀 계산 모드 (0.25 mm 격자)**
 
