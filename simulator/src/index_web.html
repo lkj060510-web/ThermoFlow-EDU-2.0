@@ -8,6 +8,7 @@
 <header>
   <div class="brand"><b>ThermoFlow-EDU 2.0</b> <span>Capillary Underfill (CUF) Virtual Laboratory · 장비 제어 콘솔</span></div>
   <div class="hdr-ctrl">
+    <div class="seg" id="layoutSeg" title="화면 배치"><button data-lay="classic" class="on">① 기존 콘솔</button><button data-lay="big">② 셀 충전 크게</button></div>
     <div class="seg" id="modeSeg" title="실습 모드: 단계 안내와 고장 주입 표시 / 운전 모드: 작업자 화면(고장 주입 숨김)">
       <button data-mode="practice" class="on">실습 모드</button><button data-mode="operation">운전 모드</button></div>
     <label>제어 로직 <select id="ver"><option value="2">2.0 (최종)</option><option value="1">1.0 (선행 모델)</option></select></label>
@@ -17,7 +18,7 @@
   </div>
 </header>
 <div id="kpi"></div>
-<main class="web">
+<main>
   <section id="left" class="panel">
     <h3>공정 조건 (Process Conditions)</h3>
     <div class="grid2">
@@ -71,15 +72,21 @@
     <div id="charts"><canvas id="chT"></canvas><canvas id="chP"></canvas><canvas id="chX"></canvas><canvas id="chF"></canvas></div>
   </section>
   <section id="right" class="panel">
+    <div class="bigonly">
     <div class="bighead">
       <div><span class="lbl">셀 충전률 · 위에서 본 20 × 20 mm 셀</span><b id="bigFill">0.0 %</b></div>
       <div class="bigside"><span id="bigPhase">대기</span><span id="bigMeta">t = 0.0 s</span><button id="bigStart" class="go">▶ START</button></div>
     </div>
     <div class="bigbar"><i id="bigBar"></i></div>
-    <div class="cellwrap"><canvas id="cellView" width="600" height="600"></canvas></div>
-    <div class="legend"><span class="sw f"></span>충전 <span class="sw u"></span>미충전 <span class="sw v"></span>보이드 <span class="sw b"></span>범프 <span class="sw m"></span>영상 선단 <span class="sw p"></span>1D 예측</div>
+    <div class="cellwrap"><canvas id="cellBig"></canvas></div>
+    <div class="biglegend"><span><i style="background:#1f7a7a"></i>수지 (fill = 1)</span><span><i style="background:#8cc5c2"></i>선단 셀 (0 &lt; fill &lt; 1)</span><span><i style="background:#d9822b"></i>Void</span><span><i class="ring"></i>Bump</span><span><i style="background:#00e5ff"></i>영상 선단</span></div>
     <div id="bigStats"></div>
-    <h3>영상 분석 (Vision)</h3>
+    </div>
+    <div class="classiconly">
+    <h3>셀 상부 관찰 · 영상 분석 (20×20 mm)</h3>
+    <canvas id="cellView" width="320" height="320"></canvas>
+    <div class="legend"><span class="sw f"></span>충전 <span class="sw u"></span>미충전 <span class="sw v"></span>보이드 <span class="sw b"></span>범프 <span class="sw m"></span>영상 선단 <span class="sw p"></span>1D 예측</div>
+    </div>
     <table class="kv" id="vision"></table>
     <h3>이벤트 로그 (Event Log)</h3>
     <div id="log"></div>

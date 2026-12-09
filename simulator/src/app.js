@@ -227,12 +227,39 @@ function voidStats() {   // 보이드 연결 성분 (4-이웃), 면적 mm²
     areas.push(n * a1); }
   areas.sort((a, b) => b - a); return areas;
 }
+// 웹 홈페이지판 ② : 공정 조건 실습실과 같은 표현 (수지 teal, 선단 셀 연한 teal, void orange, bump 윤곽선, 축)
+function drawBig() {
+  const cv = $('cellBig'); if (!cv || !cv.clientWidth) return;
+  const r = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const ctx = cv.getContext('2d'); ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, w, h);
+  const F = S.flow, nx = F.nx, ny = F.ny, padL = 30, padR = 30, padT = 8, padB = 30;
+  const Sz = Math.min(w - padL - padR, h - padT - padB), x0 = padL + (w - padL - padR - Sz) / 2, y0 = padT;
+  const img = new ImageData(nx, ny), gl = [26, 38, 50], rs = [31, 122, 122], fr = [140, 197, 194], vo = [217, 130, 43];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = j * nx + i, o = ((ny - 1 - j) * nx + i) * 4, f = F.f[k]; let c;
+    if (F.s[k]) c = [85, 91, 102]; else if (F.void[k]) c = vo; else if (f >= 1 - 1e-9) c = rs; else if (f > 1e-6) c = fr.map((x, n) => x + (rs[n] - x) * f * 0.6); else c = gl;
+    img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+  }
+  const off = document.createElement('canvas'); off.width = nx; off.height = ny; off.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, x0, y0, Sz, Sz);
+  const sc = Sz / 20; ctx.strokeStyle = '#6c9fd6'; ctx.lineWidth = 1.5;
+  for (const [cx, cy] of bumpCenters(S.g)) { ctx.beginPath(); ctx.arc(x0 + cx * sc, y0 + Sz - cy * sc, S.g.d / 2 * sc, 0, 7); ctx.stroke(); }
+  if (S.xmeas != null && S.dispStart !== null) { ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 + S.xmeas * sc, y0); ctx.lineTo(x0 + S.xmeas * sc, y0 + Sz); ctx.stroke(); }
+  ctx.strokeStyle = '#8aa0b4'; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y0, Sz, Sz);
+  ctx.fillStyle = '#8aa0b4'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+  for (let m = 0; m <= 20; m += 5) ctx.fillText(m, x0 + m * sc, y0 + Sz + 15);
+  ctx.fillText('x [mm]', x0 + Sz - 22, y0 + Sz + 28);
+  ctx.save(); ctx.translate(x0 - 14, y0 + Sz / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('Inlet · 저장부', 0, 0); ctx.restore();
+  ctx.save(); ctx.translate(x0 + Sz + 14, y0 + Sz / 2); ctx.rotate(Math.PI / 2); ctx.fillText('Vent', 0, 0); ctx.restore();
+}
 function drawCell() {
   const cv = $('cellView'), ctx = cv.getContext('2d'), W = cv.width; ctx.clearRect(0, 0, W, W); paintFill(ctx, W);
   const sc = W / 20; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2;
   if (S.xmeas !== null && S.xmeas !== undefined && S.dispStart !== null) { ctx.beginPath(); ctx.moveTo(S.xmeas * sc, 0); ctx.lineTo(S.xmeas * sc, W); ctx.stroke(); }
   if (S.pred && S.dispStart !== null) { ctx.setLineDash([5, 4]); ctx.strokeStyle = '#ffffff'; const xp = S.pred(S.t - S.dispStart) * sc; ctx.beginPath(); ctx.moveTo(xp, 0); ctx.lineTo(xp, W); ctx.stroke(); ctx.setLineDash([]); }
   ctx.fillStyle = '#fff'; const fz = Math.max(11, Math.round(W / 29)); ctx.font = `${fz}px sans-serif`; ctx.fillText('입구(저장부) →', 4, fz + 1); ctx.textAlign = 'right'; ctx.fillText('출구(공기 배출)', W - 4, fz + 1); ctx.textAlign = 'left';
+  if ($('cellBig') && document.querySelector('main.big')) drawBig();
   const st = S.flow.stats(), va = voidStats(), unf = Math.max(0, 100 - st.fill * 100 - st.voidPct);
   const pass = S.fillDone ? (st.voidPct <= 3 ? '<span class="ok">합격 (보이드 ≤ 3 %)</span>' : '<span class="bad">불합격 (보이드 > 3 %)</span>') : '판정 대기';
   $('vision').innerHTML = [['영상 상태', `<b>${S.visionState || '-'}</b>`], ['충전 / 미충전 / 보이드', `${fmt(st.fill * 100, 1)} / ${fmt(unf, 1)} / ${fmt(st.voidPct, 2)} %`],
@@ -473,6 +500,13 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 if ($('bigStart')) $('bigStart').onclick = () => $('btnStart').click();
+if ($('layoutSeg')) {   // 화면 배치 전환: ① 기존 콘솔 / ② 셀 충전 크게 (#cell 로 바로 열기)
+  const setLay = (m) => { document.querySelector('main').classList.toggle('big', m === 'big'); $('layoutSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.lay === m));
+    if (location.hash !== (m === 'big' ? '#cell' : '')) history.replaceState(null, '', m === 'big' ? '#cell' : location.pathname + location.search); if (S) drawCell(); };
+  $('layoutSeg').querySelectorAll('button').forEach((b) => b.onclick = () => setLay(b.dataset.lay));
+  new ResizeObserver(() => { if (S && document.querySelector('main.big')) drawBig(); }).observe($('cellBig'));
+  setLay(location.hash === '#cell' ? 'big' : 'classic');
+}
 window.TF = { parts: () => parts3D, get S() { return S; }, newSim, tick, runCase, EXPS, recommendJS, selectPart, setMode, thermalRun, supplyRun,
   view: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); }, advance: (sec) => { for (let k = 0; k < sec / 0.05; k++) tick(0.05); } };
 addEventListener('DOMContentLoaded', () => {
