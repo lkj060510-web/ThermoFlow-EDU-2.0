@@ -189,7 +189,7 @@ pip install -r requirements.txt
 python simulator/server.py        # http://127.0.0.1:8765 접속
 ```
 
-실행 패키지는 [`simulator/dist/ThermoFlow2_Simulator_Package.zip`](simulator/dist/ThermoFlow2_Simulator_Package.zip)을 내려받아(파일 화면의 Download 버튼) 압축을 푼 뒤(또는 저장소의 `simulator/dist/ThermoFlow2_Simulator_Package/`) `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
+실행 패키지는 [`simulator/dist/ThermoFlow2_Simulator_Package.zip`](simulator/dist/ThermoFlow2_Simulator_Package.zip)을 내려받아(파일 화면의 Download 버튼) 압축을 푼 뒤 `Start_Simulator.bat`(Windows) 또는 `start_simulator.sh`, 정밀 모드는 `Start_Precision_Mode.bat` 또는 `start_precision_mode.sh`를 실행한다.
 
 ![통합 3D 시뮬레이터](docs/manual/img/ui_annotated.png)
 
