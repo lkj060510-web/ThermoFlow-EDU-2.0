@@ -10,7 +10,7 @@ ig = rd("integrated_24_summary_common.csv"); A = ig[0]; C = [r for r in ig if r[
 sf = {r["version"]: r for r in rd("safety_v2_summary.csv")}
 def tot(v): r = sf[v]; return int(r["old20_detected"]) + int(r["new_detected"].split("/")[0]) + int(r["composite_root_ok"].split("/")[0])
 FOLDERS = [("00_START_HERE.pdf", "이 문서"), ("01_Technical_Report", "기술 보고서 PDF·DOCX (전체 설명은 여기부터)"), ("02_CAD", "전체 조립체·부품별·셀 STEP, 렌더"),
-           ("03_Drawings_BOM", "기계 도면집 PDF, BOM CSV·XLSX, 가공용 DXF"), ("04_Electrical", "전기 설계서 PDF, KiCad Rev G, 하네스 표, SPICE"),
+           ("03_Drawings_BOM", "기계 도면집 PDF, BOM CSV·XLSX, 가공용 DXF"), ("04_Electrical", "전기 설계서 PDF, KiCad 회로도, 하네스 표, SPICE"),
            ("05_Engineering_Analysis", "공학 해석서 PDF (유동·열·구조·구동), 해석 코드"), ("06_Control", "제어 설계서, 코드 사본, 결과"), ("07_Vision", "영상 설계서, 코드 사본, 결과"),
            ("08_Optimization", "최적화 설계서, 코드 사본, 결과"), ("09_Executable_Simulator", "실행형 가상 실험실 (Start_Simulator.bat)"),
            ("10_Validation", "검증 보고서, Test_Code, Raw_Data, Summary_Data, Figures, Execution_Logs"), ("11_GitHub", "개발 이력 PDF, 저장소 README, 커밋 그래프, 저장소 링크"),

@@ -46,6 +46,8 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 
 : 실행 방법
 
+![정밀 모드. Python 서버가 0.25 mm 격자로 계산한 결과를 브라우저에 보여 준다](docs/report/v4/cap/py.png){width=88%}
+
 ## 2.2 Screen Guide
 
 ![가상 실험실 화면 안내 (번호는 아래 표 참조)](docs/manual/img/ui_annotated.png){width=100%}
@@ -69,6 +71,10 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 
 실습 모드는 고장 주입과 단계별 안내를 보여 준다. 운전 모드는 고장 주입을 숨기고 실제 장비처럼 조작만 남긴다. 처음에는 실습 모드로 시작한다.
 
+3D 장비의 부품을 누르면 사양과 도면 번호가 나온다. 아래는 히터를 누른 화면이다.
+
+![부품 정보 화면 (히터)](docs/report/v4/cap/part_heater.png){width=80%}
+
 # Part 3. Basic Operation · 기본 조작
 
 ## 3.1 Normal Run
@@ -80,6 +86,10 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 5. DONE 이 되면 KPI 막대의 충전 시간, 보이드, 품질 판정(보이드 ≤ 3 %)을 기록한다.
 6. "운전 기록 CSV 저장"으로 시간별 데이터를 저장한다.
 
+![정상 운전의 단계별 화면 (200 µm 정렬 범프 셀, 45 °C, 25 µL/min). 이 조건에서 충전 시간은 약 14.9 s, 보이드는 약 3.7 % 였다](docs/report/v4/img/s_steps.png){width=100%}
+
+![같은 운전의 기록 CSV 를 그린 그래프](docs/report/v4/img/c_run.png){width=92%}
+
 ## 3.2 Emergency Stop and Reset
 
 1. 운전 중 E-STOP 을 누른다. 상태가 FAULT 로 바뀌고 히터·모터 출력이 0 이 된다.
@@ -87,6 +97,8 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 3. 다시 운전하려면 START 를 눌러야 한다.
 
 > RESET 을 계속 누르고 있으면 리셋으로 인정하지 않는다(감시형 리셋). 버튼이 고착되어도 장비가 의도치 않게 다시 시작하지 않게 하기 위해서다.
+
+![고장 주입 화면. 고장마다 출력을 끄고 1차 원인을 기록한다](docs/report/v4/img/s_faults.png){width=100%}
 
 ## 3.3 Fault Codes
 
@@ -117,7 +129,7 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 
 조건: 45 °C, 25 µL/min, 저장량 225 µL, 평판 셀. 간극 100/200/300 µm.
 
-1. 200 µm 의 충전 시간을 약 12.5 s 로 두고, 100 µm 와 300 µm 의 충전 시간을 예측하라. (힌트: t ∝ 1/h)
+1. 200 µm 평판 셀의 충전 시간을 약 13.4 s 로 두고, 100 µm 와 300 µm 의 충전 시간을 예측하라. (힌트: t ∝ 1/h)
 2. 실행하고 예측 오차를 기록하라.
 
 | 간극 | 예측 [s] | 시뮬레이션 [s] | 오차 [%] |
@@ -129,6 +141,8 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 : Lab A 기록표
 
 질문 A1. 간극이 반으로 줄면 모세관 압력은 몇 배가 되는가? 통로 저항은 몇 배가 되는가? 충전 시간은?
+
+![실험 A 결과 화면 예시. 예측과 시뮬레이션 결과, 오차가 표로 나온다](docs/report/v4/cap/expA.png){width=80%}
 
 ## Lab B. Temperature and Viscosity · 온도와 점도
 
@@ -154,9 +168,13 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 
 1. 셀 체적(20 × 20 mm × 200 µm = 80 µL)과 저장량을 비교해, 공급이 충전을 제한할 조건을 예측하라.
 2. 실행하고 "공급 제한" 열을 확인하라.
-3. 메인 화면에서 저장량 30 µL, 1 µL/min 으로 제어 로직 1.0 과 2.0 을 각각 운전하고 결과를 비교하라.
+3. 메인 화면에서 저장량 30 µL, 공급 1 µL/min 으로 제어 로직 1.0 과 2.0 을 각각 운전하고 결과를 비교하라.
 
 질문 C1. 2.0 의 공급 부족 피드백은 셀에 압력을 걸지 않고도 충전을 끝낸다. 어떻게 가능한가?
+
+![1.0 로직: 저장부가 비어 선단이 멈춘다 (300 s 뒤 충전률 약 39 %)](docs/report/v4/img/s_short1_right.png){width=55%}
+
+![2.0 로직: 공급 부족 피드백이 시린지 공급을 올려 약 59 s 에 충전을 마친다](docs/report/v4/img/s_short2_right.png){width=55%}
 
 ## Lab D. Vision Failure and Safety · 영상 실패와 안전
 
@@ -187,6 +205,8 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 
 질문 E1. 범프의 높이와 지름을 줄이면 충전 시간과 보이드는 어떻게 되는가? 그 대신 무엇을 잃는가?
 
+![실험 E 결과 화면 예시](docs/report/v4/cap/expE.png){width=80%}
+
 ## Lab F. Process Optimization · 공정 조건 추천
 
 1. "공정 조건 추천" 탭에서 보이드 상한 3 %, 온도 상한 65 °C, 수지 상한 260 µL 를 넣고 추천 조건과 이유를 기록한다.
@@ -195,6 +215,10 @@ t_fill = 6 μ L² / (h² P_c)   →   t_fill ∝ μ / h
 4. 추천 조건을 "장비에 적용"하고 메인 화면에서 운전해 추천표의 사이클 시간과 비교한다.
 
 질문 F1. 추천 결과는 미리 계산한 360개 조건에서 고른다. 이 방법의 장점과 한계는?
+
+![제약을 바꾼 추천 화면 (보이드 2 %, 온도 55 °C)](docs/report/v4/cap/rec_custom.png){width=88%}
+
+![만족하는 조건이 없을 때의 안내](docs/report/v4/cap/rec_none.png){width=88%}
 
 # Part 5. Troubleshooting and Safety · 문제 해결과 안전
 
